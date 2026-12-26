@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHANG LANPO | 张兰坡 — tangyanning.com</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Noto Serif SC, Inter, Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gallery: {
+                            bg: '#FFFFFF',
+                            ink: '#141414',
+                            muted: '#666666',
+                            line: '#E5E5E5',
+                            surface: '#F7F7F7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gallery Editorial Base */
+        body {
+            background-color: #FFFFFF;
+            color: #141414;
+            font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Hairline Borders */
+        .border-hairline {
+            border-color: #E5E5E5;
+        }
+
+        /* Hero Slider Transitions */
+        .hero-slide {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(1.03);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* Artwork Hover Scale */
+        .work-card-img {
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .work-card:hover .work-card-img {
+            transform: scale(1.035);
+        }
+
+        /* Reveal on Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D4;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #141414;
+        }
+
+        /* Lightbox Animation */
+        #lightbox {
+            transition: opacity 0.35s ease;
+        }
+        #lightbox.hidden-modal {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #lightbox.visible-modal {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Active Navigation Indicator */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #141414;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Language toggle active state */
+        .lang-active {
+            color: #141414;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    </style>
+</head>
+<body class="bg-white text-gallery-ink selection:bg-gallery-ink selection:text-white">
+
+    <!-- ==================== FIXED MINIMALIST HEADER ==================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gallery-line transition-all duration-300">
+        <div class="w-full max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 h-20 flex items-center justify-between">
+            <!-- Brand / Artist Name -->
+            <a href="#top" class="group flex flex-col leading-none">
+                <span class="font-serif text-lg md:text-xl tracking-[0.12em] font-medium uppercase">
+                    ZHANG LANPO <span class="text-gallery-muted mx-1.5 font-sans font-light text-sm">|</span> <span class="font-serif tracking-[0.18em]">张兰坡</span>
+                </span>
+                <span class="text-[10px] tracking-[0.22em] text-gallery-muted uppercase mt-1.5 group-hover:text-gallery-ink transition-colors">
+                    tangyanning.com
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10 text-xs tracking-[0.16em] uppercase">
+                <a href="#works" class="nav-link text-gallery-ink" data-i18n="nav_works">精选作品 Works</a>
+                <a href="#solo" class="nav-link text-gallery-ink" data-i18n="nav_solo">个展 Solo</a>
+                <a href="#group" class="nav-link text-gallery-ink" data-i18n="nav_group">群展 Group</a>
+                <a href="#bio" class="nav-link text-gallery-ink" data-i18n="nav_bio">履历 Bio</a>
+                <a href="#archive" class="nav-link text-gallery-ink" data-i18n="nav_archive">出版与收藏 Archive</a>
+                <a href="#contact" class="nav-link text-gallery-ink" data-i18n="nav_contact">联系 Contact</a>
+
+                <!-- Bilingual Switcher -->
+                <div class="pl-4 border-l border-gallery-line flex items-center space-x-2 text-[11px] tracking-[0.12em]">
+                    <button id="btn-lang-zh" onclick="setLanguage('zh')" class="lang-active cursor-pointer transition-colors hover:text-gallery-ink">中</button>
+                    <span class="text-gallery-line">/</span>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="text-gallery-muted cursor-pointer transition-colors hover:text-gallery-ink">EN</button>
+                </div>
+            </nav>
+
+            <!-- Mobile Controls -->
+            <div class="flex items-center space-x-4 lg:hidden">
+                <div class="flex items-center space-x-1.5 text-[11px] tracking-[0.12em]">
+                    <button id="btn-lang-zh-m" onclick="setLanguage('zh')" class="lang-active">中</button>
+                    <span class="text-gallery-line">/</span>
+                    <button id="btn-lang-en-m" onclick="setLanguage('en')" class="text-gallery-muted">EN</button>
+                </div>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 text-gallery-ink focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                        <path id="hamburger-icon" stroke-linecap="square" stroke-linejoin="miter" d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gallery-line w-full px-6 py-8">
+            <nav class="flex flex-col space-y-5 text-xs tracking-[0.2em] uppercase">
+                <a href="#works" class="mobile-link py-1 border-b border-gallery-line/60" data-i18n="nav_works">精选作品 Works</a>
+                <a href="#solo" class="mobile-link py-1 border-b border-gallery-line/60" data-i18n="nav_solo">个展 Solo</a>
+                <a href="#group" class="mobile-link py-1 border-b border-gallery-line/60" data-i18n="nav_group">群展 Group</a>
+                <a href="#bio" class="mobile-link py-1 border-b border-gallery-line/60" data-i18n="nav_bio">履历 Bio</a>
+                <a href="#archive" class="mobile-link py-1 border-b border-gallery-line/60" data-i18n="nav_archive">出版与收藏 Archive</a>
+                <a href="#contact" class="mobile-link py-1" data-i18n="nav_contact">联系 Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="pt-20">
+        <!-- ==================== HERO FULL-BLEED SLIDER ==================== -->
+        <!-- Note: Replace placeholder URLs with your actual high-resolution artwork images (e.g., ./images/hero-gargantua.jpg) -->
+        <section id="hero-slider" class="relative w-full h-[80vh] md:h-[88vh] bg-[#0D0D0D] overflow-hidden select-none">
+            <!-- Slides Container -->
+            <div id="slides-track" class="relative w-full h-full">
+
+                <!-- Slide 1: 巨人传 2026 -->
+                <div class="hero-slide active absolute inset-0 w-full h-full">
+                    <img src="https://placehold.co/1920x1080/1A1A1A/EAEAEA?text=ZHANG+LANPO+%7C+GARGANTUA+2026"
+                         alt="巨人传 Gargantua 2026"
+                         class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                    <div class="absolute bottom-14 md:bottom-20 left-6 md:left-14 right-6 md:right-14 max-w-[1680px] mx-auto flex flex-col md:flex-row md:items-end justify-between text-white">
+                        <div>
+                            <p class="text-[11px] tracking-[0.25em] uppercase text-white/75 mb-3" data-i18n="hero_1_kicker">Solo Exhibition · 2026</p>
+                            <h1 class="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-[0.06em] mb-3" data-i18n="hero_1_title">《巨人传》</h1>
+                            <p class="text-xs md:text-sm tracking-[0.14em] text-white/85 font-light" data-i18n="hero_1_venue">法国阿尔勒劳动宫 · Palais du Travail, Arles, France</p>
+                        </div>
+                        <button onclick="openLightbox(0)" class="mt-6 md:mt-0 inline-flex items-center space-x-3 text-[11px] tracking-[0.22em] uppercase border border-white/60 px-6 py-3 hover:bg-white hover:text-gallery-ink transition-all duration-300 self-start md:self-auto">
+                            <span data-i18n="hero_cta">查看作品详情</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 2: 浮于渊 2025 -->
+                <div class="hero-slide absolute inset-0 w-full h-full">
+                    <img src="https://placehold.co/1920x1080/242422/E6E4DF?text=FLOATING+OVER+THE+ABYSS+2025"
+                         alt="浮于渊 Floating Over the Abyss 2025"
+                         class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                    <div class="absolute bottom-14 md:bottom-20 left-6 md:left-14 right-6 md:right-14 max-w-[1680px] mx-auto flex flex-col md:flex-row md:items-end justify-between text-white">
+                        <div>
+                            <p class="text-[11px] tracking-[0.25em] uppercase text-white/75 mb-3" data-i18n="hero_2_kicker">Solo Exhibition · 2025</p>
+                            <h2 class="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-[0.06em] mb-3" data-i18n="hero_2_title">《浮于渊》</h2>
+                            <p class="text-xs md:text-sm tracking-[0.14em] text-white/85 font-light" data-i18n="hero_2_venue">澳门婆仔屋文创空间 · Albergue SCM, Macau</p>
+                        </div>
+                        <button onclick="openLightbox(1)" class="mt-6 md:mt-0 inline-flex items-center space-x-3 text-[11px] tracking-[0.22em] uppercase border border-white/60 px-6 py-3 hover:bg-white hover:text-gallery-ink transition-all duration-300 self-start md:self-auto">
+                            <span data-i18n="hero_cta">查看作品详情</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 3: 显生宙 2022 -->
+                <div class="hero-slide absolute inset-0 w-full h-full">
+                    <img src="https://placehold.co/1920x1080/1C1F22/E0E4E8?text=PHANEROZOIC+2022"
+                         alt="显生宙 Phanerozoic 2022"
+                         class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                    <div class="absolute bottom-14 md:bottom-20 left-6 md:left-14 right-6 md:right-14 max-w-[1680px] mx-auto flex flex-col md:flex-row md:items-end justify-between text-white">
+                        <div>
+                            <p class="text-[11px] tracking-[0.25em] uppercase text-white/75 mb-3" data-i18n="hero_3_kicker">Solo Exhibition · 2022</p>
+                            <h2 class="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-[0.06em] mb-3" data-i18n="hero_3_title">《显生宙》</h2>
+                            <p class="text-xs md:text-sm tracking-[0.14em] text-white/85 font-light" data-i18n="hero_3_venue">上海米奥艺术中心 · Mio Art Center, Shanghai</p>
+                        </div>
+                        <button onclick="openLightbox(2)" class="mt-6 md:mt-0 inline-flex items-center space-x-3 text-[11px] tracking-[0.22em] uppercase border border-white/60 px-6 py-3 hover:bg-white hover:text-gallery-ink transition-all duration-300 self-start md:self-auto">
+                            <span data-i18n="hero_cta">查看作品详情</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slide 4: 膛线 2023 -->
+                <div class="hero-slide absolute inset-0 w-full h-full">
+                    <img src="https://placehold.co/1920x1080/221D1A/E8E0DA?text=RIFLING+2023"
+                         alt="膛线 Rifling 2023"
+                         class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                    <div class="absolute bottom-14 md:bottom-20 left-6 md:left-14 right-6 md:right-14 max-w-[1680px] mx-auto flex flex-col md:flex-row md:items-end justify-between text-white">
+                        <div>
+                            <p class="text-[11px] tracking-[0.25em] uppercase text-white/75 mb-3" data-i18n="hero_4_kicker">Solo Exhibition · 2023</p>
+                            <h2 class="font-serif text-3xl md:text-5xl lg:text-6xl font-normal tracking-[0.06em] mb-3" data-i18n="hero_4_title">《膛线》</h2>
+                            <p class="text-xs md:text-sm tracking-[0.14em] text-white/85 font-light" data-i18n="hero_4_venue">大理国际影会 · Dali International Photography Exhibition</p>
+                        </div>
+                        <button onclick="openLightbox(3)" class="mt-6 md:mt-0 inline-flex items-center space-x-3 text-[11px] tracking-[0.22em] uppercase border border-white/60 px-6 py-3 hover:bg-white hover:text-gallery-ink transition-all duration-300 self-start md:self-auto">
+                            <span data-i18n="hero_cta">查看作品详情</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prev / Next Arrows -->
+            <button id="hero-prev" aria-label="Previous Slide" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 text-white/70 hover:text-white transition-colors">
+                <svg class="w-7 h-7 md:w-9 md:h-9" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="square" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="hero-next" aria-label="Next Slide" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 text-white/70 hover:text-white transition-colors">
+                <svg class="w-7 h-7 md:w-9 md:h-9" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="square" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- Indicator Dots & Counter -->
+            <div class="absolute bottom-6 left-6 md:left-14 right-6 md:right-14 z-20 flex items-center justify-between text-white/80 text-[11px] tracking-[0.2em]">
+                <div class="flex items-center space-x-3" id="hero-dots">
+                    <button onclick="goToSlide(0)" class="hero-dot w-8 h-[2px] bg-white transition-all" aria-label="Slide 1"></button>
+                    <button onclick="goToSlide(1)" class="hero-dot w-4 h-[2px] bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 2"></button>
+                    <button onclick="goToSlide(2)" class="hero-dot w-4 h-[2px] bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 3"></button>
+                    <button onclick="goToSlide(3)" class="hero-dot w-4 h-[2px] bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 4"></button>
+                </div>
+                <span id="hero-counter" class="font-mono text-[11px]">01 / 04</span>
+            </div>
+        </section>
+
+        <!-- ==================== SELECTED WORKS GRID ==================== -->
+        <section id="works" class="w-full max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 py-24 md:py-36">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-gallery-line pb-6 mb-16 reveal">
+                <div>
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="works_kicker">Selected Works</p>
+                    <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em]" data-i18n="works_heading">精选作品</h2>
+                </div>
+                <p class="text-xs text-gallery-muted tracking-[0.06em] mt-4 md:mt-0" data-i18n="works_hint">点击任意作品图或标题以浏览高清大图及学术说明</p>
+            </div>
+
+            <!-- Asymmetric / Two-Column Large Format Gallery Grid -->
+            <div id="works-grid" class="grid grid-cols-1 md:grid-cols-12 gap-x-10 lg:gap-x-14 gap-y-20 md:gap-y-28">
+                <!-- Populated dynamically by JS for synchronized Lightbox & Bilingual state -->
+            </div>
+        </section>
+
+        <!-- ==================== SOLO EXHIBITIONS ==================== -->
+        <section id="solo" class="w-full bg-gallery-surface border-y border-gallery-line">
+            <div class="max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 py-24 md:py-32">
+                <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-gallery-line pb-6 mb-12 reveal">
+                    <div>
+                        <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="solo_kicker">Solo Exhibitions</p>
+                        <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em]" data-i18n="solo_heading">个人展览</h2>
+                    </div>
+                    <span class="text-xs text-gallery-muted font-mono mt-3 md:mt-0">2019 — 2026</span>
+                </div>
+
+                <div id="solo-list" class="divide-y divide-gallery-line reveal">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GROUP EXHIBITIONS (WITH FILTER) ==================== -->
+        <section id="group" class="w-full max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 py-24 md:py-32">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between border-b border-gallery-line pb-6 mb-10 reveal gap-6">
+                <div>
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="group_kicker">Selected Group Exhibitions</p>
+                    <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em]" data-i18n="group_heading">部分群展</h2>
+                </div>
+                <!-- Year Filter & Search -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <input type="text" id="group-search" oninput="renderGroupExhibitions()" placeholder="筛选机构 / 城市 / 展览名..."
+                           class="border border-gallery-line bg-white px-4 py-2 text-xs tracking-[0.04em] focus:outline-none focus:border-gallery-ink w-56 md:w-64 transition-colors">
+                    <div id="year-filters" class="flex flex-wrap items-center gap-1.5 text-[11px] tracking-[0.12em]">
+                        <button onclick="setYearFilter('ALL')" data-year="ALL" class="year-btn px-3 py-2 border border-gallery-ink bg-gallery-ink text-white transition-colors">ALL</button>
+                        <button onclick="setYearFilter('2025')" data-year="2025" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2025</button>
+                        <button onclick="setYearFilter('2024')" data-year="2024" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2024</button>
+                        <button onclick="setYearFilter('2023')" data-year="2023" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2023</button>
+                        <button onclick="setYearFilter('2022')" data-year="2022" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2022</button>
+                        <button onclick="setYearFilter('2021')" data-year="2021" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2021</button>
+                        <button onclick="setYearFilter('2020')" data-year="2020" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2020</button>
+                        <button onclick="setYearFilter('2019')" data-year="2019" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2019</button>
+                        <button onclick="setYearFilter('EARLY')" data-year="EARLY" class="year-btn px-2.5 py-2 border border-gallery-line hover:border-gallery-ink transition-colors">2014–2018</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-gallery-muted mb-6 flex items-center justify-between">
+                <span id="group-count-label"></span>
+            </div>
+
+            <div id="group-list" class="divide-y divide-gallery-line/80 border-b border-gallery-line reveal">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="mt-10 text-center">
+                <button id="toggle-group-btn" onclick="toggleShowAllGroup()" class="inline-flex items-center space-x-2 text-[11px] tracking-[0.2em] uppercase border border-gallery-ink px-8 py-3 hover:bg-gallery-ink hover:text-white transition-all duration-300">
+                    <span id="toggle-group-text">展开全部群展记录</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== BIO & AWARDS ==================== -->
+        <section id="bio" class="w-full border-t border-gallery-line bg-white">
+            <div class="max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 py-24 md:py-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
+                    <!-- Left: Biography -->
+                    <div class="lg:col-span-5 reveal">
+                        <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="bio_kicker">Biography</p>
+                        <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em] mb-8" data-i18n="bio_heading">个人简介</h2>
+                        <div class="space-y-6 text-[15px] leading-[1.95] text-gallery-ink/90 font-light">
+                            <p data-i18n="bio_p1">
+                                张兰坡，祖籍湖南，生于兰州，广州美术学院硕士。现居广东肇庆。
+                            </p>
+                            <p data-i18n="bio_p2">
+                                长期从事当代摄影、跨媒介影像与绘画艺术实践。其作品立足于中国传统视觉文化与当代图像生产的张力之间，通过对历史遗痕、自然地貌与日常物质性的深度凝视，构建出兼具诗意与学术思辨性的视觉语言。
+                            </p>
+                            <p data-i18n="bio_p3">
+                                作品曾于法国阿尔勒、古巴哈瓦那、意大利威尼斯、美国洛杉矶及中国北京、上海、广州、成都、杭州、厦门等重要美术馆与国际双年展展出，并被广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等公共机构收藏。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Awards -->
+                    <div class="lg:col-span-7 reveal">
+                        <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="awards_kicker">Awards & Honors</p>
+                        <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em] mb-8" data-i18n="awards_heading">获奖记录</h2>
+                        <div id="awards-list" class="divide-y divide-gallery-line border-t border-b border-gallery-line">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ARCHIVE: PUBLICATIONS & COLLECTIONS ==================== -->
+        <section id="archive" class="w-full bg-gallery-surface border-t border-gallery-line">
+            <div class="max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 py-24 md:py-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
+                    <!-- Monographs / Publications -->
+                    <div class="lg:col-span-7 reveal">
+                        <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="pub_kicker">Monographs & Publications</p>
+                        <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em] mb-10" data-i18n="pub_heading">个人作品出版</h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <div class="group">
+                                <div class="aspect-[4/5] bg-white border border-gallery-line overflow-hidden mb-4">
+                                    <img src="https://placehold.co/800x1000/EFECE6/141414?text=2016+MONOGRAPH" alt="中国当代摄影图录系列--张兰坡卷" class="w-full h-full object-cover work-card-img">
+                                </div>
+                                <p class="text-xs font-mono text-gallery-muted mb-1">2016</p>
+                                <h3 class="font-serif text-lg tracking-[0.04em]" data-i18n="pub_1">《中国当代摄影图录系列--张兰坡卷》</h3>
+                            </div>
+                            <div class="group">
+                                <div class="aspect-[4/5] bg-white border border-gallery-line overflow-hidden mb-4">
+                                    <img src="https://placehold.co/800x1000/E5E5E5/141414?text=2019+SELECTED+WORKS" alt="原相纸印-张兰坡作品选" class="w-full h-full object-cover work-card-img">
+                                </div>
+                                <p class="text-xs font-mono text-gallery-muted mb-1">2019</p>
+                                <h3 class="font-serif text-lg tracking-[0.04em]" data-i18n="pub_2">《原相纸印-张兰坡作品选》</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Public Collections -->
+                    <div class="lg:col-span-5 reveal">
+                        <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-2" data-i18n="col_kicker">Public Collections</p>
+                        <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em] mb-10" data-i18n="col_heading">公共机构收藏</h2>
+                        <ul id="collections-list" class="divide-y divide-gallery-line border-t border-b border-gallery-line text-sm md:text-[15px] tracking-[0.04em]">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== CONTACT & FOOTER ==================== -->
+    <footer id="contact" class="w-full bg-white border-t border-gallery-line">
+        <div class="max-w-[1680px] mx-auto px-5 md:px-10 lg:px-14 py-20 md:py-24">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-gallery-line pb-16">
+                <div class="md:col-span-6">
+                    <p class="text-[11px] tracking-[0.22em] uppercase text-gallery-muted mb-3" data-i18n="contact_kicker">Inquiries & Representation</p>
+                    <h2 class="font-serif text-3xl md:text-4xl tracking-[0.06em] mb-4">ZHANG LANPO <span class="text-gallery-muted">|</span> 张兰坡</h2>
+                    <p class="text-xs md:text-sm text-gallery-muted leading-relaxed max-w-md" data-i18n="contact_desc">
+                        展览合作、作品收藏咨询、出版授权及媒体采访，请通过以下方式联系艺术家工作室。
+                    </p>
+                </div>
+                <div class="md:col-span-3 space-y-3 text-xs tracking-[0.08em]">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-gallery-muted" data-i18n="contact_studio">工作室 Studio</p>
+                    <p class="text-gallery-ink">studio@tangyanning.com</p>
+                    <p class="text-gallery-muted" data-i18n="contact_location">中国 · 广东肇庆 / 广州</p>
+                </div>
+                <div class="md:col-span-3 space-y-3 text-xs tracking-[0.08em]">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-gallery-muted" data-i18n="contact_links">导航 Navigation</p>
+                    <div class="flex flex-col space-y-2">
+                        <a href="#works" class="hover:underline underline-offset-4" data-i18n="nav_works">精选作品 Works</a>
+                        <a href="#solo" class="hover:underline underline-offset-4" data-i18n="nav_solo">个展 Solo</a>
+                        <a href="#group" class="hover:underline underline-offset-4" data-i18n="nav_group">群展 Group</a>
+                        <a href="#bio" class="hover:underline underline-offset-4" data-i18n="nav_bio">履历 Bio</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] tracking-[0.12em] text-gallery-muted gap-4">
+                <p>© 2026 tangyanning.com · Zhang Lanpo Studio. All Rights Reserved.</p>
+                <a href="#top" class="uppercase hover:text-gallery-ink transition-colors">Back to Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FULLSCREEN LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" class="hidden-modal fixed inset-0 z-50 bg-white/98 backdrop-blur-md flex flex-col justify-between p-5 md:p-10">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-gallery-line pb-4">
+            <span id="lb-counter" class="font-mono text-xs tracking-[0.2em] text-gallery-muted">01 / 06</span>
+            <button onclick="closeLightbox()" aria-label="Close Lightbox" class="inline-flex items-center space-x-2 text-[11px] tracking-[0.2em] uppercase hover:opacity-60 transition-opacity p-1">
+                <span data-i18n="lb_close">关闭 Close</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24"><path stroke-linecap="square" d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+
+        <!-- Modal Content -->
+        <div class="flex-1 w-full max-w-[1520px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center py-6 overflow-y-auto">
+            <!-- Artwork High-Res Image -->
+            <div class="lg:col-span-8 flex items-center justify-center bg-gallery-surface border border-gallery-line max-h-[62vh] lg:max-h-[72vh] overflow-hidden">
+                <img id="lb-image" src="" alt="" class="w-full h-full object-contain max-h-[62vh] lg:max-h-[72vh]">
+            </div>
+
+            <!-- Artwork Academic Details -->
+            <div class="lg:col-span-4 space-y-6">
+                <div>
+                    <p id="lb-year" class="font-mono text-xs tracking-[0.2em] text-gallery-muted mb-2"></p>
+                    <h3 id="lb-title-zh" class="font-serif text-2xl md:text-3xl tracking-[0.06em] mb-1"></h3>
+                    <p id="lb-title-en" class="font-serif italic text-lg text-gallery-muted"></p>
+                </div>
+
+                <div class="border-t border-gallery-line pt-5 space-y-3 text-xs md:text-[13px] leading-relaxed">
+                    <div>
+                        <span class="uppercase tracking-[0.16em] text-gallery-muted block text-[10px] mb-1" data-i18n="lb_exhibition">展览背景 Exhibition</span>
+                        <p id="lb-exhibition" class="text-gallery-ink"></p>
+                    </div>
+                    <div>
+                        <span class="uppercase tracking-[0.16em] text-gallery-muted block text-[10px] mb-1" data-i18n="lb_medium">媒材 Medium</span>
+                        <p id="lb-medium" class="text-gallery-ink"></p>
+                    </div>
+                </div>
+
+                <div class="border-t border-gallery-line pt-5">
+                    <p id="lb-desc" class="text-[13px] md:text-sm leading-[1.85] text-gallery-ink/85 font-light"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer Navigation -->
+        <div class="flex items-center justify-between border-t border-gallery-line pt-4">
+            <button onclick="prevLightbox()" class="inline-flex items-center space-x-3 text-[11px] tracking-[0.2em] uppercase hover:opacity-60 transition-opacity py-2">
+                <span>←</span>
+                <span data-i18n="lb_prev">上一幅 Prev</span>
+            </button>
+            <button onclick="nextLightbox()" class="inline-flex items-center space-x-3 text-[11px] tracking-[0.2em] uppercase hover:opacity-60 transition-opacity py-2">
+                <span data-i18n="lb_next">下一幅 Next</span>
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+    <script>
+        // ---------- State ----------
+        let currentLang = 'zh';
+        let currentSlide = 0;
+        let slideInterval = null;
+        let currentLightboxIndex = 0;
+        let selectedYearFilter = 'ALL';
+        let showAllGroup = false;
+
+        // ---------- UI Translations ----------
+        const i18n = {
+            zh: {
+                nav_works: '精选作品',
+                nav_solo: '个展',
+                nav_group: '群展',
+                nav_bio: '履历',
+                nav_archive: '出版与收藏',
+                nav_contact: '联系',
+                hero_cta: '查看作品详情',
+                hero_1_kicker: '个人展览 · 2026',
+                hero_1_title: '《巨人传》',
+                hero_1_venue: '法国阿尔勒劳动宫 · Palais du Travail, Arles, France',
+                hero_2_kicker: '个人展览 · 2025',
+                hero_2_title: '《浮于渊》',
+                hero_2_venue: '澳门婆仔屋文创空间 · Albergue SCM, Macau',
+                hero_3_kicker: '个人展览 · 2022',
+                hero_3_title: '《显生宙》',
+                hero_3_venue: '上海米奥艺术中心 · Mio Art Center, Shanghai',
+                hero_4_kicker: '个人展览 · 2023',
+                hero_4_title: '《膛线》',
+                hero_4_venue: '大理国际影会 · Dali International Photography Exhibition',
+                works_kicker: 'Selected Works',
+                works_heading: '精选作品',
+                works_hint: '点击任意作品图或标题以浏览高清大图及学术说明',
+                solo_kicker: 'Solo Exhibitions',
+                solo_heading: '个人展览',
+                group_kicker: 'Selected Group Exhibitions',
+                group_heading: '部分群展',
+                bio_kicker: 'Biography',
+                bio_heading: '个人简介',
+                bio_p1: '张兰坡，祖籍湖南，生于兰州，广州美术学院硕士。现居广东肇庆。',
+                bio_p2: '长期从事当代摄影、跨媒介影像与绘画艺术实践。其作品立足于中国传统视觉文化与当代图像生产的张力之间，通过对历史遗痕、自然地貌与日常物质性的深度凝视，构建出兼具诗意与学术思辨性的视觉语言。',
+                bio_p3: '作品曾于法国阿尔勒、古巴哈瓦那、意大利威尼斯、美国洛杉矶及中国北京、上海、广州、成都、杭州、厦门等重要美术馆与国际双年展展出，并被广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等公共机构收藏。',
+                awards_kicker: 'Awards & Honors',
+                awards_heading: '获奖记录',
+                pub_kicker: 'Monographs & Publications',
+                pub_heading: '个人作品出版',
+                pub_1: '《中国当代摄影图录系列--张兰坡卷》',
+                pub_2: '《原相纸印-张兰坡作品选》',
+                col_kicker: 'Public Collections',
+                col_heading: '公共机构收藏',
+                contact_kicker: 'Inquiries & Representation',
+                contact_desc: '展览合作、作品收藏咨询、出版授权及媒体采访，请通过以下方式联系艺术家工作室。',
+                contact_studio: '工作室 Studio',
+                contact_location: '中国 · 广东肇庆 / 广州',
+                contact_links: '导航 Navigation',
+                lb_close: '关闭 Close',
+                lb_exhibition: '展览背景 Exhibition',
+                lb_medium: '媒材 Medium',
+                lb_prev: '上一幅 Prev',
+                lb_next: '下一幅 Next',
+                show_all: '展开全部群展记录',
+                show_less: '收起部分群展记录'
+            },
+            en: {
+                nav_works: 'WORKS',
+                nav_solo: 'SOLO',
+                nav_group: 'GROUP',
+                nav_bio: 'BIO',
+                nav_archive: 'ARCHIVE',
+                nav_contact: 'CONTACT',
+                hero_cta: 'View Artwork Details',
+                hero_1_kicker: 'Solo Exhibition · 2026',
+                hero_1_title: 'Gargantua',
+                hero_1_venue: 'Palais du Travail, Arles, France',
+                hero_2_kicker: 'Solo Exhibition · 2025',
+                hero_2_title: 'Floating Over the Abyss',
+                hero_2_venue: 'Albergue SCM, Macau',
+                hero_3_kicker: 'Solo Exhibition · 2022',
+                hero_3_title: 'Phanerozoic',
+                hero_3_venue: 'Mio Art Center, Shanghai',
+                hero_4_kicker: 'Solo Exhibition · 2023',
+                hero_4_title: 'Rifling',
+                hero_4_venue: 'Dali International Photography Exhibition',
+                works_kicker: 'Selected Works',
+                works_heading: 'Selected Works',
+                works_hint: 'Click any artwork image or title for high-resolution view and curatorial notes',
+                solo_kicker: 'Solo Exhibitions',
+                solo_heading: 'Solo Exhibitions',
+                group_kicker: 'Selected Group Exhibitions',
+                group_heading: 'Group Exhibitions',
+                bio_kicker: 'Biography',
+                bio_heading: 'Biography',
+                bio_p1: 'Zhang Lanpo (ancestral home Hunan, born in Lanzhou) holds an MFA from Guangzhou Academy of Fine Arts and currently lives and works in Zhaoqing, Guangdong.',
+                bio_p2: 'His interdisciplinary practice spans contemporary photography, expanded image-making, and painting. Situated between classical Chinese visual traditions and contemporary image production, his works examine historical traces, geological landscapes, and material ephemerality.',
+                bio_p3: 'His works have been exhibited internationally in Arles, Havana, Venice, Los Angeles, and major institutions across China, and are held in the permanent collections of Guangdong Museum of Art, Zhejiang Art Museum, Lishui Photography Museum, and the Art Museum of Guangzhou Academy of Fine Arts.',
+                awards_kicker: 'Awards & Honors',
+                awards_heading: 'Awards & Honors',
+                pub_kicker: 'Monographs & Publications',
+                pub_heading: 'Publications',
+                pub_1: 'Chinese Contemporary Photography Catalogue: Zhang Lanpo',
+                pub_2: 'Silver Gelatin Print: Selected Works of Zhang Lanpo',
+                col_kicker: 'Public Collections',
+                col_heading: 'Public Collections',
+                contact_kicker: 'Inquiries & Representation',
+                contact_desc: 'For exhibition inquiries, acquisition requests, publication rights, and press, please contact the studio.',
+                contact_studio: 'Studio',
+                contact_location: 'Zhaoqing / Guangzhou, China',
+                contact_links: 'Navigation',
+                lb_close: 'Close',
+                lb_exhibition: 'Exhibition',
+                lb_medium: 'Medium',
+                lb_prev: 'Prev',
+                lb_next: 'Next',
+                show_all: 'Show All Group Exhibitions',
+                show_less: 'Collapse Group Exhibitions'
+            }
+        };
+
+        // ---------- Selected Artworks Data ----------
+        const artworks = [
+            {
+                id: 0,
+                year: '2026',
+                titleZh: '《巨人传》',
+                titleEn: 'Gargantua',
+                exhibitionZh: '2026《巨人传》，法国阿尔勒劳动宫',
+                exhibitionEn: '2026 Gargantua, Palais du Travail, Arles, France',
+                mediumZh: '收藏级艺术微喷 / 跨媒介影像（尺寸可变）',
+                mediumEn: 'Archival Pigment Print / Mixed-Media Photography (Variable Dimensions)',
+                descZh: '展出於法国阿尔勒劳动宫的个人项目《巨人传》，以宏阔而克制的视觉尺度，探索个体身体经验与庞大历史遗构之间的张力。',
+                descEn: 'Presented at the Palais du Travail in Arles, France, Gargantua examines the tension between bodily presence and monumental historical structures through restrained, large-scale imagery.',
+                img: 'https://placehold.co/1400x950/1E1E1E/EBEBEB?text=GARGANTUA+2026',
+                colSpan: 'md:col-span-7'
+            },
+            {
+                id: 1,
+                year: '2025',
+                titleZh: '《浮于渊》',
+                titleEn: 'Floating Over the Abyss',
+                exhibitionZh: '2025《浮于渊》，澳门婆仔屋文创空间',
+                exhibitionEn: '2025 Floating Over the Abyss, Albergue SCM, Macau',
+                mediumZh: '手工原相纸印 / 综合材料',
+                mediumEn: 'Hand-printed Silver Gelatin / Mixed Media',
+                descZh: '在时间与海域交错的场域中，作品呈现如浮光掠影般的凝视，捕捉物质沉降与意识漂浮之间的临界状态。',
+                descEn: 'Suspended between time and maritime memory, this body of work captures a liminal state between material sedimentation and drifting consciousness.',
+                img: 'https://placehold.co/1100x1200/2A2927/E6E4DF?text=FLOATING+OVER+THE+ABYSS+2025',
+                colSpan: 'md:col-span-5'
+            },
+            {
+                id: 2,
+                year: '2022',
+                titleZh: '《显生宙》',
+                titleEn: 'Phanerozoic',
+                exhibitionZh: '2022《显生宙》，上海米奥艺术中心',
+                exhibitionEn: '2022 Phanerozoic, Mio Art Center, Shanghai',
+                mediumZh: '收藏级艺术微喷 / 摄影装置',
+                mediumEn: 'Archival Pigment Print / Photographic Installation',
+                descZh: '借用地质年代“显生宙”概念，张兰坡将镜头转向地貌褶皱与文明残片，在宏观地质时间中重新审视当代影像的生成。',
+                descEn: 'Borrowing the geological eon "Phanerozoic," Zhang Lanpo turns his lens toward geological folds and remnants of civilization, rethinking contemporary image-making within deep time.',
+                img: 'https://placehold.co/1200x900/212529/DFE3E8?text=PHANEROZOIC+2022',
+                colSpan: 'md:col-span-5'
+            },
+            {
+                id: 3,
+                year: '2023',
+                titleZh: '《膛线》',
+                titleEn: 'Rifling',
+                exhibitionZh: '2023《膛线》，大理国际影会',
+                exhibitionEn: '2023 Rifling, Dali International Photography Exhibition',
+                mediumZh: '银盐摄影 / 收藏级微喷',
+                mediumEn: 'Silver Gelatin Print / Archival Pigment Print',
+                descZh: '以极具张力的构图与精密的影调控制，揭示现代工业秩序与自然肌理之间的碰撞与划痕。',
+                descEn: 'Through taut composition and meticulous tonal control, Rifling traces the friction and striations between industrial order and organic texture.',
+                img: 'https://placehold.co/1400x950/251F1C/E9E1DC?text=RIFLING+2023',
+                colSpan: 'md:col-span-7'
+            },
+            {
+                id: 4,
+                year: '2023',
+                titleZh: '《许多迷在粘滞处，在空旷处》',
+                titleEn: 'Mysteries in the Viscous, in the Open',
+                exhibitionZh: '2023，厦门三影堂摄影艺术中心',
+                exhibitionEn: '2023, Three Shadows Photography Art Centre, Xiamen',
+                mediumZh: '跨媒介影像 / 绘画与摄影',
+                mediumEn: 'Intermedia Photography & Painting',
+                descZh: '作品在粘滞的物质密度与空旷的留白之间游走，呈现东方美学中的隐喻与当代观念摄影的对话。',
+                descEn: 'Navigating between viscous materiality and expansive emptiness, this series stages a dialogue between Eastern metaphor and contemporary conceptual photography.',
+                img: 'https://placehold.co/1200x850/181818/EAEAEA?text=THREE+SHADOWS+XIAMEN+2023',
+                colSpan: 'md:col-span-6'
+            },
+            {
+                id: 5,
+                year: '2019',
+                titleZh: '《曙光》',
+                titleEn: 'Dawn',
+                exhibitionZh: '2019《曙光》，大理秘境艺术中心',
+                exhibitionEn: '2019 Dawn, Dali Mijing Art Center',
+                mediumZh: '手工原相纸印',
+                mediumEn: 'Hand-printed Silver Gelatin',
+                descZh: '早期代表性个展系列，在微光与暗部层次的极致推演中，凝练出张兰坡标志性的静谧视觉语法。',
+                descEn: 'A landmark early solo series distilling Zhang Lanpo’s signature quiet visual grammar through subtle graduations of twilight and shadow.',
+                img: 'https://placehold.co/1200x850/2C2C2C/E5E5E5?text=DAWN+2019',
+                colSpan: 'md:col-span-6'
+            }
+        ];
+
+        // ---------- Solo Exhibitions Data ----------
+        const soloExhibitions = [
+            { year: '2026', zh: '《巨人传》（法国阿尔勒劳动宫）', en: 'Gargantua, Palais du Travail, Arles, France' },
+            { year: '2025', zh: '《浮于渊》（澳门婆仔屋文创空间）', en: 'Floating Over the Abyss, Albergue SCM, Macau' },
+            { year: '2023', zh: '《许多迷在粘滞处，在空旷处》（厦门三影堂摄影艺术中心）', en: 'Mysteries in the Viscous, in the Open, Three Shadows Photography Art Centre, Xiamen' },
+            { year: '2023', zh: '《膛线》张兰坡个人作品展（大理国际影会）', en: 'Rifling — Zhang Lanpo Solo Exhibition, Dali International Photography Exhibition' },
+            { year: '2022', zh: '《显生宙》张兰坡个人作品展（上海米奥艺术中心）', en: 'Phanerozoic — Zhang Lanpo Solo Exhibition, Mio Art Center, Shanghai' },
+            { year: '2019', zh: '“曙光---张兰坡作品展”（大理秘境艺术中心）', en: 'Dawn — Zhang Lanpo Solo Exhibition, Dali Mijing Art Center' }
+        ];
+
+        // ---------- Group Exhibitions Data (Full 50+ List 2014-2025) ----------
+        const groupExhibitions = [
+            { year: '2025', text: '第十五届古巴哈瓦那双年展（古巴图书馆）' },
+            { year: '2025', text: '“破窗:当代中国新摄影”（苏州宥爱美术馆）' },
+            { year: '2025', text: '西岸艺术与设计博览会（上海西岸穹顶艺术中心）' },
+            { year: '2025', text: '【魔灯当代】艺术博览会（广州海珠国际会展中心）' },
+            { year: '2025', text: '隔空投放 第三届成都国际摄影周（成都市美术馆）' },
+            { year: '2025', text: '第六届兰州国际影像双年展（张掖摄影艺术博物馆）' },
+            { year: '2025', text: 'ART南京当代艺术博览会（南视觉国际艺术会展中心）' },
+            { year: '2025', text: '山海遗梦—东钱湖的灵光与幻象（宁波无奇美术馆）' },
+            { year: '2025', text: '现代主义赋比兴：在古典和当代之间（江苏盐城市美术馆）' },
+            { year: '2025', text: '“再造东方”（成都A4美术馆）' },
+            { year: '2025', text: '闪耀百年 深圳湾1号&百年百位大师摄影原作展（鹏瑞深圳湾1号艺术中心）' },
+            { year: '2024', text: '万象：国际高校摄影艺术邀请展（中国美术学院中国国际设计博物馆）' },
+            { year: '2024', text: '重构：当代摄影与中国传统（长沙谢子龙影像艺术馆）' },
+            { year: '2023', text: '新物种VII:思想的甲虫（成都时代美术馆）' },
+            { year: '2023', text: '《影像的余数》上海青年艺博会' },
+            { year: '2023', text: '《光影重构 —当代摄影与中国传统》（广州美术学院大学城美术馆）' },
+            { year: '2023', text: '第五届兰州国际影像双年展（兰州雁儿湾美术馆）' },
+            { year: '2023', text: '《半盐半咸》COSPACE画廊（上海M50艺术区）' },
+            { year: '2023', text: '冉起当代新加坡艺博会（新加坡）' },
+            { year: '2023', text: '集美阿尔勒发现奖提名展（厦门集美艺术馆）' },
+            { year: '2022', text: '《来回 山居-之间》第三届影像西湖艺术现场（杭州公望美术馆）' },
+            { year: '2022', text: '成都国际摄影周“高度-中国摄影名家名作展”（成都美术馆）' },
+            { year: '2022', text: '“新物种VI：剩余与冗余”（成都时代美术馆）' },
+            { year: '2022', text: '中国摄影名家百人百幅全国巡展北京&沈阳站（北京中华世纪坛，辽宁美术馆）' },
+            { year: '2021', text: '“FOTOFAIRS SHANGHAI”影像上海艺博会（上海展览中心）' },
+            { year: '2021', text: '“TOP20”十周年学术回顾展（浙江美术馆）' },
+            { year: '2021', text: '“新物种V：演化与谱系”（成都时代美术馆）' },
+            { year: '2021', text: '时空与场域：图像的绵延与重生（江苏寒山美术馆）' },
+            { year: '2021', text: '新潮动力--木星美术馆NFT艺术展（深圳）' },
+            { year: '2021', text: '济南国际摄影双年展：后像.当代影像试验场（山东艺术学院美术馆）' },
+            { year: '2021', text: '“备忘录--来自中国的十二位艺术家”ACCA GALLERY（洛杉矶比华利）' },
+            { year: '2020', text: '“分层与合成”（湖南谢子龙影像艺术馆）' },
+            { year: '2020', text: '“青年力量”邀请展（广东省美术馆）' },
+            { year: '2020', text: '“合成与退化”当代艺术邀请展（广州--观空间）' },
+            { year: '2020', text: '“BIAS”当代艺术双年展（意大利威尼斯--巴勒莫）' },
+            { year: '2020', text: 'S.A.C中国当代摄影群展-“Apertruth”实相（泰国曼谷）' },
+            { year: '2020', text: '“山海新经—中华神话元典当代艺术展”（浙江美术馆）' },
+            { year: '2020', text: '“聚焦.时尚与当代”上海国际摄影节' },
+            { year: '2020', text: '“浪奔时代--馆藏影像研究展”（广东美术馆）' },
+            { year: '2020', text: '“遭遇与相处”中韩当代摄影展（韩国）' },
+            { year: '2020', text: '中国摄影名家百人百幅收藏大展（大理、昆明、重庆、厦门、南宁、贵阳）' },
+            { year: '2020', text: '“新物种Ⅳ跨媒介当代艺术邀请展”（四川省音乐厅）' },
+            { year: '2019', text: '“PHOTO LA”洛杉矶摄影艺博会（美国洛杉矶）' },
+            { year: '2019', text: '“借山描景”当代摄影展（广州当代美术馆）' },
+            { year: '2019', text: '三影堂摄影奖作品展（北京、厦门、太原）' },
+            { year: '2019', text: '“顿”广东当代摄影展（广州当代美术馆）' },
+            { year: '2019', text: '“韶光”贵州都匀摄博会' },
+            { year: '2019', text: '“FOTOFAIRS SHANGHAI”（上海展览中心）' },
+            { year: '2019', text: '“新物种Ⅲ遗传与变异--跨媒介当代艺术邀请展”（四川省图书馆）' },
+            { year: '2019', text: '浙江丽水摄影节' },
+            { year: '2018', text: '天水摄影双年展邀请展' },
+            { year: '2018', text: '“物摄影——摄影中的物派现象”展（年代美术馆 浙江温州）' },
+            { year: '2018', text: '“艺术北京”艺术博览会（北京农展馆）' },
+            { year: '2017', text: '第三届“观看影像双年展--邀请展”（兰州）' },
+            { year: '2016', text: '宁波首届国际摄影节 摄影书展' },
+            { year: '2016', text: '《拒绝狂欢-当代摄影邀请展》北京蝴蝶效应空间' },
+            { year: '2015', text: '昆明 m50 美术馆亚洲先锋摄影师获奖作品展' },
+            { year: '2015', text: '第十一届 / 2019年第十五届连州国际摄影节' },
+            { year: '2015', text: '第六届大理国际影会' },
+            { year: '2014', text: '中国新锐摄影师群展（北京中华世纪坛）' }
+        ];
+
+        // ---------- Awards Data ----------
+        const awards = [
+            { year: '2024', text: '第十一届中国摄影年度排行榜' },
+            { year: '2023', text: '金翅鸟最佳摄影作品大奖' },
+            { year: '2020', text: '第四届中国摄影图书榜——年度摄影书' },
+            { year: '2020', text: '第七届中国摄影年度排行榜' },
+            { year: '2020', text: '第八届济南国际摄影双年展最佳摄影师奖' },
+            { year: '2019', text: '三影堂摄影奖媒体关注奖' },
+            { year: '2019', text: '金翅鸟最佳出版物大奖' },
+            { year: '2019', text: 'TOP20·2019中国当代摄影新锐' },
+            { year: '2015', text: '第二届亚洲先锋摄影师提名奖' },
+            { year: '2014', text: '年度中国十佳新锐摄影师奖' }
+        ];
+
+        // ---------- Collections Data ----------
+        const collections = [
+            { zh: '广东美术馆', en: 'Guangdong Museum of Art' },
+            { zh: '浙江美术馆', en: 'Zhejiang Art Museum' },
+            { zh: '丽水摄影博物馆', en: 'Lishui Photography Museum' },
+            { zh: '广州美术学院美术馆', en: 'Art Museum of Guangzhou Academy of Fine Arts' }
+        ];
+
+        // ---------- Rendering Functions ----------
+        function renderWorksGrid() {
+            const grid = document.getElementById('works-grid');
+            grid.innerHTML = artworks.map((w, idx) => `
+                <article class="${w.colSpan} work-card group cursor-pointer reveal" onclick="openLightbox(${idx})">
+                    <div class="w-full overflow-hidden bg-gallery-surface border border-gallery-line">
+                        <img src="${w.img}" alt="${w.titleZh}" class="w-full h-auto aspect-[4/3] md:aspect-auto md:h-[520px] lg:h-[580px] object-cover work-card-img">
+                    </div>
+                    <div class="mt-5 flex items-baseline justify-between border-b border-transparent group-hover:border-gallery-line pb-2 transition-colors">
+                        <div>
+                            <h3 class="font-serif text-xl md:text-2xl tracking-[0.04em]">
+                                ${currentLang === 'zh' ? w.titleZh : w.titleEn}
+                            </h3>
+                            <p class="text-xs text-gallery-muted tracking-[0.06em] mt-1">
+                                ${currentLang === 'zh' ? w.exhibitionZh : w.exhibitionEn}
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs text-gallery-muted ml-4 shrink-0">${w.year}</span>
+                    </div>
+                </article>
+            `).join('');
+            observeReveals();
+        }
+
+        function renderSoloList() {
+            const list = document.getElementById('solo-list');
+            list.innerHTML = soloExhibitions.map(s => `
+                <div class="py-5 md:py-6 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-12">
+                    <span class="font-mono text-sm text-gallery-muted w-20 shrink-0">${s.year}</span>
+                    <p class="text-[15px] md:text-base tracking-[0.03em] text-gallery-ink">${currentLang === 'zh' ? s.zh : s.en}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderAwards() {
+            const list = document.getElementById('awards-list');
+            list.innerHTML = awards.map(a => `
+                <div class="py-4 flex items-baseline gap-8">
+                    <span class="font-mono text-xs text-gallery-muted w-14 shrink-0">${a.year}</span>
+                    <p class="text-sm md:text-[15px] tracking-[0.03em] text-gallery-ink">${a.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCollections() {
+            const list = document.getElementById('collections-list');
+            list.innerHTML = collections.map(c => `
+                <li class="py-4 flex items-center justify-between">
+                    <span>${currentLang === 'zh' ? c.zh : c.en}</span>
+                    <span class="text-xs text-gallery-muted">${currentLang === 'zh' ? c.en : c.zh}</span>
+                </li>
+            `).join('');
+        }
+
+        function renderGroupExhibitions() {
+            const query = document.getElementById('group-search').value.trim().toLowerCase();
+            const filtered = groupExhibitions.filter(item => {
+                const matchYear = selectedYearFilter === 'ALL' ||
+                    (selectedYearFilter === 'EARLY' ? parseInt(item.year) <= 2018 : item.year === selectedYearFilter);
+                const matchQuery = !query || item.text.toLowerCase().includes(query) || item.year.includes(query);
+                return matchYear && matchQuery;
+            });
+
+            const limit = (showAllGroup || selectedYearFilter !== 'ALL' || query) ? filtered.length : 16;
+            const visibleItems = filtered.slice(0, limit);
+
+            const list = document.getElementById('group-list');
+            list.innerHTML = visibleItems.map(g => `
+                <div class="py-3.5 md:py-4 flex items-baseline gap-6 md:gap-12">
+                    <span class="font-mono text-xs text-gallery-muted w-14 shrink-0">${g.year}</span>
+                    <p class="text-sm tracking-[0.02em] text-gallery-ink/90">${g.text}</p>
+                </div>
+            `).join('');
+
+            const countLabel = document.getElementById('group-count-label');
+            countLabel.textContent = currentLang === 'zh'
+                ? `显示 ${visibleItems.length} / ${filtered.length} 场展览记录`
+                : `Showing ${visibleItems.length} of ${filtered.length} exhibitions`;
+
+            const toggleBtn = document.getElementById('toggle-group-btn');
+            const toggleText = document.getElementById('toggle-group-text');
+            if (filtered.length <= 16 || selectedYearFilter !== 'ALL' || query) {
+                toggleBtn.classList.add('hidden');
+            } else {
+                toggleBtn.classList.remove('hidden');
+                toggleText.textContent = showAllGroup ? i18n[currentLang].show_less : i18n[currentLang].show_all;
+            }
+        }
+
+        function setYearFilter(year) {
+            selectedYearFilter = year;
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                if (btn.dataset.year === year) {
+                    btn.classList.add('bg-gallery-ink', 'text-white', 'border-gallery-ink');
+                    btn.classList.remove('border-gallery-line');
+                } else {
+                    btn.classList.remove('bg-gallery-ink', 'text-white', 'border-gallery-ink');
+                    btn.classList.add('border-gallery-line');
+                }
+            });
+            renderGroupExhibitions();
+        }
+
+        function toggleShowAllGroup() {
+            showAllGroup = !showAllGroup;
+            renderGroupExhibitions();
+        }
+
+        // ---------- Language Switcher ----------
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+            // Update active button classes
+            ['btn-lang-zh', 'btn-lang-zh-m'].forEach(id => {
+                const el = document.getElementById(id);
+                el.className = lang === 'zh' ? 'lang-active cursor-pointer' : 'text-gallery-muted cursor-pointer hover:text-gallery-ink';
+            });
+            ['btn-lang-en', 'btn-lang-en-m'].forEach(id => {
+                const el = document.getElementById(id);
+                el.className = lang === 'en' ? 'lang-active cursor-pointer' : 'text-gallery-muted cursor-pointer hover:text-gallery-ink';
+            });
+
+            // Update static data-i18n nodes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.textContent = i18n[lang][key];
+                }
+            });
+
+            renderWorksGrid();
+            renderSoloList();
+            renderCollections();
+            renderGroupExhibitions();
+            if (!document.getElementById('lightbox').classList.contains('hidden-modal')) {
+                updateLightboxContent();
+            }
+        }
+
+        // ---------- Hero Slider Logic ----------
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+        const counter = document.getElementById('hero-counter');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('w-8', 'bg-white');
+            dots[currentSlide].classList.add('w-4', 'bg-white/40');
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.remove('w-4', 'bg-white/40');
+            dots[currentSlide].classList.add('w-8', 'bg-white');
+            counter.textContent = `0${currentSlide + 1} / 0${slides.length}`;
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(() => goToSlide(currentSlide + 1), 6000);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+
+        document.getElementById('hero-prev').addEventListener('click', () => { stopAutoSlide(); goToSlide(currentSlide - 1); startAutoSlide(); });
+        document.getElementById('hero-next').addEventListener('click', () => { stopAutoSlide(); goToSlide(currentSlide + 1); startAutoSlide(); });
+
+        const heroSection = document.getElementById('hero-slider');
+        heroSection.addEventListener('mouseenter', stopAutoSlide);
+        heroSection.addEventListener('mouseleave', startAutoSlide);
+
+        // Touch swipe support for Hero Slider
+        let touchStartX = 0;
+        heroSection.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        heroSection.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 50) {
+                stopAutoSlide();
+                goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+                startAutoSlide();
+            }
+        }, { passive: true });
+
+        // ---------- Lightbox Logic ----------
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden-modal');
+            lb.classList.add('visible-modal');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('visible-modal');
+            lb.classList.add('hidden-modal');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxContent() {
+            const w = artworks[currentLightboxIndex];
+            document.getElementById('lb-counter').textContent = `0${currentLightboxIndex + 1} / 0${artworks.length}`;
+            document.getElementById('lb-image').src = w.img;
+            document.getElementById('lb-image').alt = w.titleZh;
+            document.getElementById('lb-year').textContent = w.year;
+            document.getElementById('lb-title-zh').textContent = w.titleZh;
+            document.getElementById('lb-title-en').textContent = w.titleEn;
+            document.getElementById('lb-exhibition').textContent = currentLang === 'zh' ? w.exhibitionZh : w.exhibitionEn;
+            document.getElementById('lb-medium').textContent = currentLang === 'zh' ? w.mediumZh : w.mediumEn;
+            document.getElementById('lb-desc').textContent = currentLang === 'zh' ? w.descZh : w.descEn;
+        }
+
+        function prevLightbox() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + artworks.length) % artworks.length;
+            updateLightboxContent();
+        }
+
+        function nextLightbox() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % artworks.length;
+            updateLightboxContent();
+        }
+
+        // Keyboard navigation for Lightbox
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('lightbox').classList.contains('visible-modal')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') prevLightbox();
+                if (e.key === 'ArrowRight') nextLightbox();
+            }
+        });
+
+        // ---------- Mobile Menu ----------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ---------- Intersection Observer for Reveal Animations ----------
+        function observeReveals() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // ---------- Init ----------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWorksGrid();
+            renderSoloList();
+            renderAwards();
+            renderCollections();
+            renderGroupExhibitions();
+            observeReveals();
+            startAutoSlide();
+        });
+    </script>
+</body>
+</html>
