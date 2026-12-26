@@ -1,98 +1,633 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>张兰坡 Zhang Lanpo</title>
-<style>
-:root{--bg:#08090c;--line:#2b3041;--text:#dddcda;--dim:#8a8c95;--dawn:#d99a8c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:16px/1.9 "Songti SC","Noto Serif SC",SimSun,serif}
-a{color:inherit;text-decoration:none}a:hover,.on{color:var(--dawn)}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 30px;padding:20px 4vw;border-bottom:1px solid var(--line)}
-header b{font-weight:400;font-size:22px;letter-spacing:.18em}
-nav{display:flex;flex-wrap:wrap;gap:22px}
-input,button{font:inherit;background:none;color:inherit;border:0;cursor:pointer}
-input{border-bottom:1px solid var(--line);width:9em;cursor:text}
-main{padding:32px 4vw 90px}
-h1{font-weight:400;font-size:28px;letter-spacing:.1em;margin-bottom:16px}
-h2{font-weight:400;font-size:20px;margin:56px 0 14px}
-img{display:block;max-width:100%}
-#hero{height:80vh;width:100%;object-fit:contain;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:44px 26px}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}
-small{color:var(--dim);display:block}
-.filter{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px;color:var(--dim)}
-.series{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr);gap:4vw;align-items:start}
-.text{white-space:pre-line;color:var(--dim);max-width:40em;margin-bottom:24px}
-figure{margin-bottom:56px;text-align:center;cursor:zoom-in}
-figure img{margin:0 auto;max-height:88vh}
-figcaption{color:var(--dim);font-size:14px;margin-top:8px}
-li{list-style:none;display:grid;grid-template-columns:7em 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
-article{display:grid;grid-template-columns:3fr 2fr;gap:4vw;align-items:end;margin-top:64px}article img{width:100%}article h2{margin-top:0}
-#box{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9}
-#box.open{display:flex}#box img{max-height:84vh;max-width:96vw}
-#box button{padding:8px 20px}
-@media(max-width:700px){article{grid-template-columns:1fr;gap:12px}.series{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:24px 12px}#hero{height:60vh}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>张兰坡 Zhang Lanpo — tangyanning.com</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #141414;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --soft: #f7f7f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav a:hover, .lang-btn:hover { color: var(--ink); }
+    .lang-btn {
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero {
+      position: relative;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 28px 0;
+    }
+    .slider-window {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      touch-action: pan-y;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide {
+      min-width: 100%;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      align-items: stretch;
+    }
+    .slide-img-box {
+      background: #111111;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .slide-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-meta {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fff;
+    }
+    .slide-kicker {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .slide-title {
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .slide-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .detail-link {
+      display: inline-block;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      width: fit-content;
+    }
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 4px;
+    }
+    .arrow-group { display: flex; gap: 10px; }
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .arrow-btn:hover { border-color: var(--ink); }
+    .dots { display: flex; gap: 8px; }
+    .dot {
+      width: 24px;
+      height: 4px;
+      background: #dcdcdc;
+    }
+    .dot.active { background: var(--ink); }
+
+    section {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 72px 28px;
+      border-top: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 36px;
+      gap: 16px;
+    }
+    .sec-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 44px 32px;
+    }
+    .work-card {
+      cursor: pointer;
+    }
+    .work-thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .work-card:hover .work-thumb img { transform: scale(1.02); }
+    .work-title { font-size: 17px; font-weight: 500; }
+    .work-info { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 40px;
+    }
+    .archive-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+    }
+    .archive-group h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .archive-group ul {
+      list-style: none;
+      font-size: 14px;
+      color: #2b2b2b;
+    }
+    .archive-group li {
+      padding: 6px 0;
+      border-bottom: 1px dashed #efefef;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 16, 16, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      color: var(--ink);
+      max-width: 1040px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      position: relative;
+    }
+    .modal-img {
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-body {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 18px;
+      line-height: 1;
+      z-index: 2;
+    }
+    .modal-meta { font-size: 13px; color: var(--muted); }
+    .modal-note { font-size: 14px; color: #222; white-space: pre-line; }
+
+    footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 28px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .slide, .works-grid, .bio-grid, .archive-list, .modal-box {
+        grid-template-columns: 1fr;
+      }
+      nav { gap: 14px; font-size: 13px; }
+      .slide-meta { padding: 24px 20px; }
+    }
+  </style>
 </head>
 <body>
-<header><a href="#"><b>张兰坡　Zhang Lanpo</b></a><nav></nav>
-<div><input id="q" type="search" aria-label="搜索"> <button id="lang"></button></div></header>
-<main></main>
-<div id="box" role="dialog"><img alt=""><p></p><div><button data-d="-1">上一张</button><button data-d="0">关闭</button><button data-d="1">下一张</button></div></div>
-<script src="data.js"></script>
-<script>
-const $=s=>document.querySelector(s),main=$("main"),box=$("#box");
-let L=0,timer,year="",list=[],at=0;
-const t=a=>a[L];
-const src=(p,i)=>`images/${p}${i?"/"+String(i).padStart(2,"0"):""}.jpg`;
-const menu=[["photo","摄影","Photography"],["painting","油画","Painting"],["exhibitions","展览","Exhibitions"],["writings","评论","Writings"],["news","新闻","News"],["about","关于","About"],["contact","联系","Contact"]];
-const cards=a=>`<div class="grid">${a.map(s=>`<a href="#${s.id}">${s.count?`<img loading="lazy" src="${src(s.id,1)}" alt="">`:""}${t(s.name)}<small>${s.year}</small></a>`).join("")}</div>`;
-const rows=a=>`<ul>${a.map(x=>`<li><span>${x.date}</span>${x.link?`<a href="${x.link}">${t(x.title)}</a>`:`<span>${t(x.title)}</span>`}</li>`).join("")}</ul>`;
-const images=s=>Array.from({length:s.count},(_,i)=>{const c=s.captions[i]||"";return `<figure tabindex="0"><img loading="lazy" src="${src(s.id,i+1)}" alt="${c}"><figcaption>${c}</figcaption></figure>`}).join("");
-const h1=k=>`<h1>${t(menu.find(m=>m[0]===k).slice(1))}</h1>`;
-function show(){
- clearInterval(timer);box.classList.remove("open");
- const h=location.hash.slice(1),s=series.find(x=>x.id===h),q=$("#q").value.trim().toLowerCase();
- $("nav").innerHTML=menu.map(m=>`<a class="${h===m[0]||s?.kind===m[0]?"on":""}" href="#${m[0]}">${t(m.slice(1))}</a>`).join("");
- $("#lang").textContent=L?"中文":"EN";$("#q").placeholder=L?"Search":"搜索";
- if(q){
-  const hit=x=>JSON.stringify(x).toLowerCase().includes(q);
-  main.innerHTML=cards(series.filter(hit))+rows([...news,...exhibitions,...writings].filter(hit));
- }else if(s){
-  main.innerHTML=`<div class="series"><div><h1>${t(s.name)}</h1><small>${s.year}</small><p class="text">${t(s.text)}</p><a href="#${s.kind}">${L?"All series":"返回全部系列"}</a></div><div>${images(s)}</div></div>`;
- }else if(h==="photo"||h==="painting"){
-  const all=series.filter(x=>x.kind===h),years=[...new Set(all.map(x=>x.year))];
-  if(!years.includes(year))year="";
-  main.innerHTML=h1(h)+`<div class="filter">${["",...years].map(y=>`<button data-y="${y}" class="${y===year?"on":""}">${y||(L?"All":"全部")}</button>`).join("")}</div>`+cards(all.filter(x=>!year||x.year===year));
- }else if(h==="exhibitions") main.innerHTML=h1(h)+rows(exhibitions)+`<h2>${L?"Installation views":"展览现场"}</h2>`+images(views);
- else if(h==="writings") main.innerHTML=h1(h)+rows(writings);
- else if(h==="news") main.innerHTML=h1(h)+rows(news);
- else if(h==="contact") main.innerHTML=h1(h)+`<p class="text">${t(contact)}</p>`;
- else if(h==="about") main.innerHTML=h1(h)+`<p class="text">${t(cv)}</p>`+images(portraits);
- else{
-  main.innerHTML=`<img id="hero" src="${src(home[0])}" alt="">${news.slice(0,4).map(n=>`<article>${n.img?`<img loading="lazy" src="${src(n.img)}" alt="">`:""}<div><small>${n.date}</small><h2>${n.link?`<a href="${n.link}">${t(n.title)}</a>`:t(n.title)}</h2><p class="text">${t(n.text)}</p></div></article>`).join("")}<h2>${L?"Series":"作品系列"}</h2>${cards(series)}`;
-  let i=0;
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
-   timer=setInterval(()=>{i=(i+1)%home.length;$("#hero").src=src(home[i])},6000);
-  $("#hero").onclick=()=>location.hash=home[i].split("/")[0];
- }
-}
-function open(i){at=(i+list.length)%list.length;const f=list[at];box.querySelector("img").src=f.querySelector("img").src;box.querySelector("p").textContent=f.innerText;box.classList.add("open")}
-main.onclick=e=>{
- if(e.target.dataset.y!==undefined){year=e.target.dataset.y;return show()}
- const f=e.target.closest("figure");if(f){list=[...main.querySelectorAll("figure")];open(list.indexOf(f))}};
-box.onclick=e=>{const d=+e.target.dataset.d;d?open(at+d):box.classList.remove("open")};
-onkeydown=e=>{
- if(e.key==="Enter"&&e.target.matches("figure"))return e.target.click();
- if(!box.classList.contains("open"))return;
- if(e.key==="Escape")box.classList.remove("open");
- if(e.key==="ArrowRight")open(at+1);if(e.key==="ArrowLeft")open(at-1)};
-$("#lang").onclick=()=>{L=1-L;show()};
-$("#q").oninput=show;
-onhashchange=()=>{$("#q").value="";show();scrollTo(0,0)};
-show();
-</script>
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand" id="brandText">张兰坡 · ZHANG LANPO</a>
+      <nav>
+        <a href="#works" id="navWorks">作品 Works</a>
+        <a href="#bio" id="navBio">简介 Bio</a>
+        <a href="#archive" id="navArchive">履历与展览 Archive</a>
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="slider-window" id="sliderWindow">
+        <div class="slider-track" id="sliderTrack"></div>
+      </div>
+      <div class="slider-controls">
+        <div class="arrow-group">
+          <button class="arrow-btn" id="prevBtn" type="button" aria-label="Previous">←</button>
+          <button class="arrow-btn" id="nextBtn" type="button" aria-label="Next">→</button>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+
+    <section id="works">
+      <div class="sec-head">
+        <h2 class="sec-title" id="worksHeading">代表作品与系列</h2>
+        <span class="sec-sub" id="worksSub">点击作品查看大图与说明</span>
+      </div>
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <section id="bio">
+      <div class="sec-head">
+        <h2 class="sec-title" id="bioHeading">艺术家简介</h2>
+        <span class="sec-sub">tangyanning.com</span>
+      </div>
+      <div class="bio-grid">
+        <div>
+          <p id="bioOrigin">祖籍湖南，生于兰州，广州美术学院硕士，现居广东肇庆。</p>
+        </div>
+        <div>
+          <p id="bioStatement">
+            张兰坡长期从事当代摄影、暗房手工印放与跨媒介图像创作，关注空间、时间、自然遗存与观看机制之间的张力。作品曾入选多个国内外双年展、摄影节与艺术博览会，并获三影堂摄影奖媒体关注奖、金翅鸟奖及中国摄影图书榜等荣誉，由广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等机构收藏。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive">
+      <div class="sec-head">
+        <h2 class="sec-title" id="archiveHeading">个展、出版、收藏与奖项</h2>
+        <span class="sec-sub" id="archiveSub">2014–2026 档案摘要</span>
+      </div>
+      <div class="archive-list">
+        <div class="archive-group">
+          <h3 id="soloTitle">个展 Solo Exhibitions</h3>
+          <ul>
+            <li>2026 《巨人传》— 法国阿尔勒劳动宫</li>
+            <li>2025 《浮于渊》— 澳门婆仔屋文创空间</li>
+            <li>2023 《许多迷在粘滞处，在空旷处》— 厦门三影堂摄影艺术中心</li>
+            <li>2023 《膛线》— 大理国际影会</li>
+            <li>2022 《显生宙》— 上海米奥艺术中心</li>
+            <li>2019 “曙光”张兰坡作品展 — 大理秘境艺术中心</li>
+          </ul>
+        </div>
+        <div class="archive-group">
+          <h3 id="awardTitle">出版、收藏与获奖 Publications, Collections & Awards</h3>
+          <ul>
+            <li>2024 第十一届中国摄影年度排行榜</li>
+            <li>2023 金翅鸟最佳摄影作品大奖</li>
+            <li>2020 第四届中国摄影图书榜 — 年度摄影书</li>
+            <li>2020 第七届中国摄影年度排行榜 / 第八届济南国际摄影双年展最佳摄影师奖</li>
+            <li>2019 三影堂摄影奖媒体关注奖 / 金翅鸟最佳出版物大奖 / TOP20中国当代摄影新锐</li>
+            <li>出版：《中国当代摄影图录系列—张兰坡卷》（2016）、《原相纸印-张兰坡作品选》（2019）</li>
+            <li>收藏：广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> tangyanning.com · Zhang Lanpo</span>
+    <span>Single-file artist archive</span>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeModal" type="button" aria-label="Close">×</button>
+      <div class="modal-img"><img id="modalImg" src="" alt="" /></div>
+      <div class="modal-body">
+        <div class="modal-meta" id="modalMeta"></div>
+        <h3 id="modalTitle" style="font-size:22px;font-weight:500;"></h3>
+        <div class="modal-note" id="modalNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKS = [
+      {
+        id: "juren",
+        img: "./juren5.jpg",
+        zh: {
+          kicker: "个展 · 2026",
+          title: "《巨人传》",
+          meta: "法国阿尔勒劳动宫 · 影像与空间装置",
+          desc: "围绕尺度、凝视与场域关系展开的系列创作，呈现巨型视觉结构与日常空间的交错。",
+          note: "《巨人传》呈现于法国阿尔勒劳动宫。作品在宏大尺度与细微质感之间制造张力，引导观众重新审视图像在公共建筑空间中的存在方式。"
+        },
+        en: {
+          kicker: "Solo Exhibition · 2026",
+          title: "Gargantua",
+          meta: "Bourse du Travail, Arles · Photography & Installation",
+          desc: "A body of work exploring scale, gaze, and spatial tension across architectural environments.",
+          note: "Presented in Arles, France, this series examines contrasts between monumental scale and material detail within an institutional space."
+        }
+      },
+      {
+        id: "shuguang",
+        img: "./shuguang.jpg",
+        zh: {
+          kicker: "个展 · 2019",
+          title: "“曙光”张兰坡作品展",
+          meta: "大理秘境艺术中心 · 摄影与暗房实验",
+          desc: "聚焦光线初现、边界消融与自然地貌中的静谧时刻。",
+          note: "“曙光”系列以克制的影调与层次记录微光变化，在自然景观与心理时间之间建立安静的对话。"
+        },
+        en: {
+          kicker: "Solo Exhibition · 2019",
+          title: "Dawn",
+          meta: "Mijing Art Center, Dali · Photography",
+          desc: "Quiet studies of early light, shifting thresholds, and natural terrain.",
+          note: "The Dawn series uses restrained tonal gradations to trace subtle shifts of light between landscape and memory."
+        }
+      },
+      {
+        id: "dingfengbo",
+        img: "./dingfengbo.jpg",
+        zh: {
+          kicker: "作品档案 · 影像系列",
+          title: "《定风波》系列档案",
+          meta: "tangyanning.com · 影像作品",
+          desc: "探索动势、停顿与环境气流中的视觉痕迹。点击可查看完整作品说明。",
+          note: "本条目对应仓库中的 dingfengbo.jpg 图像文件。你可以在此处补充具体创作年份、尺寸、银盐或数码输出工艺及展览文献。"
+        },
+        en: {
+          kicker: "Archive · Photographic Work",
+          title: "Dingfengbo Series",
+          meta: "tangyanning.com · Photography",
+          desc: "Visual studies of motion, stillness, and atmospheric trace.",
+          note: "Linked to dingfengbo.jpg in the repository. Add exact year, dimensions, printing process, and exhibition notes here."
+        }
+      },
+      {
+        id: "painting",
+        img: "./painting01.jpg",
+        zh: {
+          kicker: "绘画与跨媒介 · 档案",
+          title: "绘画作品系列（01）",
+          meta: "tangyanning.com · 绘画与图像实验",
+          desc: "连接绘画笔触、材质肌理与当代图像语言的探索。",
+          note: "本条目对应仓库中的 painting01.jpg 图像文件。你可以在此处补充画作尺寸、媒介材料及创作背景。"
+        },
+        en: {
+          kicker: "Painting & Cross-Media · Archive",
+          title: "Painting Work 01",
+          meta: "tangyanning.com · Painting & Image",
+          desc: "Exploring brushwork, surface texture, and contemporary visual language.",
+          note: "Linked to painting01.jpg in the repository. Add dimensions, medium, and contextual notes here."
+        }
+      },
+      {
+        id: "chibi",
+        img: "./chibi.jpg",
+        zh: {
+          kicker: "作品档案 · 影像系列",
+          title: "《赤壁》系列档案",
+          meta: "tangyanning.com · 影像作品",
+          desc: "以历史意象与当代现场对照的视觉叙事。点击查看大图与说明。",
+          note: "本条目对应仓库中的 chibi.jpg 图像文件。你可以在此处补充具体拍摄地点、年份、版数与策展说明。"
+        },
+        en: {
+          kicker: "Archive · Photographic Work",
+          title: "Chibi Series",
+          meta: "tangyanning.com · Photography",
+          desc: "Visual inquiry juxtaposing historical resonance and contemporary site.",
+          note: "Linked to chibi.jpg in the repository. Add location, year, edition details, and curatorial notes here."
+        }
+      }
+    ];
+
+    let lang = "zh";
+    let currentSlide = 0;
+    let startX = 0;
+
+    const track = document.getElementById("sliderTrack");
+    const dotsEl = document.getElementById("dots");
+    const gridEl = document.getElementById("worksGrid");
+    const modal = document.getElementById("modal");
+
+    function renderAll() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中";
+      document.getElementById("navWorks").textContent = lang === "zh" ? "作品 Works" : "Works";
+      document.getElementById("navBio").textContent = lang === "zh" ? "简介 Bio" : "Bio";
+      document.getElementById("navArchive").textContent = lang === "zh" ? "履历与展览 Archive" : "Archive";
+      document.getElementById("worksHeading").textContent = lang === "zh" ? "代表作品与系列" : "Selected Works & Series";
+      document.getElementById("worksSub").textContent = lang === "zh"
+        ? "点击作品查看大图与说明"
+        : "Click any work to view large image and notes";
+      document.getElementById("bioHeading").textContent = lang === "zh" ? "艺术家简介" : "Artist Biography";
+      document.getElementById("bioOrigin").textContent = lang === "zh"
+        ? "祖籍湖南，生于兰州，广州美术学院硕士，现居广东肇庆。"
+        : "Ancestral home Hunan; born in Lanzhou; MFA, Guangzhou Academy of Fine Arts; based in Zhaoqing, Guangdong.";
+      document.getElementById("bioStatement").textContent = lang === "zh"
+        ? "张兰坡长期从事当代摄影、暗房手工印放与跨媒介图像创作，关注空间、时间、自然遗存与观看机制之间的张力。作品曾入选多个国内外双年展、摄影节与艺术博览会，并获三影堂摄影奖媒体关注奖、金翅鸟奖及中国摄影图书榜等荣誉，由广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等机构收藏。"
+        : "Zhang Lanpo works across contemporary photography, darkroom printing, and cross-media imagery, examining tensions among space, time, natural remains, and perception. His works have been shown in international biennials, photography festivals, and art fairs, recognized by the Three Shadows Photography Award, Golden Bird Award, and China Photography Book List, and held in collections including Guangdong Museum of Art, Zhejiang Art Museum, Lishui Photography Museum, and the Art Museum of Guangzhou Academy of Fine Arts.";
+      document.getElementById("archiveHeading").textContent = lang === "zh" ? "个展、出版、收藏与奖项" : "Solo Exhibitions, Publications, Collections & Awards";
+      document.getElementById("soloTitle").textContent = lang === "zh" ? "个展 Solo Exhibitions" : "Solo Exhibitions";
+      document.getElementById("awardTitle").textContent = lang === "zh"
+        ? "出版、收藏与获奖 Publications, Collections & Awards"
+        : "Publications, Collections & Awards";
+
+      const slidesData = WORKS.slice(0, 4);
+      track.innerHTML = slidesData.map((w) => {
+        const d = w[lang];
+        return `
+          <div class="slide">
+            <div class="slide-img-box" onclick="openModal('${w.id}')">
+              <img src="${w.img}" alt="${d.title}" />
+            </div>
+            <div class="slide-meta">
+              <div>
+                <div class="slide-kicker">${d.kicker}</div>
+                <h1 class="slide-title">${d.title}</h1>
+                <p class="slide-desc">${d.desc}</p>
+              </div>
+              <button class="detail-link" type="button" onclick="openModal('${w.id}')">
+                ${lang === "zh" ? "查看作品说明 →" : "View Work Notes →"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dotsEl.innerHTML = slidesData.map((_, i) =>
+        `<button class="dot ${i === currentSlide ? "active" : ""}" type="button" onclick="goSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+      ).join("");
+
+      gridEl.innerHTML = WORKS.map(w => {
+        const d = w[lang];
+        return `
+          <article class="work-card" onclick="openModal('${w.id}')">
+            <div class="work-thumb"><img src="${w.img}" alt="${d.title}" loading="lazy" /></div>
+            <div class="work-title">${d.title}</div>
+            <div class="work-info">${d.meta}</div>
+          </article>
+        `;
+      }).join("");
+
+      updateSliderPosition();
+    }
+
+    function goSlide(idx) {
+      const total = 4;
+      currentSlide = (idx + total) % total;
+      updateSliderPosition();
+      document.querySelectorAll(".dot").forEach((el, i) => {
+        el.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    function updateSliderPosition() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    function openModal(id) {
+      const work = WORKS.find(item => item.id === id);
+      if (!work) return;
+      const d = work[lang];
+      document.getElementById("modalImg").src = work.img;
+      document.getElementById("modalImg").alt = d.title;
+      document.getElementById("modalMeta").textContent = `${d.kicker} · ${d.meta}`;
+      document.getElementById("modalTitle").textContent = d.title;
+      document.getElementById("modalNote").textContent = d.note;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => goSlide(currentSlide - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goSlide(currentSlide + 1));
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      renderAll();
+    });
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    const sliderWindow = document.getElementById("sliderWindow");
+    sliderWindow.addEventListener("pointerdown", e => { startX = e.clientX; });
+    sliderWindow.addEventListener("pointerup", e => {
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 45) goSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderAll();
+  </script>
 </body>
 </html>
