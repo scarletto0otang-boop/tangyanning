@@ -7,11 +7,11 @@
   <style>
     :root {
       --bg: #ffffff;
-      --ink: #111111;
-      --muted: #666666;
-      --line: #eeeeee;
-      --accent: #b85d3b;
-      --soft: #fafafa;
+      --ink: #141414;
+      --muted: #6e6e6e;
+      --line: #ebebeb;
+      --accent: #a64b2a;
+      --soft: #f7f7f6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -19,135 +19,206 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.7;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* 顶部导航 */
+    /* 顶部导览：克制、宽敞、美术馆目录感 */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 18px 40px;
+      padding: 20px 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
     }
-    .brand { font-size: 17px; font-weight: 600; }
+    .brand {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 28px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       flex-wrap: wrap;
     }
+    .nav-links a { text-transform: none; font-size: 14px; letter-spacing: 0.01em; color: var(--ink); }
     .nav-links a:hover, .nav-links button:hover { color: var(--muted); }
     .lang-btn {
       font-size: 12px;
-      border: 1px solid #dddddd;
-      padding: 2px 8px;
+      border: 1px solid #dcdcdc;
+      padding: 3px 10px;
       color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
     }
+    .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
 
-    /* 主页容器 */
+    /* 主容器 */
     .page-wrap {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 52px 40px 96px;
+      padding: 64px 48px 112px;
     }
 
-    /* 网格（原比例显示，不裁切） */
+    /* 首屏策展引言区 */
+    .hero-statement {
+      max-width: 820px;
+      padding-bottom: 56px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 400;
+      line-height: 1.28;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+    .hero-lead {
+      font-size: 15px;
+      color: #3a3a3a;
+      max-width: 66ch;
+    }
+
+    /* 栏目头部 */
+    .sec-head {
+      margin: 84px 0 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .sec-head.first-sec { margin-top: 0; padding-top: 0; border-top: none; }
+    .sec-head h2 {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+    .sec-head span { font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+
+    /* 四列画廊网格（原比例完整呈现，不裁切） */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 44px 32px;
+      gap: 52px 36px;
       align-items: start;
     }
     .card { cursor: pointer; }
     .card-img {
       width: 100%;
       background: var(--soft);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
       overflow: hidden;
     }
     .card-img img {
       width: 100%;
       height: auto;
       display: block;
-      transition: opacity 0.25s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
-    .card:hover .card-img img { opacity: 0.88; }
+    .card:hover .card-img img {
+      transform: scale(1.015);
+      opacity: 0.92;
+    }
     .card-title {
       font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
       font-style: italic;
-      font-size: 16px;
-      font-weight: 500;
-      margin-bottom: 4px;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.45;
+      margin-bottom: 6px;
     }
     .card-meta {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .card-excerpt {
       font-size: 13px;
-      color: #333333;
-      line-height: 1.6;
-      margin-bottom: 10px;
+      color: #3a3a3a;
+      line-height: 1.68;
+      margin-bottom: 12px;
     }
     .card-link {
       font-size: 12px;
       color: var(--accent);
-      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-block;
+    }
+    .card:hover .card-link { text-decoration: underline; }
+
+    /* 艺术家简介排版 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .about-body {
+      font-size: 15px;
+      color: #2c2c2c;
+      max-width: 68ch;
+      line-height: 1.85;
     }
 
-    /* 分区标题 */
-    .sec-head {
-      margin: 68px 0 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .sec-head h2 { font-size: 18px; font-weight: 500; }
-    .sec-head span { font-size: 12px; color: var(--muted); }
-
-    /* 《拨清波》详情页 */
+    /* 《拨清波》独立详情视图 */
     .detail-view {
       display: none;
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 28px 100px;
+      padding: 48px 32px 112px;
     }
     .detail-view.active { display: block; }
     .detail-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 20px;
-      margin-bottom: 36px;
+      padding-bottom: 24px;
+      margin-bottom: 44px;
       border-bottom: 1px solid var(--line);
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .back-btn {
       font-size: 13px;
       border: 1px solid var(--ink);
-      padding: 6px 16px;
+      padding: 7px 18px;
+      transition: background 0.2s, color 0.2s;
     }
     .back-btn:hover { background: var(--ink); color: #ffffff; }
     .doc-link {
@@ -156,4 +227,430 @@
       border-bottom: 1px solid var(--muted);
     }
     .work-h1 {
-      font-family: Georgia, "Noto Serif SC
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .work-meta { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .statement-text {
+      font-size: 15px;
+      color: #222222;
+      white-space: pre-line;
+      max-width: 74ch;
+      line-height: 1.9;
+      margin-bottom: 56px;
+    }
+    .main-work-figure {
+      margin-bottom: 72px;
+      background: var(--soft);
+    }
+    .main-work-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .figure-cap {
+      padding: 12px 4px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .detail-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+    .detail-item {
+      background: var(--soft);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .detail-item.revealed { opacity: 1; transform: translateY(0); }
+    .detail-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .detail-item-cap {
+      padding: 12px 4px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 系列弹窗 */
+    .series-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(14, 14, 14, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .series-modal.open { display: flex; }
+    .series-modal-box {
+      width: 100%;
+      max-width: 1320px;
+      max-height: 88vh;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .series-modal-head {
+      padding: 22px 32px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg);
+    }
+    .series-modal-title {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 21px;
+      font-weight: 400;
+    }
+    .series-modal-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .modal-close-btn {
+      font-size: 13px;
+      border: 1px solid #d8d8d8;
+      padding: 6px 16px;
+      color: var(--ink);
+    }
+    .modal-close-btn:hover { border-color: var(--ink); }
+    .series-modal-body {
+      padding: 32px;
+      overflow-y: auto;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px 28px;
+      align-items: start;
+    }
+
+    /* 工作照左右自动滑动弹窗 */
+    .studio-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(14, 14, 14, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .studio-modal.open { display: flex; }
+    .studio-modal-box {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .studio-modal-head {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      border: 1px solid #dcdcdc;
+      padding: 5px 13px;
+      font-size: 12px;
+    }
+    .ctrl-btn:hover, .ctrl-btn.active {
+      border-color: var(--ink);
+      background: var(--soft);
+    }
+    .slider-viewport {
+      position: relative;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-item {
+      min-width: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .slide-item img {
+      max-width: 100%;
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .slide-cap {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 28px 22px;
+      flex-wrap: wrap;
+    }
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #dcdcdc;
+    }
+    .slide-dot.active { background: var(--ink); }
+
+    /* 全屏大图灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 12, 12, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; object-fit: contain; display: block; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    footer {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 36px 48px 64px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .modal-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .page-wrap, footer { padding-left: 22px; padding-right: 22px; }
+      .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 36px; }
+      .series-modal, .studio-modal { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand" onclick="showHome(event)">Zhang Lanpo · 张兰坡</a>
+      <nav class="nav-links">
+        <a href="#projects" id="navProjects" onclick="showHome()">作品</a>
+        <a href="#paintings" id="navPaintings" onclick="showHome()">油画系列</a>
+        <a href="#studio" id="navStudio" onclick="showHome()">工作照</a>
+        <a href="#about" id="navAbout" onclick="showHome()">关于</a>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="homeView">
+    <!-- 策展级开篇 -->
+    <section class="hero-statement">
+      <div class="hero-kicker" id="heroKicker">SELECTED WORKS &amp; ARCHIVE · TANGYANNING.COM</div>
+      <h1 class="hero-title" id="heroTitle">张兰坡 · 摄影、油画与空间现场文献</h1>
+      <p class="hero-lead" id="heroLead">
+        以克制的画廊结构呈现代理作品、系列油画档案与工作室现场记录。点击重点作品查看完整文本与细节，或打开独立系列窗口浏览。
+      </p>
+    </section>
+
+    <!-- 重点作品导览 -->
+    <section id="projects">
+      <div class="sec-head first-sec">
+        <h2 id="featuredHeading">重点项目 · Selected Works</h2>
+        <span id="featuredSub">Curated Index</span>
+      </div>
+      <div class="grid-4" id="featuredGrid"></div>
+    </section>
+
+    <!-- 四个油画系列弹窗入口 -->
+    <section id="paintings">
+      <div class="sec-head">
+        <h2 id="paintingsHeading">油画系列 · Oil Paintings</h2>
+        <span id="paintingsHint">点击卡片打开对应系列弹窗</span>
+      </div>
+      <div class="grid-4" id="seriesEntryGrid"></div>
+    </section>
+
+    <!-- 工作照：主页单张封面，点击左右自动滑动 -->
+    <section id="studio">
+      <div class="sec-head">
+        <h2 id="studioHeading">工作照 · Studio</h2>
+        <span id="studioHint">主页展示单张封面，点击进入左右自动滑动</span>
+      </div>
+      <div class="grid-4" id="studioSingleGrid"></div>
+    </section>
+
+    <!-- 艺术家简介 -->
+    <section id="about">
+      <div class="sec-head">
+        <h2 id="aboutHeading">关于艺术家 · About</h2>
+        <span>tangyanning.com</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-label" id="aboutLabel">ARTIST BIOGRAPHY</div>
+        <p class="about-body" id="aboutText">
+          张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与现场叙事。本站点持续收录代表作品、系列油画档案及工作室视觉记录。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 《拨清波》独立策展详情页 -->
+  <section class="detail-view" id="detailView">
+    <div class="detail-topbar">
+      <button class="back-btn" id="backBtn" type="button" onclick="showHome()">← 返回作品导览</button>
+      <a class="doc-link" id="docLink" href="./boqingbo/boqingbo.doc" target="_blank" rel="noopener">boqingbo.doc</a>
+    </div>
+
+    <h1 class="work-h1" id="detailTitle">《拨清波》</h1>
+    <div class="work-meta" id="detailMeta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+    <div class="statement-text" id="detailStatement"></div>
+
+    <figure class="main-work-figure">
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" />
+      <figcaption class="figure-cap">
+        <span id="mainCap">《拨清波》完整作品 · 300×465cm · 2024年</span>
+        <span id="zoomHint">点击放大</span>
+      </figcaption>
+    </figure>
+
+    <div class="sec-head" style="margin-top: 0;">
+      <h2 id="detailsHeading">细节图（51 张 · 下滑展开）</h2>
+      <span id="detailsProgress">已展开 0 / 51</span>
+    </div>
+    <div class="detail-stream" id="detailStream"></div>
+  </section>
+
+  <!-- 四个油画系列共用弹窗 -->
+  <div class="series-modal" id="seriesModal" onclick="closeSeriesModal()">
+    <div class="series-modal-box" onclick="event.stopPropagation()">
+      <div class="series-modal-head">
+        <div>
+          <h3 class="series-modal-title" id="modalTitle"></h3>
+          <div class="series-modal-sub" id="modalSub"></div>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" onclick="closeSeriesModal()">关闭 ×</button>
+      </div>
+      <div class="series-modal-body">
+        <div class="modal-grid" id="modalGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工作照左右自动滑动弹窗 -->
+  <div class="studio-modal" id="studioModal" onclick="closeStudioModal()">
+    <div class="studio-modal-box" onclick="event.stopPropagation()">
+      <div class="studio-modal-head">
+        <div>
+          <h3 class="series-modal-title" id="studioModalTitle">艺术家工作照 · Studio</h3>
+          <div class="series-modal-sub" id="studioCounter">1 / 10</div>
+        </div>
+        <div class="studio-controls">
+          <button class="ctrl-btn" type="button" id="prevSlideBtn" onclick="prevSlide()">← 上一张</button>
+          <button class="ctrl-btn" type="button" id="nextSlideBtn" onclick="nextSlide()">下一张 →</button>
+          <button class="ctrl-btn active" type="button" id="toggleAutoBtn" onclick="toggleAutoSlide()">自动滑动：开</button>
+          <button class="modal-close-btn" type="button" id="studioCloseBtn" onclick="closeStudioModal()">关闭 ×</button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack"></div>
+      </div>
+      <div class="slide-dots" id="slideDots"></div>
+    </div>
+  </div>
+
+  <!-- 全屏大图灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> Zhang Lanpo · tangyanning.com</span>
+    <span>All Rights Reserved</span>
+  </footer>
+
+  <script>
+    const BOQINGBO_ZH = `此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼。终于有一天一个名叫红果的小童决心要为大家去寻找一种不会催泪的香。
+
+红果一头浓发，两只红掌。夜里头皮痒，日里头发长。头发长三拃，红掌大一分。一直长到散发足以隐身，束发即可挥鞭的年龄。于是红果出发了。白天以红掌执发鞭，劈路而行，夜里，就在鞭锋所及的地方隐身而息。
+
+红果就这么卧时隐，醒时挥，依路搜索着香气。发鞭驱赶开四方的咸腥泥土。红掌劈砍着不断涌到指尖的绵密空气。
+一路行来，红果所见的殿堂，这香，不焚就不香，众人的泪水总在轻烟中夺眶而出。他只能一再上路。
+
+自然，就在途中，红果老了。
+
+黑发全白了，虽然他再也无法依靠青春的黑发在黑暗中隐身，衰老的白发却能让他融入万丈白光中，于是，红果的红掌继续在足以至盲的白光中挥舞发鞭，空中是脆亮的阵阵鞭声，前途便隆起了道道血痕。红果就这么挥着抡着，行到了大江边。江面渺渺寂寂，江底水湍流急。他踌躇良久，最终像祖先一样，一掌执鞭劈水，分波而行。一掌抱石入怀，坦然渡江。
+
+红果就这样离岸渐远，烈日在身下投出的影子像黑蛇般不断涌出裤管窜入水中，少倾，群蛇越来越幼小，越来越稀少，眼看着就全无了踪影。刷刷啪啪的鞭响也快要听不见了。
+
+只见远去的红果，白毛浮着绿水，红掌拨着清波。
+
+在浪涌齐胸，沉浮莫辨的水天之际：
+
+挥鞭的他，岂知此去无岸。
+无鞭的人，怎料未来如来。
+
+张兰坡`;
+
+    const BOQINGBO_EN = `There used to be a big tree on the top of the hill, which had been eaten up by insects and ants, leaving a big pit. The descendants of the mountain people built a small temple in the pit. The incense in the temple is flourishing. Because the temple was built in a pit, the smell of smoke could not be dispersed, and each pillar of incense would make people cry and hurt their eyes. Finally one day a child named Red fruit is determined to find a kind of incense that will not make people cry.
+
+Hongguo has a thick hair and two red palms. The scalp itches at night and the hair grows in the day. Every time your hair grows four inches, your anthurium grows one. Until the hair grows enough to hide the body, and it can be waved as a whip. So Red fruit set out. During the day with red hair whip, open the way forward, at night, in the whip within reach of the place hidden rest.
+
+In this way, the red fruit hides when sleeping, and waves the whip when waking up, searching for the aroma by the road. Hair whips drive away the salty earth. Anthurium slashes the dense air that rises to your fingertips.
+Along the way, the red fruit saw the temple with strong incense, this incense, it is not fragrant if it is not burned, and the tears of the believers always come out in the light smoke. He had to go again and again.
+
+Naturally, on the way, the red fruit is old.
+
+Black hair all white, although he can no longer rely on the black hair of youth in the dark stealth, aging white hair can let him into the white light, so the red fruit continues to brandish the whip in the white light enough to blind, the air is crisp bursts of whiplash, the future will rise a blood trace. Red fruit so swing, line to the river.
