@@ -9,220 +9,211 @@
       --bg: #ffffff;
       --ink: #111111;
       --muted: #666666;
-      --line: #e5e5e5;
-      --accent: #c8102e;
-      --soft: #f7f7f7;
+      --line: #eeeeee;
+      --accent: #b85d3b;
+      --soft: #fafafa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* 顶部导航栏 */
+    /* 顶部极简导航 */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 16px 36px;
+      padding: 18px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
     }
-    .brand {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-    .nav-group {
+    .brand { font-size: 17px; font-weight: 600; }
+    .nav-links {
       display: flex;
       align-items: center;
       gap: 24px;
-      font-size: 13px;
+      font-size: 14px;
       flex-wrap: wrap;
     }
-    .nav-group a:hover, .nav-group button:hover { color: var(--accent); }
+    .nav-links a:hover, .nav-links button:hover { color: var(--muted); }
     .lang-btn {
       font-size: 12px;
-      border: 1px solid var(--line);
+      border: 1px solid #dddddd;
       padding: 2px 8px;
       color: var(--muted);
     }
-    .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
 
-    /* 主体版面 */
+    /* 主页容器 */
     .page-wrap {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 40px 36px 96px;
+      padding: 52px 40px 96px;
     }
 
-    /* 直排条目清单 */
-    .archive-list {
-      border-top: 1px solid var(--line);
-      margin-bottom: 56px;
-    }
-    .archive-item {
+    /* 四列网格（完整比例显示，不裁切） */
+    .grid-4 {
       display: grid;
-      grid-template-columns: 128px 1.4fr 1fr auto;
-      gap: 24px;
-      align-items: center;
-      padding: 18px 6px;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 44px 32px;
+      align-items: start;
     }
-    .archive-item:hover { background: var(--soft); }
-    .thumb-box {
-      width: 128px;
-      min-height: 76px;
+    .card { cursor: pointer; }
+    .card-img {
+      width: 100%;
       background: var(--soft);
-      border: 1px solid var(--line);
+      margin-bottom: 14px;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .thumb-box img { width: 100%; height: auto; display: block; }
-    .img-note {
-      display: none;
-      padding: 8px;
-      font-size: 10px;
+    .card-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+    .card:hover .card-img img { opacity: 0.88; }
+    .card-title {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .card-meta {
+      font-size: 12px;
       color: var(--muted);
-      text-align: center;
-      line-height: 1.4;
-      word-break: break-all;
+      margin-bottom: 8px;
     }
-    .thumb-box.is-missing .img-note,
-    .card-media.is-missing .img-note { display: block; }
-    .archive-title { font-size: 18px; font-weight: 500; }
-    .archive-meta { font-size: 13px; color: var(--muted); }
-    .archive-go { font-size: 13px; color: var(--accent); font-weight: 500; white-space: nowrap; }
-
-    /* 独立引言区 */
-    .statement-quote {
-      max-width: 820px;
-      margin: 56px 0 64px;
-      font-family: Georgia, "Songti SC", "Noto Serif SC", serif;
-      font-size: 20px;
-      line-height: 1.65;
-      color: var(--ink);
+    .card-excerpt {
+      font-size: 13px;
+      color: #333333;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .card-link {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
     }
 
-    /* 栏目头部 */
+    /* 分区标题 */
     .sec-head {
-      margin: 60px 0 24px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      margin: 68px 0 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .sec-head h2 { font-size: 17px; font-weight: 600; }
+    .sec-head h2 { font-size: 18px; font-weight: 500; }
     .sec-head span { font-size: 12px; color: var(--muted); }
 
-    /* 四列卡片网格 */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px 24px;
-      align-items: start;
-    }
-    .card { cursor: pointer; }
-    .card-media {
-      width: 100%;
-      min-height: 160px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      margin-bottom: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-media img { width: 100%; height: auto; display: block; }
-    .card-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
-    .card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .card-link { font-size: 12px; color: var(--accent); }
-
-    /* 《拨清波》独立视图 */
+    /* 《拨清波》详情页 */
     .detail-view {
       display: none;
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 40px 28px 104px;
+      padding: 40px 28px 100px;
     }
     .detail-view.active { display: block; }
-    .detail-bar {
+    .detail-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 18px;
-      margin-bottom: 32px;
+      padding-bottom: 20px;
+      margin-bottom: 36px;
       border-bottom: 1px solid var(--line);
       gap: 12px;
       flex-wrap: wrap;
     }
-    .btn-outline {
+    .back-btn {
       font-size: 13px;
       border: 1px solid var(--ink);
-      padding: 6px 14px;
+      padding: 6px 16px;
     }
-    .btn-outline:hover { background: var(--ink); color: var(--bg); }
-    .doc-ref { font-size: 13px; color: var(--accent); border-bottom: 1px solid var(--accent); }
-    .detail-h1 { font-size: 30px; font-weight: 600; margin-bottom: 6px; }
-    .detail-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
-    .detail-copy {
+    .back-btn:hover { background: var(--ink); color: #ffffff; }
+    .doc-link {
+      font-size: 13px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--muted);
+    }
+    .work-h1 {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .work-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .statement-text {
       font-size: 15px;
       color: #222222;
       white-space: pre-line;
       max-width: 76ch;
       margin-bottom: 48px;
     }
-    .full-figure {
-      margin-bottom: 56px;
+    .main-work-figure {
+      margin-bottom: 60px;
       background: var(--soft);
-      border: 1px solid var(--line);
     }
-    .full-figure img { width: 100%; height: auto; display: block; cursor: zoom-in; }
-    .cap-row {
-      background: var(--bg);
-      border-top: 1px solid var(--line);
-      padding: 10px 14px;
+    .main-work-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .figure-cap {
+      padding: 10px 4px;
       font-size: 12px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
     }
-    .detail-stream { display: flex; flex-direction: column; gap: 48px; }
-    .detail-card {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+    .detail-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
     }
-    .detail-card.revealed { opacity: 1; transform: translateY(0); }
-    .detail-card img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+    .detail-item {
+      background: var(--soft);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .detail-item.revealed { opacity: 1; transform: translateY(0); }
+    .detail-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .detail-item-cap {
+      padding: 10px 4px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
 
-    /* 系列弹窗 */
-    .modal-backdrop {
+    /* 系列弹窗（四个系列共用弹窗框架，按点击切换内容） */
+    .series-modal {
       position: fixed;
       inset: 0;
       z-index: 80;
@@ -230,12 +221,12 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-panel {
+    .series-modal.open { display: flex; }
+    .series-modal-box {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1280px;
       max-height: 88vh;
       background: var(--bg);
       border: 1px solid var(--line);
@@ -243,72 +234,47 @@
       flex-direction: column;
       overflow: hidden;
     }
-    .modal-head {
-      padding: 18px 24px;
+    .series-modal-head {
+      padding: 20px 28px;
       border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      background: var(--bg);
     }
-    .modal-title { font-size: 18px; font-weight: 600; }
-    .modal-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .modal-body { padding: 24px; overflow-y: auto; }
+    .series-modal-title {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .series-modal-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .modal-close-btn {
+      font-size: 13px;
+      border: 1px solid #dddddd;
+      padding: 6px 14px;
+      color: var(--ink);
+    }
+    .modal-close-btn:hover {
+      border-color: var(--ink);
+    }
+    .series-modal-body {
+      padding: 28px;
+      overflow-y: auto;
+    }
     .modal-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px 22px;
+      gap: 32px 24px;
       align-items: start;
     }
 
-    /* 工作照滑动弹窗 */
-    .studio-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      background: rgba(17, 17, 17, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .studio-backdrop.open { display: flex; }
-    .studio-panel {
-      width: 100%;
-      max-width: 1000px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .studio-head {
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .studio-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .tool-btn { border: 1px solid var(--line); padding: 5px 12px; font-size: 12px; }
-    .tool-btn:hover, .tool-btn.active { border-color: var(--ink); background: var(--soft); }
-    .slide-stage { overflow: hidden; background: var(--soft); }
-    .slide-rail { display: flex; transition: transform 0.55s ease; }
-    .slide-cell {
-      min-width: 100%;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .slide-cell img { max-width: 100%; max-height: 62vh; width: auto; height: auto; display: block; cursor: zoom-in; }
-    .slide-label { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; word-break: break-all; }
-    .slide-nav { display: flex; justify-content: center; gap: 8px; padding: 0 24px 20px; flex-wrap: wrap; }
-    .nav-dot { width: 8px; height: 8px; border-radius: 999px; background: #d8d8d8; }
-    .nav-dot.active { background: var(--ink); }
-
-    /* 全屏灯箱 */
-    .lightbox-layer {
+    /* 单张大图灯箱（层级高于系列弹窗） */
+    .lightbox {
       position: fixed;
       inset: 0;
       z-index: 120;
@@ -318,45 +284,41 @@
       justify-content: center;
       padding: 24px;
     }
-    .lightbox-layer.open { display: flex; }
-    .lightbox-layer img { max-width: 94vw; max-height: 90vh; object-fit: contain; display: block; }
-    .lightbox-x {
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; object-fit: contain; display: block; }
+    .lightbox-close {
       position: fixed;
       top: 18px;
       right: 22px;
       width: 36px;
       height: 36px;
-      background: var(--bg);
+      background: #ffffff;
       color: var(--ink);
       font-size: 20px;
     }
 
-    /* 底部 About / Contact */
     footer {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 32px 36px 60px;
+      padding: 32px 40px 56px;
       border-top: 1px solid var(--line);
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      font-size: 13px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .foot-links a:hover { color: var(--accent); }
-    .foot-copy { font-size: 12px; color: var(--muted); }
 
-    @media (max-width: 960px) {
-      .archive-item { grid-template-columns: 96px 1fr auto; }
-      .archive-meta { grid-column: 2 / 3; }
+    @media (max-width: 1080px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .modal-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
       .nav-inner, .page-wrap, footer { padding-left: 20px; padding-right: 20px; }
-      .archive-item { grid-template-columns: 76px 1fr; gap: 14px; }
-      .archive-go { grid-column: 2 / 3; }
-      .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 24px; }
+      .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 32px; }
+      .series-modal { padding: 12px; }
+      .series-modal-head, .series-modal-body { padding: 18px; }
     }
   </style>
 </head>
@@ -364,116 +326,97 @@
   <header>
     <div class="nav-inner">
       <a href="#top" class="brand" onclick="showHome(event)">Zhang Lanpo · 张兰坡</a>
-      <nav class="nav-group">
-        <a href="#works" id="navWorks" onclick="showHome()">作品与系列</a>
-        <a href="#studio" id="navStudio" onclick="showHome()">工作照</a>
-        <a href="#about" id="navAbout" onclick="showHome()">About</a>
-        <a href="#contact" id="navContact" onclick="showHome()">Contact</a>
+      <nav class="nav-links">
+        <a href="#projects" onclick="showHome()">作品 Projects</a>
+        <a href="#paintings" onclick="showHome()">油画系列 Paintings</a>
+        <a href="#studio" onclick="showHome()">工作照 Studio</a>
+        <a href="#about" onclick="showHome()">关于 About</a>
         <button class="lang-btn" id="langBtn" type="button">EN</button>
       </nav>
     </div>
   </header>
 
   <main class="page-wrap" id="homeView">
-    <section id="works">
-      <div class="archive-list" id="archiveList"></div>
+    <!-- 顶部重点作品网格 -->
+    <section id="projects">
+      <div class="grid-4" id="featuredGrid"></div>
     </section>
 
-    <section class="statement-quote" id="quoteText">
-      挥鞭的他，岂知此去无岸。无鞭的人，怎料未来如来。
-    </section>
+    <!-- 四个油画系列入口卡片：点开各自对应弹窗 -->
+    <div class="sec-head" id="paintings">
+      <h2 id="paintingsHeading">油画系列 · Oil Paintings</h2>
+      <span id="paintingsHint">点击卡片打开对应系列弹窗</span>
+    </div>
+    <div class="grid-4" id="seriesEntryGrid"></div>
 
-    <section id="studio">
-      <div class="sec-head">
-        <h2 id="studioTitle">工作照 · Studio</h2>
-        <span id="studioNote">主页单张封面 · 点击打开左右自动滑动</span>
-      </div>
-      <div class="grid-4" id="studioGrid"></div>
-    </section>
+    <!-- 工作照网格 -->
+    <div class="sec-head" id="studio">
+      <h2 id="studioHeading">工作照 · Studio</h2>
+      <span>./studio</span>
+    </div>
+    <div class="grid-4" id="studioGrid"></div>
 
-    <section id="about">
-      <div class="sec-head">
-        <h2 id="aboutTitle">About</h2>
-        <span>tangyanning.com</span>
-      </div>
-      <p id="aboutCopy" style="max-width: 72ch; font-size: 14px; color: #2b2b2b;">
-        张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与空间现场。站点收录《拨清波》及细节文献、四个油画系列（./paintings）与工作室记录（./studio）。
-      </p>
-    </section>
+    <!-- 艺术家简介 -->
+    <div class="sec-head" id="about">
+      <h2 id="aboutHeading">关于艺术家 · About</h2>
+      <span>tangyanning.com</span>
+    </div>
+    <p id="aboutText" style="max-width: 70ch; font-size: 14px; color: #333333;">
+      张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与装置现场。
+    </p>
   </main>
 
+  <!-- 《拨清波》独立详情页 -->
   <section class="detail-view" id="detailView">
-    <div class="detail-bar">
-      <button class="btn-outline" id="backBtn" type="button" onclick="showHome()">← 返回</button>
-      <a class="doc-ref" href="./boqingbo/boqingbo.doc" target="_blank" rel="noopener">boqingbo.doc</a>
+    <div class="detail-topbar">
+      <button class="back-btn" id="backBtn" type="button" onclick="showHome()">← 返回主页</button>
+      <a class="doc-link" id="docLink" href="./boqingbo/boqingbo.doc" target="_blank" rel="noopener">boqingbo.doc</a>
     </div>
 
-    <h1 class="detail-h1" id="detailH1">《拨清波》</h1>
-    <div class="detail-meta" id="detailMeta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
-    <div class="detail-copy" id="detailCopy"></div>
+    <h1 class="work-h1" id="detailTitle">《拨清波》</h1>
+    <div class="work-meta" id="detailMeta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+    <div class="statement-text" id="detailStatement"></div>
 
-    <figure class="full-figure">
-      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" onerror="this.style.opacity='0.25'" />
-      <figcaption class="cap-row">
-        <span id="mainCaption">《拨清波》完整作品 · 300×465cm · 2024年</span>
-        <span id="zoomLabel">点击放大</span>
+    <figure class="main-work-figure">
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" />
+      <figcaption class="figure-cap">
+        <span id="mainCap">《拨清波》完整作品 · 300×465cm · 2024年</span>
+        <span id="zoomHint">点击放大</span>
       </figcaption>
     </figure>
 
     <div class="sec-head" style="margin-top: 0;">
-      <h2 id="detailsTitle">细节图（51 张 · 下滑展开）</h2>
-      <span id="detailsCount">已展开 0 / 51</span>
+      <h2 id="detailsHeading">细节图（51 张 · 下滑展开）</h2>
+      <span id="detailsProgress">已展开 0 / 51</span>
     </div>
     <div class="detail-stream" id="detailStream"></div>
   </section>
 
-  <div class="modal-backdrop" id="seriesModal" onclick="closeSeriesModal()">
-    <div class="modal-panel" onclick="event.stopPropagation()">
-      <div class="modal-head">
+  <!-- 四个系列共用弹窗容器 -->
+  <div class="series-modal" id="seriesModal" onclick="closeSeriesModal()">
+    <div class="series-modal-box" onclick="event.stopPropagation()">
+      <div class="series-modal-head">
         <div>
-          <h3 class="modal-title" id="modalTitle"></h3>
-          <div class="modal-sub" id="modalSub"></div>
+          <h3 class="series-modal-title" id="modalTitle"></h3>
+          <div class="series-modal-sub" id="modalSub"></div>
         </div>
-        <button class="btn-outline" id="seriesCloseBtn" type="button" onclick="closeSeriesModal()">关闭 ×</button>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" onclick="closeSeriesModal()">关闭 ×</button>
       </div>
-      <div class="modal-body">
+      <div class="series-modal-body">
         <div class="modal-grid" id="modalGrid"></div>
       </div>
     </div>
   </div>
 
-  <div class="studio-backdrop" id="studioModal" onclick="closeStudioModal()">
-    <div class="studio-panel" onclick="event.stopPropagation()">
-      <div class="studio-head">
-        <div>
-          <h3 class="modal-title" id="studioModalHeading">工作照 · Studio</h3>
-          <div class="modal-sub" id="studioCounter">1 / 10</div>
-        </div>
-        <div class="studio-tools">
-          <button class="tool-btn" type="button" id="prevBtn" onclick="prevSlide()">← 上一张</button>
-          <button class="tool-btn" type="button" id="nextBtn" onclick="nextSlide()">下一张 →</button>
-          <button class="tool-btn active" type="button" id="autoBtn" onclick="toggleAutoSlide()">自动滑动：开</button>
-          <button class="btn-outline" type="button" id="studioCloseBtn" onclick="closeStudioModal()">关闭 ×</button>
-        </div>
-      </div>
-      <div class="slide-stage">
-        <div class="slide-rail" id="slideRail"></div>
-      </div>
-      <div class="slide-nav" id="slideNav"></div>
-    </div>
-  </div>
-
-  <div class="lightbox-layer" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-x" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
+  <!-- 全屏大图灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
     <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
   </div>
 
-  <footer id="contact">
-    <div class="foot-links">
-      <a href="#about" onclick="showHome()">About</a>
-      <a href="mailto:contact@tangyanning.com">Contact</a>
-    </div>
-    <div class="foot-copy">© <span id="year"></span> Zhang Lanpo · tangyanning.com</div>
+  <footer>
+    <span>© <span id="year"></span> Zhang Lanpo · tangyanning.com</span>
+    <span>All Rights Reserved</span>
   </footer>
 
   <script>
@@ -519,6 +462,7 @@ Where the waves rise to chest and can't tell if it's sinking or floating:
 Whipping his whip, he knew that he could not land from now on.
 How can he who has no whip expect the future to come like a Tathagata?`;
 
+    // 四个油画系列（统一指向 ./paintings 目录，按各自前缀与编号读取）
     const OIL_SERIES = [
       {
         id: "painting",
@@ -527,10 +471,10 @@ How can he who has no whip expect the future to come like a Tathagata?`;
         ext: ".jpg",
         start: 1,
         end: 13,
-        zhTitle: "油画系列 Painting",
+        zhTitle: "油画系列 · Painting",
         enTitle: "Oil Painting Series",
-        zhMeta: "./paintings · 1–13",
-        enMeta: "./paintings · 1–13"
+        zhDesc: "油画系列作品（1–13），点击打开该系列弹窗浏览。",
+        enDesc: "Oil painting series (1–13), click to open series modal."
       },
       {
         id: "midterm",
@@ -539,10 +483,10 @@ How can he who has no whip expect the future to come like a Tathagata?`;
         ext: ".jpg",
         start: 31,
         end: 60,
-        zhTitle: "中期油画 Midterm Painting",
+        zhTitle: "中期油画 · Midterm Painting",
         enTitle: "Midterm Painting",
-        zhMeta: "./paintings · 31–60",
-        enMeta: "./paintings · 31–60"
+        zhDesc: "中期油画系列（31–60），点击打开该系列弹窗浏览。",
+        enDesc: "Midterm painting series (31–60), click to open series modal."
       },
       {
         id: "figure",
@@ -551,10 +495,10 @@ How can he who has no whip expect the future to come like a Tathagata?`;
         ext: ".jpg",
         start: 1,
         end: 11,
-        zhTitle: "人物油画 Figure Painting",
+        zhTitle: "人物油画 · Figure Painting",
         enTitle: "Figure Painting",
-        zhMeta: "./paintings · 1–11",
-        enMeta: "./paintings · 1–11"
+        zhDesc: "人物油画系列（1–11），点击打开该系列弹窗浏览。",
+        enDesc: "Figure painting series (1–11), click to open series modal."
       },
       {
         id: "early",
@@ -563,10 +507,10 @@ How can he who has no whip expect the future to come like a Tathagata?`;
         ext: ".jpg",
         start: 1,
         end: 27,
-        zhTitle: "早期油画 Early Painting",
+        zhTitle: "早期油画 · Early Painting",
         enTitle: "Early Painting",
-        zhMeta: "./paintings · 1–27",
-        enMeta: "./paintings · 1–27"
+        zhDesc: "早期油画系列（1–27），点击打开该系列弹窗浏览。",
+        enDesc: "Early painting series (1–27), click to open series modal."
       }
     ];
 
@@ -574,235 +518,154 @@ How can he who has no whip expect the future to come like a Tathagata?`;
       dir: "./studio",
       prefix: "studio",
       ext: ".jpg",
-      count: 10,
-      intervalMs: 3200
+      count: 10
     };
 
     let lang = "zh";
-    let currentModalId = null;
-    let slideIndex = 0;
-    let slideTimer = null;
-    let autoPlay = true;
+    let currentModalSeriesId = null;
     let observer = null;
 
-    function rawPath(dir, prefix, index, ext) {
-      return `${dir}/${prefix} (${index})${ext}`;
+    function buildEncodedSrc(dir, prefix, index, ext) {
+      const fileName = `${prefix} (${index})${ext}`;
+      return `${dir}/${encodeURIComponent(fileName)}`;
     }
 
-    function encodedPath(dir, prefix, index, ext) {
-      return `${dir}/${encodeURIComponent(`${prefix} (${index})${ext}`)}`;
-    }
+    function renderFeatured() {
+      const grid = document.getElementById("featuredGrid");
+      const firstSeries = OIL_SERIES[0];
+      const coverPainting = buildEncodedSrc(firstSeries.dir, firstSeries.prefix, firstSeries.start, firstSeries.ext);
+      const coverStudio = buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 1, STUDIO_CONFIG.ext);
 
-    function renderMediaBox(src, rawLabel, alt, boxClass) {
-      const note = lang === "zh" ? `未找到或未上传：<br/>${rawLabel}` : `Missing:<br/>${rawLabel}`;
-      return `
-        <div class="${boxClass}">
-          <img src="${src}" alt="${alt}" loading="lazy"
-            onerror="this.style.display='none'; this.parentElement.classList.add('is-missing');" />
-          <div class="img-note">${note}</div>
-        </div>
-      `;
-    }
-
-    function renderArchiveList() {
-      const el = document.getElementById("archiveList");
-      if (!el) return;
-
-      const items = [
+      const cards = [
         {
           title: lang === "zh" ? "《拨清波》Pushing Clear Waves" : "Pushing Clear Waves",
-          meta: lang === "zh" ? "摄影 · 300×465cm · 51 张细节" : "Photography · 300×465cm · 51 Details",
-          go: lang === "zh" ? "进入作品 →" : "Enter →",
+          meta: "2024 · 300×465cm",
+          excerpt: lang === "zh"
+            ? "点击查看完整双语说明、主作品及 51 张细节图。"
+            : "Click for bilingual statement, full work, and 51 details.",
+          link: lang === "zh" ? "进入作品" : "Enter Work",
           img: "./boqingbo/boqingbo.jpg",
-          raw: "./boqingbo/boqingbo.jpg",
           onClick: "showDetail()"
         },
-        ...OIL_SERIES.map(s => ({
-          title: lang === "zh" ? s.zhTitle : s.enTitle,
-          meta: lang === "zh" ? s.zhMeta : s.enMeta,
-          go: lang === "zh" ? "打开弹窗 →" : "Open Modal →",
-          img: encodedPath(s.dir, s.prefix, s.start, s.ext),
-          raw: rawPath(s.dir, s.prefix, s.start, s.ext),
-          onClick: `openSeriesModal('${s.id}')`
-        }))
+        {
+          title: lang === "zh" ? "油画系列 · Painting" : "Oil Paintings",
+          meta: "4 Series · Modal Gallery",
+          excerpt: lang === "zh"
+            ? "包含油画系列、中期油画、人物油画与早期油画四个独立弹窗。"
+            : "Four independent modals for Painting, Midterm, Figure, and Early series.",
+          link: lang === "zh" ? "浏览系列" : "Explore Series",
+          img: coverPainting,
+          onClick: "location.href='#paintings'"
+        },
+        {
+          title: lang === "zh" ? "艺术家工作照 · Studio" : "Studio Photographs",
+          meta: "./studio · 10 Photos",
+          excerpt: lang === "zh" ? "工作室与创作现场记录，点击放大查看。" : "Studio and working moments, click to enlarge.",
+          link: lang === "zh" ? "查看工作照" : "View Studio",
+          img: coverStudio,
+          onClick: `openLightbox('${coverStudio}')`
+        },
+        {
+          title: lang === "zh" ? "关于艺术家 · About" : "About the Artist",
+          meta: "Zhang Lanpo · tangyanning.com",
+          excerpt: lang === "zh" ? "张兰坡艺术档案与作品索引。" : "Archive and works index of Zhang Lanpo.",
+          link: lang === "zh" ? "查看简介" : "Read About",
+          img: buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 2, STUDIO_CONFIG.ext),
+          onClick: "location.href='#about'"
+        }
       ];
 
-      el.innerHTML = items.map(item => `
-        <div class="archive-item" onclick="${item.onClick}">
-          ${renderMediaBox(item.img, item.raw, item.title, "thumb-box")}
-          <div class="archive-title">${item.title}</div>
-          <div class="archive-meta">${item.meta}</div>
-          <div class="archive-go">${item.go}</div>
-        </div>
+      grid.innerHTML = cards.map(c => `
+        <article class="card" onclick="${c.onClick}">
+          <div class="card-img"><img src="${c.img}" alt="${c.title}" loading="lazy" /></div>
+          <h3 class="card-title">${c.title}</h3>
+          <div class="card-meta">${c.meta}</div>
+          <p class="card-excerpt">${c.excerpt}</p>
+          <span class="card-link">${c.link}</span>
+        </article>
       `).join("");
+    }
+
+    function renderSeriesEntryCards() {
+      const grid = document.getElementById("seriesEntryGrid");
+      grid.innerHTML = OIL_SERIES.map(s => {
+        const title = lang === "zh" ? s.zhTitle : s.enTitle;
+        const desc = lang === "zh" ? s.zhDesc : s.enDesc;
+        const total = s.end - s.start + 1;
+        const cover = buildEncodedSrc(s.dir, s.prefix, s.start, s.ext);
+        const linkText = lang === "zh" ? `打开弹窗（${total} 张）` : `Open Modal (${total})`;
+        return `
+          <article class="card" onclick="openSeriesModal('${s.id}')">
+            <div class="card-img"><img src="${cover}" alt="${title}" loading="lazy" /></div>
+            <h3 class="card-title">${title}</h3>
+            <div class="card-meta">${s.dir} · ${total} works</div>
+            <p class="card-excerpt">${desc}</p>
+            <span class="card-link">${linkText}</span>
+          </article>
+        `;
+      }).join("");
     }
 
     function openSeriesModal(seriesId) {
       const s = OIL_SERIES.find(item => item.id === seriesId);
-      const modal = document.getElementById("seriesModal");
-      if (!s || !modal) return;
+      if (!s) return;
+      currentModalSeriesId = seriesId;
 
-      currentModalId = seriesId;
       const total = s.end - s.start + 1;
       document.getElementById("modalTitle").textContent = lang === "zh" ? s.zhTitle : s.enTitle;
       document.getElementById("modalSub").textContent = lang === "zh"
-        ? `共 ${total} 件作品（点击单张可放大查看）`
-        : `${total} works (click any work to zoom)`;
+        ? `目录 ${s.dir} · 共 ${total} 件作品（点击单张可放大）`
+        : `Directory ${s.dir} · ${total} works (click any work to zoom)`;
 
-      const cards = [];
+      const items = [];
       for (let i = s.start; i <= s.end; i++) {
-        const src = encodedPath(s.dir, s.prefix, i, s.ext);
-        const raw = rawPath(s.dir, s.prefix, i, s.ext);
+        const src = buildEncodedSrc(s.dir, s.prefix, i, s.ext);
         const label = `${s.prefix} (${i})`;
-        cards.push(`
+        items.push(`
           <article class="card" onclick="openLightbox('${src}')">
-            ${renderMediaBox(src, raw, label, "card-media")}
+            <div class="card-img"><img src="${src}" alt="${label}" loading="lazy" /></div>
             <h4 class="card-title">${label}</h4>
-            <div class="card-meta">${lang === "zh" ? "点击放大查看" : "Click to zoom"}</div>
+            <div class="card-meta">${lang === "zh" ? "点击放大查看" : "Click to enlarge"}</div>
           </article>
         `);
       }
 
-      document.getElementById("modalGrid").innerHTML = cards.join("");
-      modal.classList.add("open");
+      document.getElementById("modalGrid").innerHTML = items.join("");
+      document.getElementById("seriesModal").classList.add("open");
     }
 
     function closeSeriesModal() {
-      currentModalId = null;
-      document.getElementById("seriesModal")?.classList.remove("open");
+      currentModalSeriesId = null;
+      document.getElementById("seriesModal").classList.remove("open");
     }
 
-    function renderStudioGrid() {
-      const el = document.getElementById("studioGrid");
-      if (!el) return;
-
-      const src = encodedPath(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 1, STUDIO_CONFIG.ext);
-      const raw = rawPath(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 1, STUDIO_CONFIG.ext);
-      const title = lang === "zh" ? "工作照 · Studio" : "Studio Photographs";
-      const meta = lang === "zh" ? `共 ${STUDIO_CONFIG.count} 张 · 左右自动滑动` : `${STUDIO_CONFIG.count} Photos · Auto Slide`;
-      const go = lang === "zh" ? "点击滑动浏览 →" : "Open Slideshow →";
-
-      el.innerHTML = `
-        <article class="card" onclick="openStudioModal()">
-          ${renderMediaBox(src, raw, title, "card-media")}
-          <h3 class="card-title">${title}</h3>
-          <div class="card-meta">${meta}</div>
-          <span class="card-link">${go}</span>
-        </article>
-      `;
-    }
-
-    function buildSlides() {
-      const rail = document.getElementById("slideRail");
-      const nav = document.getElementById("slideNav");
-      if (!rail || !nav) return;
-
-      const slideItems = [];
-      const dotItems = [];
-
+    function renderStudio() {
+      const grid = document.getElementById("studioGrid");
+      const list = [];
       for (let i = 1; i <= STUDIO_CONFIG.count; i++) {
-        const idx = i - 1;
-        const src = encodedPath(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, i, STUDIO_CONFIG.ext);
-        const raw = rawPath(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, i, STUDIO_CONFIG.ext);
-        const cap = lang === "zh"
-          ? `${raw} · 第 ${i} / ${STUDIO_CONFIG.count} 张（点击图片放大）`
-          : `${raw} · ${i} / ${STUDIO_CONFIG.count} (click to zoom)`;
-
-        slideItems.push(`
-          <div class="slide-cell">
-            <img src="${src}" alt="${cap}" loading="lazy" onclick="openLightbox('${src}')" onerror="this.style.opacity='0.25'" />
-            <div class="slide-label">${cap}</div>
-          </div>
-        `);
-        dotItems.push(`
-          <button type="button" class="nav-dot ${idx === slideIndex ? "active" : ""}" aria-label="Slide ${i}" onclick="goToSlide(${idx})"></button>
+        const src = buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, i, STUDIO_CONFIG.ext);
+        const title = `studio (${i})`;
+        list.push(`
+          <article class="card" onclick="openLightbox('${src}')">
+            <div class="card-img"><img src="${src}" alt="${title}" loading="lazy" /></div>
+            <h3 class="card-title">${title}</h3>
+            <div class="card-meta">Zhang Lanpo · Studio</div>
+          </article>
         `);
       }
-
-      rail.innerHTML = slideItems.join("");
-      nav.innerHTML = dotItems.join("");
-      syncSlide();
-    }
-
-    function syncSlide() {
-      const rail = document.getElementById("slideRail");
-      if (!rail) return;
-      rail.style.transform = `translateX(-${slideIndex * 100}%)`;
-      const counter = document.getElementById("studioCounter");
-      if (counter) counter.textContent = `${slideIndex + 1} / ${STUDIO_CONFIG.count}`;
-
-      document.querySelectorAll(".nav-dot").forEach((d, idx) => {
-        d.classList.toggle("active", idx === slideIndex);
-      });
-    }
-
-    function goToSlide(index) {
-      slideIndex = (index + STUDIO_CONFIG.count) % STUDIO_CONFIG.count;
-      syncSlide();
-    }
-
-    function nextSlide() { goToSlide(slideIndex + 1); }
-    function prevSlide() { goToSlide(slideIndex - 1); }
-
-    function startAutoSlide() {
-      stopAutoSlide();
-      if (!autoPlay) return;
-      slideTimer = setInterval(() => {
-        const sOpen = document.getElementById("studioModal")?.classList.contains("open");
-        const lOpen = document.getElementById("lightbox")?.classList.contains("open");
-        if (sOpen && !lOpen) nextSlide();
-      }, STUDIO_CONFIG.intervalMs);
-    }
-
-    function stopAutoSlide() {
-      if (slideTimer) {
-        clearInterval(slideTimer);
-        slideTimer = null;
-      }
-    }
-
-    function toggleAutoSlide() {
-      autoPlay = !autoPlay;
-      syncAutoBtn();
-      if (autoPlay) startAutoSlide();
-      else stopAutoSlide();
-    }
-
-    function syncAutoBtn() {
-      const btn = document.getElementById("autoBtn");
-      if (!btn) return;
-      btn.textContent = lang === "zh" ? (autoPlay ? "自动滑动：开" : "自动滑动：关") : (autoPlay ? "Auto: On" : "Auto: Off");
-      btn.classList.toggle("active", autoPlay);
-    }
-
-    function openStudioModal() {
-      const modal = document.getElementById("studioModal");
-      if (!modal) return;
-      slideIndex = 0;
-      buildSlides();
-      syncAutoBtn();
-      modal.classList.add("open");
-      startAutoSlide();
-    }
-
-    function closeStudioModal() {
-      stopAutoSlide();
-      document.getElementById("studioModal")?.classList.remove("open");
+      grid.innerHTML = list.join("");
     }
 
     function buildDetailsStream() {
       const stream = document.getElementById("detailStream");
-      if (!stream) return;
-
       let html = "";
       for (let i = 1; i <= 51; i++) {
-        const src = encodedPath("./boqingbo/details", "boqingbo", i, ".jpg");
-        const raw = rawPath("./boqingbo/details", "boqingbo", i, ".jpg");
-        const label = `${raw} · ${i} / 51`;
+        const src = buildEncodedSrc("./boqingbo/details", "boqingbo", i, ".jpg");
+        const label = `boqingbo (${i}) · ${i} / 51`;
         html += `
-          <article class="detail-card" data-index="${i}">
-            <img src="${src}" alt="${label}" loading="lazy" onclick="openLightbox('${src}')" onerror="this.style.opacity='0.25'" />
-            <div class="cap-row">
+          <article class="detail-item" data-index="${i}">
+            <img src="${src}" alt="${label}" loading="lazy" onclick="openLightbox('${src}')" />
+            <div class="detail-item-cap">
               <span>${label}</span>
               <span>${lang === "zh" ? "点击放大" : "Zoom"}</span>
             </div>
@@ -815,21 +678,15 @@ How can he who has no whip expect the future to come like a Tathagata?`;
 
     function setupReveal() {
       if (observer) observer.disconnect();
-      const els = document.querySelectorAll(".detail-card");
-      if (!els.length) return;
-
-      if (!("IntersectionObserver" in window)) {
-        els.forEach(el => el.classList.add("revealed"));
-        return;
-      }
-
+      const els = document.querySelectorAll(".detail-item");
       observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("revealed");
-            const count = document.querySelectorAll(".detail-card.revealed").length;
-            const el = document.getElementById("detailsCount");
-            if (el) el.textContent = lang === "zh" ? `已展开 ${count} / 51` : `Revealed ${count} / 51`;
+            const count = document.querySelectorAll(".detail-item.revealed").length;
+            document.getElementById("detailsProgress").textContent = lang === "zh"
+              ? `已展开 ${count} / 51`
+              : `Revealed ${count} / 51`;
             observer.unobserve(entry.target);
           }
         });
@@ -838,42 +695,28 @@ How can he who has no whip expect the future to come like a Tathagata?`;
     }
 
     function applyLang() {
-      try {
-        const isZh = lang === "zh";
-        document.documentElement.lang = isZh ? "zh-CN" : "en";
-        document.getElementById("langBtn").textContent = isZh ? "EN" : "中";
-        document.getElementById("navWorks").textContent = isZh ? "作品与系列" : "Works";
-        document.getElementById("navStudio").textContent = isZh ? "工作照" : "Studio";
-        document.getElementById("quoteText").textContent = isZh
-          ? "挥鞭的他，岂知此去无岸。无鞭的人，怎料未来如来。"
-          : "Whipping his whip, he knew that he could not land from now on. How can he who has no whip expect the future to come like a Tathagata?";
-        document.getElementById("studioTitle").textContent = isZh ? "工作照 · Studio" : "Studio · 工作照";
-        document.getElementById("studioNote").textContent = isZh ? "主页单张封面 · 点击打开左右自动滑动" : "Single cover · Click for auto-slide";
-        document.getElementById("aboutCopy").textContent = isZh
-          ? "张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与空间现场。站点收录《拨清波》及细节文献、四个油画系列（./paintings）与工作室记录（./studio）。"
-          : "Zhang Lanpo is a contemporary artist working across photography, oil painting, and spatial practice, indexing Pushing Clear Waves, painting series (./paintings), and studio photos (./studio).";
+      const isZh = lang === "zh";
+      document.documentElement.lang = isZh ? "zh-CN" : "en";
+      document.getElementById("langBtn").textContent = isZh ? "EN" : "中";
+      document.getElementById("paintingsHeading").textContent = isZh ? "油画系列 · Oil Paintings" : "Oil Paintings · 油画系列";
+      document.getElementById("paintingsHint").textContent = isZh ? "点击卡片打开对应系列弹窗" : "Click a card to open its series modal";
+      document.getElementById("studioHeading").textContent = isZh ? "工作照 · Studio" : "Studio · 工作照";
+      document.getElementById("aboutHeading").textContent = isZh ? "关于艺术家 · About" : "About · 关于艺术家";
+      document.getElementById("modalCloseBtn").textContent = isZh ? "关闭 ×" : "Close ×";
+      document.getElementById("detailTitle").textContent = isZh ? "《拨清波》" : "Pushing Clear Waves";
+      document.getElementById("detailMeta").textContent = isZh
+        ? "张兰坡 · 摄影 · 300×465cm · 2024年"
+        : "Zhang Lanpo · Photography · 300×465cm · 2024";
+      document.getElementById("detailStatement").textContent = isZh ? BOQINGBO_ZH : BOQINGBO_EN;
+      document.getElementById("backBtn").textContent = isZh ? "← 返回主页" : "← Back";
+      document.getElementById("detailsHeading").textContent = isZh ? "细节图（51 张 · 下滑展开）" : "Details (51 Views)";
 
-        document.getElementById("seriesCloseBtn").textContent = isZh ? "关闭 ×" : "Close ×";
-        document.getElementById("studioCloseBtn").textContent = isZh ? "关闭 ×" : "Close ×";
-        document.getElementById("prevBtn").textContent = isZh ? "← 上一张" : "← Prev";
-        document.getElementById("nextBtn").textContent = isZh ? "下一张 →" : "Next →";
-        document.getElementById("studioModalHeading").textContent = isZh ? "工作照 · Studio" : "Studio Photographs";
-
-        document.getElementById("detailH1").textContent = isZh ? "《拨清波》" : "Pushing Clear Waves";
-        document.getElementById("detailMeta").textContent = isZh ? "张兰坡 · 摄影 · 300×465cm · 2024年" : "Zhang Lanpo · Photography · 300×465cm · 2024";
-        document.getElementById("detailCopy").textContent = isZh ? BOQINGBO_ZH : BOQINGBO_EN;
-        document.getElementById("backBtn").textContent = isZh ? "← 返回" : "← Back";
-        document.getElementById("detailsTitle").textContent = isZh ? "细节图（51 张 · 下滑展开）" : "Details (51 Views)";
-
-        syncAutoBtn();
-        renderArchiveList();
-        renderStudioGrid();
-        buildDetailsStream();
-
-        if (currentModalId) openSeriesModal(currentModalId);
-        if (document.getElementById("studioModal")?.classList.contains("open")) buildSlides();
-      } catch (err) {
-        console.error(err);
+      renderFeatured();
+      renderSeriesEntryCards();
+      renderStudio();
+      buildDetailsStream();
+      if (currentModalSeriesId) {
+        openSeriesModal(currentModalSeriesId);
       }
     }
 
@@ -892,7 +735,6 @@ How can he who has no whip expect the future to come like a Tathagata?`;
     }
 
     function openLightbox(src) {
-      if (!src) return;
       document.getElementById("lightboxImg").src = src;
       document.getElementById("lightbox").classList.add("open");
     }
@@ -907,17 +749,15 @@ How can he who has no whip expect the future to come like a Tathagata?`;
     });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        if (document.getElementById("lightbox")?.classList.contains("open")) closeLightbox();
-        else if (document.getElementById("studioModal")?.classList.contains("open")) closeStudioModal();
-        else if (document.getElementById("seriesModal")?.classList.contains("open")) closeSeriesModal();
-      } else if (document.getElementById("studioModal")?.classList.contains("open") && !document.getElementById("lightbox")?.classList.contains("open")) {
-        if (e.key === "ArrowRight") nextSlide();
-        if (e.key === "ArrowLeft") prevSlide();
+        if (document.getElementById("lightbox").classList.contains("open")) {
+          closeLightbox();
+        } else if (document.getElementById("seriesModal").classList.contains("open")) {
+          closeSeriesModal();
+        }
       }
     });
 
-    const yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
     applyLang();
   </script>
 </body>
