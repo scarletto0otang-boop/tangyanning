@@ -8,10 +8,10 @@
     :root {
       --bg: #ffffff;
       --ink: #111111;
-      --muted: #5c5c5c;
-      --line: #e4e4e4;
-      --accent: #b23a24;
-      --soft: #f5f5f4;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --accent: #b8332a;
+      --soft: #f7f7f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -19,24 +19,24 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.7;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* 顶部文献式导航栏 */
+    /* 顶部极简导航栏 */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(255, 255, 255, 0.97);
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      max-width: 1520px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 15px 40px;
+      padding: 16px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -44,119 +44,128 @@
       flex-wrap: wrap;
     }
     .brand {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
-    .nav-links {
+    .nav-right {
       display: flex;
       align-items: center;
       gap: 24px;
       font-size: 13px;
       flex-wrap: wrap;
     }
-    .nav-links a:hover, .nav-links button:hover { color: var(--accent); }
+    .nav-right a:hover, .nav-right button:hover { color: var(--accent); }
     .lang-btn {
       font-size: 12px;
-      border: 1px solid var(--ink);
-      padding: 2px 9px;
+      border: 1px solid #d4d4d4;
+      padding: 2px 8px;
+      color: var(--muted);
     }
-    .lang-btn:hover { background: var(--ink); color: #ffffff; }
+    .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
 
     /* 主容器 */
     .page-wrap {
-      max-width: 1520px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 40px 40px 104px;
+      padding: 44px 36px 96px;
     }
 
-    /* 艾未未式高密度档案导览条 */
-    .archive-banner {
-      border: 1px solid var(--line);
+    /* 极简作品与系列清单（参考直排条目与视觉层级） */
+    .entry-list {
+      border-top: 1px solid var(--ink);
+      margin-bottom: 56px;
+    }
+    .entry-row {
+      display: grid;
+      grid-template-columns: 120px 1.3fr 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .entry-row:hover { background: var(--soft); }
+    .entry-thumb {
+      width: 120px;
       background: var(--soft);
-      padding: 24px 28px;
-      margin-bottom: 48px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .archive-kicker {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .archive-heading {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: clamp(24px, 2.8vw, 34px);
-      font-weight: 500;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-    .archive-summary {
-      font-size: 13px;
-      color: #333333;
-      line-height: 1.65;
-    }
-    .quick-index {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      font-size: 12px;
-    }
-    .index-cell {
-      background: var(--bg);
       border: 1px solid var(--line);
-      padding: 10px 14px;
+      overflow: hidden;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      transition: border-color 0.2s;
+      justify-content: center;
+      min-height: 76px;
     }
-    .index-cell:hover { border-color: var(--ink); }
-    .index-cell strong { font-weight: 500; }
-    .index-cell span { color: var(--muted); }
+    .entry-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .img-fallback {
+      display: none;
+      padding: 8px;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .entry-thumb.img-missing .img-fallback,
+    .card-img.img-missing .img-fallback { display: block; }
+    .entry-title {
+      font-size: 17px;
+      font-weight: 500;
+    }
+    .entry-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .entry-action {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+    }
 
-    /* 栏目标题（硬朗分栏线） */
+    /* 声明语录区（仿底部独立引文块） */
+    .quote-block {
+      max-width: 780px;
+      margin: 64px 0 64px;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* 区块标题 */
     .sec-head {
       margin: 64px 0 28px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .sec-head.first-sec { margin-top: 0; }
-    .sec-head h2 {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: 20px;
-      font-weight: 500;
-    }
+    .sec-head h2 { font-size: 17px; font-weight: 600; }
     .sec-head span { font-size: 12px; color: var(--muted); }
 
-    /* 四列网格（完整比例显示，不裁切） */
+    /* 四列卡片网格（原比例不裁切） */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 40px 28px;
+      gap: 36px 28px;
       align-items: start;
     }
-    .card {
-      cursor: pointer;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 16px;
-    }
+    .card { cursor: pointer; }
     .card-img {
       width: 100%;
-      min-height: 170px;
+      min-height: 160px;
       background: var(--soft);
-      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -166,59 +175,17 @@
       width: 100%;
       height: auto;
       display: block;
-      transition: opacity 0.25s ease;
     }
-    .card:hover .card-img img { opacity: 0.9; }
-    .img-fallback {
-      display: none;
-      padding: 18px 14px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.55;
-      word-break: break-all;
-    }
-    .card-img.img-missing .img-fallback { display: block; }
-    .card-title {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-style: italic;
-      font-size: 16px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .card-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .card-excerpt {
-      font-size: 13px;
-      color: #333333;
-      line-height: 1.6;
-      margin-bottom: 10px;
-    }
-    .card-link {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 500;
-    }
+    .card-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+    .card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .card-link { font-size: 12px; color: var(--accent); }
 
-    /* 艺术家档案块 */
-    .bio-strip {
-      border: 1px solid var(--line);
-      background: var(--soft);
-      padding: 24px 28px;
-      font-size: 14px;
-      color: #262626;
-      max-width: 960px;
-    }
-
-    /* 《拨清波》详情视图 */
+    /* 《拨清波》详情页 */
     .detail-view {
       display: none;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 32px 108px;
+      padding: 40px 28px 104px;
     }
     .detail-view.active { display: block; }
     .detail-topbar {
@@ -227,14 +194,14 @@
       align-items: center;
       padding-bottom: 18px;
       margin-bottom: 36px;
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
       gap: 12px;
       flex-wrap: wrap;
     }
     .back-btn {
       font-size: 13px;
       border: 1px solid var(--ink);
-      padding: 6px 16px;
+      padding: 6px 15px;
     }
     .back-btn:hover { background: var(--ink); color: #ffffff; }
     .doc-link {
@@ -242,64 +209,44 @@
       color: var(--accent);
       border-bottom: 1px solid var(--accent);
     }
-    .work-h1 {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: clamp(28px, 3vw, 36px);
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
+    .work-h1 { font-size: 30px; font-weight: 600; margin-bottom: 6px; }
     .work-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
     .statement-text {
       font-size: 15px;
       color: #222222;
       white-space: pre-line;
       max-width: 76ch;
-      line-height: 1.88;
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
     .main-work-figure {
-      margin-bottom: 64px;
+      margin-bottom: 60px;
       background: var(--soft);
       border: 1px solid var(--line);
     }
-    .main-work-figure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      cursor: zoom-in;
-    }
+    .main-work-figure img { width: 100%; height: auto; display: block; cursor: zoom-in; }
     .figure-cap {
       background: #ffffff;
       border-top: 1px solid var(--line);
-      padding: 12px 16px;
+      padding: 10px 14px;
       font-size: 12px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
     }
-    .detail-stream {
-      display: flex;
-      flex-direction: column;
-      gap: 56px;
-    }
+    .detail-stream { display: flex; flex-direction: column; gap: 52px; }
     .detail-item {
       background: var(--soft);
       border: 1px solid var(--line);
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
     .detail-item.revealed { opacity: 1; transform: translateY(0); }
-    .detail-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-      cursor: zoom-in;
-    }
+    .detail-item img { width: 100%; height: auto; display: block; cursor: zoom-in; }
     .detail-item-cap {
       background: #ffffff;
       border-top: 1px solid var(--line);
-      padding: 12px 16px;
+      padding: 10px 14px;
       font-size: 12px;
       color: var(--muted);
       display: flex;
@@ -315,12 +262,12 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 24px;
     }
     .series-modal.open { display: flex; }
     .series-modal-box {
       width: 100%;
-      max-width: 1340px;
+      max-width: 1320px;
       max-height: 88vh;
       background: var(--bg);
       border: 1px solid var(--ink);
@@ -329,34 +276,18 @@
       overflow: hidden;
     }
     .series-modal-head {
-      padding: 20px 28px;
-      border-bottom: 1px solid var(--ink);
+      padding: 18px 26px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      background: var(--bg);
     }
-    .series-modal-title {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-      font-size: 20px;
-      font-weight: 500;
-    }
-    .series-modal-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .modal-close-btn {
-      font-size: 13px;
-      border: 1px solid var(--ink);
-      padding: 6px 15px;
-    }
+    .series-modal-title { font-size: 19px; font-weight: 600; }
+    .series-modal-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .modal-close-btn { font-size: 13px; border: 1px solid var(--ink); padding: 5px 14px; }
     .modal-close-btn:hover { background: var(--ink); color: #ffffff; }
-    .series-modal-body {
-      padding: 28px;
-      overflow-y: auto;
-    }
+    .series-modal-body { padding: 26px; overflow-y: auto; }
     .modal-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -369,4 +300,318 @@
       position: fixed;
       inset: 0;
       z-index: 85;
-      background: rgba(17, 17,
+      background: rgba(17, 17, 17, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .studio-modal.open { display: flex; }
+    .studio-modal-box {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      overflow: hidden;
+    }
+    .studio-modal-head {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ctrl-btn { border: 1px solid #d4d4d4; padding: 5px 12px; font-size: 12px; }
+    .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--ink); background: var(--soft); }
+    .slider-viewport { overflow: hidden; background: var(--soft); }
+    .slider-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .slide-item {
+      min-width: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .slide-item img { max-width: 100%; max-height: 62vh; width: auto; height: auto; display: block; cursor: zoom-in; }
+    .slide-cap { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; word-break: break-all; }
+    .slide-dots { display: flex; justify-content: center; gap: 8px; padding: 0 24px 20px; flex-wrap: wrap; }
+    .slide-dot { width: 8px; height: 8px; border-radius: 999px; background: #d4d4d4; }
+    .slide-dot.active { background: var(--ink); }
+
+    /* 全屏大图灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 12, 12, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; object-fit: contain; display: block; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    /* 底部极简索引（About / Contact） */
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 36px 36px 64px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-meta { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .entry-row { grid-template-columns: 96px 1fr auto; }
+      .entry-meta { grid-column: 2 / 3; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .modal-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .page-wrap, footer { padding-left: 20px; padding-right: 20px; }
+      .entry-row { grid-template-columns: 76px 1fr; gap: 14px; }
+      .entry-action { grid-column: 2 / 3; }
+      .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand" onclick="showHome(event)">Zhang Lanpo · 张兰坡</a>
+      <nav class="nav-right">
+        <a href="#projects" id="navProjects" onclick="showHome()">作品与系列</a>
+        <a href="#studio" id="navStudio" onclick="showHome()">工作照</a>
+        <a href="#about" id="navAbout" onclick="showHome()">About</a>
+        <a href="#contact" id="navContact" onclick="showHome()">Contact</a>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="homeView">
+    <!-- 极简直排作品与油画系列索引 -->
+    <section id="projects">
+      <div class="entry-list" id="archiveEntryList"></div>
+    </section>
+
+    <!-- 独立引文区 -->
+    <section class="quote-block" id="quoteBlock">
+      挥鞭的他，岂知此去无岸。无鞭的人，怎料未来如来。
+    </section>
+
+    <!-- 工作照区：主页只显示 1 张封面，点击左右自动滑动 -->
+    <section id="studio">
+      <div class="sec-head">
+        <h2 id="studioHeading">工作照 · Studio</h2>
+        <span id="studioHint">主页单张封面 · 点击打开左右自动滑动</span>
+      </div>
+      <div class="grid-4" id="studioSingleGrid"></div>
+    </section>
+
+    <!-- 关于与联系区 -->
+    <section id="about">
+      <div class="sec-head">
+        <h2 id="aboutHeading">About</h2>
+        <span>tangyanning.com</span>
+      </div>
+      <p id="aboutText" style="max-width: 72ch; font-size: 14px; color: #2b2b2b;">
+        张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与空间现场。本站点收录《拨清波》及细节文献、四个油画系列（./paintings）与工作室记录（./studio）。
+      </p>
+    </section>
+  </main>
+
+  <!-- 《拨清波》独立详情页 -->
+  <section class="detail-view" id="detailView">
+    <div class="detail-topbar">
+      <button class="back-btn" id="backBtn" type="button" onclick="showHome()">← 返回</button>
+      <a class="doc-link" id="docLink" href="./boqingbo/boqingbo.doc" target="_blank" rel="noopener">boqingbo.doc</a>
+    </div>
+
+    <h1 class="work-h1" id="detailTitle">《拨清波》</h1>
+    <div class="work-meta" id="detailMeta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+    <div class="statement-text" id="detailStatement"></div>
+
+    <figure class="main-work-figure">
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" onerror="this.style.opacity='0.25'" />
+      <figcaption class="figure-cap">
+        <span id="mainCap">《拨清波》完整作品 · 300×465cm · 2024年</span>
+        <span id="zoomHint">点击放大</span>
+      </figcaption>
+    </figure>
+
+    <div class="sec-head" style="margin-top: 0;">
+      <h2 id="detailsHeading">细节图（51 张 · 下滑展开）</h2>
+      <span id="detailsProgress">已展开 0 / 51</span>
+    </div>
+    <div class="detail-stream" id="detailStream"></div>
+  </section>
+
+  <!-- 四个油画系列共用弹窗 -->
+  <div class="series-modal" id="seriesModal" onclick="closeSeriesModal()">
+    <div class="series-modal-box" onclick="event.stopPropagation()">
+      <div class="series-modal-head">
+        <div>
+          <h3 class="series-modal-title" id="modalTitle"></h3>
+          <div class="series-modal-sub" id="modalSub"></div>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" onclick="closeSeriesModal()">关闭 ×</button>
+      </div>
+      <div class="series-modal-body">
+        <div class="modal-grid" id="modalGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工作照左右自动滑动弹窗 -->
+  <div class="studio-modal" id="studioModal" onclick="closeStudioModal()">
+    <div class="studio-modal-box" onclick="event.stopPropagation()">
+      <div class="studio-modal-head">
+        <div>
+          <h3 class="series-modal-title" id="studioModalTitle">工作照 · Studio</h3>
+          <div class="series-modal-sub" id="studioCounter">1 / 10</div>
+        </div>
+        <div class="studio-controls">
+          <button class="ctrl-btn" type="button" id="prevSlideBtn" onclick="prevSlide()">← 上一张</button>
+          <button class="ctrl-btn" type="button" id="nextSlideBtn" onclick="nextSlide()">下一张 →</button>
+          <button class="ctrl-btn active" type="button" id="toggleAutoBtn" onclick="toggleAutoSlide()">自动滑动：开</button>
+          <button class="modal-close-btn" type="button" id="studioCloseBtn" onclick="closeStudioModal()">关闭 ×</button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack"></div>
+      </div>
+      <div class="slide-dots" id="slideDots"></div>
+    </div>
+  </div>
+
+  <!-- 全屏大图灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+  <footer id="contact">
+    <div class="footer-links">
+      <a href="#about" onclick="showHome()">About</a>
+      <a href="mailto:contact@tangyanning.com">Contact</a>
+    </div>
+    <div class="footer-meta">© <span id="year"></span> Zhang Lanpo · tangyanning.com</div>
+  </footer>
+
+  <script>
+    const BOQINGBO_ZH = `此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼。终于有一天一个名叫红果的小童决心要为大家去寻找一种不会催泪的香。
+
+红果一头浓发，两只红掌。夜里头皮痒，日里头发长。头发长三拃，红掌大一分。一直长到散发足以隐身，束发即可挥鞭的年龄。于是红果出发了。白天以红掌执发鞭，劈路而行，夜里，就在鞭锋所及的地方隐身而息。
+
+红果就这么卧时隐，醒时挥，依路搜索着香气。发鞭驱赶开四方的咸腥泥土。红掌劈砍着不断涌到指尖的绵密空气。
+一路行来，红果所见的殿堂，这香，不焚就不香，众人的泪水总在轻烟中夺眶而出。他只能一再上路。
+
+自然，就在途中，红果老了。
+
+黑发全白了，虽然他再也无法依靠青春的黑发在黑暗中隐身，衰老的白发却能让他融入万丈白光中，于是，红果的红掌继续在足以至盲的白光中挥舞发鞭，空中是脆亮的阵阵鞭声，前途便隆起了道道血痕。红果就这么挥着抡着，行到了大江边。江面渺渺寂寂，江底水湍流急。他踌躇良久，最终像祖先一样，一掌执鞭劈水，分波而行。一掌抱石入怀，坦然渡江。
+
+红果就这样离岸渐远，烈日在身下投出的影子像黑蛇般不断涌出裤管窜入水中，少倾，群蛇越来越幼小，越来越稀少，眼看着就全无了踪影。刷刷啪啪的鞭响也快要听不见了。
+
+只见远去的红果，白毛浮着绿水，红掌拨着清波。
+
+在浪涌齐胸，沉浮莫辨的水天之际：
+
+挥鞭的他，岂知此去无岸。
+无鞭的人，怎料未来如来。
+
+张兰坡`;
+
+    const BOQINGBO_EN = `There used to be a big tree on the top of the hill, which had been eaten up by insects and ants, leaving a big pit. The descendants of the mountain people built a small temple in the pit. The incense in the temple is flourishing. Because the temple was built in a pit, the smell of smoke could not be dispersed, and each pillar of incense would make people cry and hurt their eyes. Finally one day a child named Red fruit is determined to find a kind of incense that will not make people cry.
+
+Hongguo has a thick hair and two red palms. The scalp itches at night and the hair grows in the day. Every time your hair grows four inches, your anthurium grows one. Until the hair grows enough to hide the body, and it can be waved as a whip. So Red fruit set out. During the day with red hair whip, open the way forward, at night, in the whip within reach of the place hidden rest.
+
+In this way, the red fruit hides when sleeping, and waves the whip when waking up, searching for the aroma by the road. Hair whips drive away the salty earth. Anthurium slashes the dense air that rises to your fingertips.
+Along the way, the red fruit saw the temple with strong incense, this incense, it is not fragrant if it is not burned, and the tears of the believers always come out in the light smoke. He had to go again and again.
+
+Naturally, on the way, the red fruit is old.
+
+Black hair all white, although he can no longer rely on the black hair of youth in the dark stealth, aging white hair can let him into the white light, so the red fruit continues to brandish the whip in the white light enough to blind, the air is crisp bursts of whiplash, the future will rise a blood trace. Red fruit so swing, line to the river. The river was desolate and the water at the bottom was turbulent. He hesitated for a long time, and finally, like his ancestors, split the water with a whip and walked in separate waves. A palm bouldering into the bosom, crossing the river forward.
+
+The Red fruit is so far away from the shore, the shadow of the sun cast under the body like a black snake constantly gushing out of the pants into the water, less inclined, the snakes are more and more young, more and more rare, and there is no trace of them. The crack of the whip was almost gone.
+
+The far away Red fruit, white hair floating green water, red palms pushing clear waves.
+
+Where the waves rise to chest and can't tell if it's sinking or floating:
+
+Whipping his whip, he knew that he could not land from now on.
+How can he who has no whip expect the future to come like a Tathagata?`;
+
+    const OIL_SERIES = [
+      {
+        id: "painting",
+        dir: "./paintings",
+        prefix: "painting",
+        ext: ".jpg",
+        start: 1,
+        end: 13,
+        zhTitle: "油画系列 Painting",
+        enTitle: "Oil Painting Series",
+        zhMeta: "./paintings · 1–13",
+        enMeta: "./paintings · 1–13"
+      },
+      {
+        id: "midterm",
+        dir: "./paintings",
+        prefix: "midterm painting",
+        ext: ".jpg",
+        start: 31,
+        end: 60,
+        zhTitle: "中期油画 Midterm Painting",
+        enTitle: "Midterm Painting",
+        zhMeta: "./paintings · 31–60",
+        enMeta: "./paintings · 31–60"
+      },
+      {
+        id: "figure",
+        dir: "./paintings",
+        prefix: "figure painting",
+        ext: ".jpg",
+        start: 1,
+        end: 11,
+        zhTitle: "人物油画 Figure Painting",
+        enTitle: "Figure Painting",
+        zhMeta: "./paintings · 1–11",
+        enMeta: "./paintings · 1–11"
+      },
+      {
+        id: "early",
+        dir: "./paintings",
+        prefix: "early painting",
+        ext: ".jpg",
+        start: 1,
+        end: 27,
+        zhTitle: "早期油画 Early Painting",
+        enTitle: "Early Painting",
+        zhMeta: "./paintings · 1–27",
+        enMeta: "./paintings · 1–27"
+      }
+    ];
+
+    const STUDIO_CONFIG = {
+      dir: "./studio",
+      prefix: "studio",
