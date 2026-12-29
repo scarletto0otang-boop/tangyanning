@@ -77,7 +77,6 @@
     .card { cursor: pointer; }
     .card-img {
       width: 100%;
-      min-height: 120px;
       background: var(--soft);
       margin-bottom: 14px;
       overflow: hidden;
@@ -126,39 +125,6 @@
     }
     .sec-head h2 { font-size: 18px; font-weight: 500; }
     .sec-head span { font-size: 12px; color: var(--muted); }
-
-    /* 个人简介档案 */
-    .cv-container {
-      max-width: 980px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .cv-lead {
-      font-size: 15px;
-      color: #222222;
-    }
-    .cv-block {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 10px 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      align-items: start;
-    }
-    .cv-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .cv-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 14px;
-      color: #333333;
-    }
 
     /* 《拨清波》详情页 */
     .detail-view {
@@ -246,7 +212,7 @@
       justify-content: space-between;
     }
 
-    /* 系列与工作照共用弹窗 */
+    /* 系列弹窗（四个系列与工作照共用弹窗框架，按点击切换内容） */
     .series-modal {
       position: fixed;
       inset: 0;
@@ -307,7 +273,7 @@
       align-items: start;
     }
 
-    /* 单张大图灯箱 */
+    /* 单张大图灯箱（层级高于系列弹窗） */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -351,7 +317,6 @@
     @media (max-width: 640px) {
       .nav-inner, .page-wrap, footer { padding-left: 20px; padding-right: 20px; }
       .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 32px; }
-      .cv-block { grid-template-columns: 1fr; }
       .series-modal { padding: 12px; }
       .series-modal-head, .series-modal-body { padding: 18px; }
     }
@@ -384,130 +349,109 @@
     </div>
     <div class="grid-4" id="seriesEntryGrid"></div>
 
-    <!-- 工作照入口卡片：与油画系列一致的排版，点击打开弹窗 -->
+    <!-- 工作照入口卡片：与油画系列排版一致，点击打开弹窗 -->
     <div class="sec-head" id="studio">
       <h2 id="studioHeading">工作照 · Studio</h2>
       <span id="studioHint">点击卡片打开工作照弹窗</span>
     </div>
     <div class="grid-4" id="studioGrid"></div>
 
-    <!-- 艺术家个人简介 -->
+    <!-- 艺术家简介 -->
     <div class="sec-head" id="about">
-      <h2 id="aboutHeading">个人简介 · About</h2>
+      <h2 id="aboutHeading">关于艺术家 · About</h2>
       <span>tangyanning.com</span>
     </div>
-    <div class="cv-container" id="aboutText">
-      <p class="cv-lead">张兰坡，祖籍湖南，生于兰州，广州美术学院硕士。现居广东肇庆。</p>
+    <div id="aboutText" style="max-width: 78ch; font-size: 14px; color: #333333; white-space: pre-line;">个人简介
+张兰坡，祖籍湖南，生于兰州，广州美术学院硕士。现居广东肇庆。
 
-      <div class="cv-block">
-        <div class="cv-label">获奖</div>
-        <ul class="cv-list">
-          <li>2024年第十一届中国摄影年度排行榜</li>
-          <li>2023金翅鸟最佳摄影作品大奖</li>
-          <li>2020第四届中国摄影图书榜--年度摄影书</li>
-          <li>2020年第七届中国摄影年度排行榜</li>
-          <li>2020年第八届济南国际摄影双年展最佳摄影师奖</li>
-          <li>2019年三影堂摄影奖媒体关注奖</li>
-          <li>2019年金翅鸟最佳出版物大奖</li>
-          <li>2019年TOP20.2019中国当代摄影新锐</li>
-          <li>2015年第二届亚洲先锋摄影师提名奖</li>
-          <li>2014年度中国十佳新锐摄影师奖</li>
-        </ul>
-      </div>
+获奖
+2024年第十一届中国摄影年度排行榜
+2023金翅鸟最佳摄影作品大奖
+2020第四届中国摄影图书榜--年度摄影书
+2020年第七届中国摄影年度排行榜
+2020年第八届济南国际摄影双年展最佳摄影师奖
+2019年三影堂摄影奖媒体关注奖
+2019年金翅鸟最佳出版物大奖
+2019年TOP20.2019中国当代摄影新锐
+2015年第二届亚洲先锋摄影师提名奖
+2014年度中国十佳新锐摄影师奖
 
-      <div class="cv-block">
-        <div class="cv-label">个人作品出版</div>
-        <ul class="cv-list">
-          <li>2016《中国当代摄影图录系列--张兰坡卷》</li>
-          <li>2019《原相纸印-张兰坡作品选》</li>
-        </ul>
-      </div>
+个人作品出版
+2016《中国当代摄影图录系列--张兰坡卷》
+2019《原相纸印-张兰坡作品选》
 
-      <div class="cv-block">
-        <div class="cv-label">收藏</div>
-        <ul class="cv-list">
-          <li>作品被广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等公共机构收藏。</li>
-        </ul>
-      </div>
+收藏
+作品被广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等公共机构收藏。
 
-      <div class="cv-block">
-        <div class="cv-label">个展</div>
-        <ul class="cv-list">
-          <li>2026《巨人传》（法国阿尔勒劳动宫）</li>
-          <li>2025《浮于渊》（澳门婆仔屋文创空间）</li>
-          <li>2023《许多迷在粘滞处，在空旷处》（厦门三影堂摄影艺术中心）</li>
-          <li>2023《膛线》张兰坡个人作品展（大理国际影会）</li>
-          <li>2022《显生宙》张兰坡个人作品展（上海米奥艺术中心）</li>
-          <li>2019年“曙光---张兰坡作品展”（大理秘境艺术中心）</li>
-        </ul>
-      </div>
+个展
+2026《巨人传》（法国阿尔勒劳动宫）
+2025《浮于渊》（澳门婆仔屋文创空间）
+2023《许多迷在粘滞处，在空旷处》（厦门三影堂摄影艺术中心）
+2023《膛线》张兰坡个人作品展（大理国际影会）
+2022《显生宙》张兰坡个人作品展（上海米奥艺术中心）
+2019年“曙光---张兰坡作品展”（大理秘境艺术中心）
 
-      <div class="cv-block">
-        <div class="cv-label">部分群展</div>
-        <ul class="cv-list">
-          <li>2025第十五届古巴哈瓦那双年展（古巴图书馆）</li>
-          <li>2025 “破窗:当代中国新摄影”（苏州宥爱美术馆）</li>
-          <li>2025 西岸艺术与设计博览会 （上海西岸穹顶艺术中心）</li>
-          <li>2025 【魔灯当代】艺术博览会（广州海珠国际会展中心）</li>
-          <li>2025 隔空投放 第三届成都国际摄影周 （成都市美术馆）</li>
-          <li>2025 第六届兰州国际影像双年展（张掖摄影艺术博物馆）</li>
-          <li>2025 ART南京当代艺术博览会（南视觉国际艺术会展中心）</li>
-          <li>2025 山海遗梦—东钱湖的灵光与幻象 （宁波无奇美术馆）</li>
-          <li>2025 现代主义赋比兴：在古典和当代之间（江苏盐城市美术馆）</li>
-          <li>2025 “再造东方”（成都A4美术馆）</li>
-          <li>2025 闪耀百年 深圳湾1号&amp;百年百位大师摄影原作展（鹏瑞深圳湾1号艺术中心）</li>
-          <li>2024 万象：国际高校摄影艺术邀请展（中国美术学院中国国际设计博物馆）</li>
-          <li>2024重构：当代摄影与中国传统{长沙谢子龙影像艺术馆)</li>
-          <li>2023新物种VII:思想的甲虫（成都时代美术馆）</li>
-          <li>2023《影像的余数》上海青年艺博会</li>
-          <li>2023《光影重构 —当代摄影与中国传统》（广州美术学院大学城美术馆）</li>
-          <li>2023第五届兰州国际影像双年展（兰州雁儿湾美术馆）</li>
-          <li>2023《半盐半咸》COSPACE画廊（上海M50艺术区）</li>
-          <li>2023冉起当代新加坡艺博会（新加坡）</li>
-          <li>2023集美阿尔勒发现奖提名展(厦门集美艺术馆）</li>
-          <li>2022《来回 山居-之间》第三届影像西湖艺术现场（杭州公望美术馆）</li>
-          <li>2022成都国际摄影周“高度-中国摄影名家名作展”（成都美术馆）</li>
-          <li>2022年 “新物种VI：剩余与冗余”（成都时代美术馆）</li>
-          <li>2022年中国摄影名家百人百幅全国巡展北京&amp;沈阳站（北京中华世纪坛，辽宁美术馆）</li>
-          <li>2021年“FOTOFAIRS SHANGHAI”影像上海艺博会（上海展览中心）</li>
-          <li>2021年“TOP20”十周年学术回顾展（浙江美术馆）</li>
-          <li>2021年 “新物种V：演化与谱系”（成都时代美术馆）</li>
-          <li>2021年 时空与场域：图像的绵延与重生。（江苏寒山美术馆）</li>
-          <li>2021年 新潮动力--木星美术馆NFT艺术展 （深圳）</li>
-          <li>2021年 济南国际摄影双年展：后像.当代影像试验场。（山东艺术学院美术馆）</li>
-          <li>2021年“备忘录--来自中国的十二位艺术家”ACCA GALLERRY(洛杉矶比华利）</li>
-          <li>2020年“分层与合成”（湖南谢子龙影像艺术馆）</li>
-          <li>2020年“青年力量”邀请展（广东省美术馆）</li>
-          <li>2020年“合成与退化”当代艺术邀请展（广州--观空间）</li>
-          <li>2020年“BIAS”当代艺术双年展（意大利威尼斯--巴勒莫）</li>
-          <li>2020年S.A.C中国当代摄影群展-“Apertruth”实相（泰国曼谷）</li>
-          <li>2020年“山海新经—中华神话元典当代艺术展”（浙江美术馆）</li>
-          <li>2020年“聚焦.时尚与当代”上海国际摄影节</li>
-          <li>2020年“浪奔时代--馆藏影像研究展”（广东美术馆）</li>
-          <li>2020年 “遭遇与相处”中韩当代摄影展（韩国）</li>
-          <li>2020年中国摄影名家百人百幅收藏大展（大理、昆明、重庆、厦门 南宁、贵阳）</li>
-          <li>2020年“新物种Ⅳ跨媒介当代艺术邀请展”（四川省音乐厅）</li>
-          <li>2019:“PHOTO LA”洛杉矶摄影艺博会（美国洛杉矶）</li>
-          <li>2019年“借山描景”当代摄影展（广州当代美术馆）</li>
-          <li>2019年三影堂摄影奖作品展(北京、厦门、太原）</li>
-          <li>2019年“顿”广东当代摄影展（广州当代美术馆）</li>
-          <li>2019年“韶光”贵州都匀摄博会</li>
-          <li>2019年“FOTOFAIRS SHANGHAI”（上海展览中心）</li>
-          <li>2019年“新物种Ⅲ遗传与变异--跨媒介当代艺术邀请展”（四川省图书馆）</li>
-          <li>2019年 浙江丽水摄影节</li>
-          <li>2018 年天水摄影双年展邀请展</li>
-          <li>2018“物摄影——摄影中的物派现象”展 （年代美术馆 浙江温州）</li>
-          <li>2018 年“艺术北京”“艺术博览会”（北京农展馆）</li>
-          <li>2017 年第三届“观看影像双年展--邀请展”（兰州）</li>
-          <li>2016 宁波首届国际摄影节 摄影书展</li>
-          <li>2016&lt;拒绝狂欢-当代摄影邀请展&gt;北京蝴蝶效应空间</li>
-          <li>2015 年昆明 m50 美术馆亚洲先锋摄影师获奖作品展</li>
-          <li>2015 年第十一届 2019 年第十五届连州国际摄影节</li>
-          <li>2015 年第六届大理国际影会</li>
-          <li>2014 年中国新锐摄影师群展（北京中华世纪坛）</li>
-        </ul>
-      </div>
-    </div>
+部分群展
+2025第十五届古巴哈瓦那双年展（古巴图书馆）
+2025 “破窗:当代中国新摄影”（苏州宥爱美术馆）
+2025 西岸艺术与设计博览会 （上海西岸穹顶艺术中心）
+2025 【魔灯当代】艺术博览会（广州海珠国际会展中心）
+2025 隔空投放 第三届成都国际摄影周 （成都市美术馆）
+2025 第六届兰州国际影像双年展（张掖摄影艺术博物馆）
+2025 ART南京当代艺术博览会（南视觉国际艺术会展中心）
+2025 山海遗梦—东钱湖的灵光与幻象 （宁波无奇美术馆）
+2025 现代主义赋比兴：在古典和当代之间（江苏盐城市美术馆）
+2025 “再造东方”（成都A4美术馆）
+2025 闪耀百年 深圳湾1号&amp;百年百位大师摄影原作展（鹏瑞深圳湾1号艺术中心）
+2024 万象：国际高校摄影艺术邀请展（中国美术学院中国国际设计博物馆）
+2024重构：当代摄影与中国传统{长沙谢子龙影像艺术馆)
+2023新物种VII:思想的甲虫（成都时代美术馆）
+2023《影像的余数》上海青年艺博会
+2023《光影重构 —当代摄影与中国传统》（广州美术学院大学城美术馆）
+2023第五届兰州国际影像双年展（兰州雁儿湾美术馆）
+2023《半盐半咸》COSPACE画廊（上海M50艺术区）
+2023冉起当代新加坡艺博会（新加坡）
+2023集美阿尔勒发现奖提名展(厦门集美艺术馆）
+2022《来回 山居-之间》第三届影像西湖艺术现场（杭州公望美术馆）
+2022成都国际摄影周“高度-中国摄影名家名作展”（成都美术馆）
+2022年 “新物种VI：剩余与冗余”（成都时代美术馆）
+2022年中国摄影名家百人百幅全国巡展北京&amp;沈阳站（北京中华世纪坛，辽宁美术馆）
+2021年“FOTOFAIRS SHANGHAI”影像上海艺博会（上海展览中心）
+2021年“TOP20”十周年学术回顾展（浙江美术馆）
+2021年 “新物种V：演化与谱系”（成都时代美术馆）
+2021年 时空与场域：图像的绵延与重生。（江苏寒山美术馆）
+2021年 新潮动力--木星美术馆NFT艺术展 （深圳）
+2021年 济南国际摄影双年展：后像.当代影像试验场。（山东艺术学院美术馆）
+2021年“备忘录--来自中国的十二位艺术家”ACCA GALLERRY(洛杉矶比华利）
+2020年“分层与合成”（湖南谢子龙影像艺术馆）
+2020年“青年力量”邀请展（广东省美术馆）
+2020年“合成与退化”当代艺术邀请展（广州--观空间）
+2020年“BIAS”当代艺术双年展（意大利威尼斯--巴勒莫）
+2020年S.A.C中国当代摄影群展-“Apertruth”实相（泰国曼谷）
+2020年“山海新经—中华神话元典当代艺术展”（浙江美术馆）
+2020年“聚焦.时尚与当代”上海国际摄影节
+2020年“浪奔时代--馆藏影像研究展”（广东美术馆）
+2020年 “遭遇与相处”中韩当代摄影展（韩国）
+2020年中国摄影名家百人百幅收藏大展（大理、昆明、重庆、厦门 南宁、贵阳）
+2020年“新物种Ⅳ跨媒介当代艺术邀请展”（四川省音乐厅）
+2019:“PHOTO LA”洛杉矶摄影艺博会（美国洛杉矶）
+2019年“借山描景”当代摄影展（广州当代美术馆）
+2019年三影堂摄影奖作品展(北京、厦门、太原）
+2019年“顿”广东当代摄影展（广州当代美术馆）
+2019年“韶光”贵州都匀摄博会
+2019年“FOTOFAIRS SHANGHAI”（上海展览中心）
+2019年“新物种Ⅲ遗传与变异--跨媒介当代艺术邀请展”（四川省图书馆）
+2019年 浙江丽水摄影节
+2018 年天水摄影双年展邀请展
+2018“物摄影——摄影中的物派现象”展 （年代美术馆 浙江温州）
+2018 年“艺术北京”“艺术博览会”（北京农展馆）
+2017 年第三届“观看影像双年展--邀请展”（兰州）
+2016 宁波首届国际摄影节 摄影书展
+2016&lt;拒绝狂欢-当代摄影邀请展&gt;北京蝴蝶效应空间
+2015 年昆明 m50 美术馆亚洲先锋摄影师获奖作品展
+2015 年第十一届 2019 年第十五届连州国际摄影节
+2015 年第六届大理国际影会
+2014 年中国新锐摄影师群展（北京中华世纪坛）</div>
   </main>
 
   <!-- 《拨清波》独立详情页 -->
@@ -522,7 +466,7 @@
     <div class="statement-text" id="detailStatement"></div>
 
     <figure class="main-work-figure">
-      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" onerror="this.style.opacity='0.2'" />
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" />
       <figcaption class="figure-cap">
         <span id="mainCap">《拨清波》完整作品 · 300×465cm · 2024年</span>
         <span id="zoomHint">点击放大</span>
@@ -564,4 +508,39 @@
   </footer>
 
   <script>
-    const BOQINGBO_ZH = `此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼
+    const BOQINGBO_ZH = `此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼。终于有一天一个名叫红果的小童决心要为大家去寻找一种不会催泪的香。
+
+红果一头浓发，两只红掌。夜里头皮痒，日里头发长。头发长三拃，红掌大一分。一直长到散发足以隐身，束发即可挥鞭的年龄。于是红果出发了。白天以红掌执发鞭，劈路而行，夜里，就在鞭锋所及的地方隐身而息。
+
+红果就这么卧时隐，醒时挥，依路搜索着香气。发鞭驱赶开四方的咸腥泥土。红掌劈砍着不断涌到指尖的绵密空气。
+一路行来，红果所见的殿堂，这香，不焚就不香，众人的泪水总在轻烟中夺眶而出。他只能一再上路。
+
+自然，就在途中，红果老了。
+
+黑发全白了，虽然他再也无法依靠青春的黑发在黑暗中隐身，衰老的白发却能让他融入万丈白光中，于是，红果的红掌继续在足以至盲的白光中挥舞发鞭，空中是脆亮的阵阵鞭声，前途便隆起了道道血痕。红果就这么挥着抡着，行到了大江边。江面渺渺寂寂，江底水湍流急。他踌躇良久，最终像祖先一样，一掌执鞭劈水，分波而行。一掌抱石入怀，坦然渡江。
+
+红果就这样离岸渐远，烈日在身下投出的影子像黑蛇般不断涌出裤管窜入水中，少倾，群蛇越来越幼小，越来越稀少，眼看着就全无了踪影。刷刷啪啪的鞭响也快要听不见了。
+
+只见远去的红果，白毛浮着绿水，红掌拨着清波。
+
+在浪涌齐胸，沉浮莫辨的水天之际：
+
+挥鞭的他，岂知此去无岸。
+无鞭的人，怎料未来如来。
+
+张兰坡`;
+
+    const BOQINGBO_EN = `There used to be a big tree on the top of the hill, which had been eaten up by insects and ants, leaving a big pit. The descendants of the mountain people built a small temple in the pit. The incense in the temple is flourishing. Because the temple was built in a pit, the smell of smoke could not be dispersed, and each pillar of incense would make people cry and hurt their eyes. Finally one day a child named Red fruit is determined to find a kind of incense that will not make people cry.
+
+Hongguo has a thick hair and two red palms. The scalp itches at night and the hair grows in the day. Every time your hair grows four inches, your anthurium grows one. Until the hair grows enough to hide the body, and it can be waved as a whip. So Red fruit set out. During the day with red hair whip, open the way forward, at night, in the whip within reach of the place hidden rest.
+
+In this way, the red fruit hides when sleeping, and waves the whip when waking up, searching for the aroma by the road. Hair whips drive away the salty earth. Anthurium slashes the dense air that rises to your fingertips.
+Along the way, the red fruit saw the temple with strong incense, this incense, it is not fragrant if it is not burned, and the tears of the believers always come out in the light smoke. He had to go again and again.
+
+Naturally, on the way, the red fruit is old.
+
+Black hair all white, although he can no longer rely on the black hair of youth in the dark stealth, aging white hair can let him into the white light, so the red fruit continues to brandish the whip in the white light enough to blind, the air is crisp bursts of whiplash, the future will rise a blood trace. Red fruit so swing, line to the river. The river was desolate and the water at the bottom was turbulent. He hesitated for a long time, and finally, like his ancestors, split the water with a whip and walked in separate waves. A palm bouldering into the bosom, crossing the river forward.
+
+The Red fruit is so far away from the shore, the shadow of the sun cast under the body like a black snake constantly gushing out of the pants into the water, less inclined, the snakes are more and more young, more and more rare, and there is no trace of them. The crack of the whip was almost gone.
+
+The
