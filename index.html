@@ -212,7 +212,7 @@
       justify-content: space-between;
     }
 
-    /* 系列弹窗（四个系列与工作照共用弹窗框架，按点击切换内容） */
+    /* 系列弹窗（四个系列共用弹窗框架，按点击切换内容） */
     .series-modal {
       position: fixed;
       inset: 0;
@@ -273,7 +273,95 @@
       align-items: start;
     }
 
-    /* 单张大图灯箱（层级高于系列弹窗） */
+    /* 工作照左右自动滑动弹窗 */
+    .studio-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(17, 17, 17, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .studio-modal.open { display: flex; }
+    .studio-modal-box {
+      width: 100%;
+      max-width: 980px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .studio-modal-head {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      border: 1px solid #dddddd;
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+    .ctrl-btn:hover, .ctrl-btn.active {
+      border-color: var(--ink);
+      background: var(--soft);
+    }
+    .slider-viewport {
+      position: relative;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide-item {
+      min-width: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .slide-item img {
+      max-width: 100%;
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .slide-cap {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px 20px;
+      flex-wrap: wrap;
+    }
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #dddddd;
+    }
+    .slide-dot.active { background: var(--ink); }
+
+    /* 单张大图灯箱（层级高于系列弹窗与工作照弹窗） */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -317,7 +405,7 @@
     @media (max-width: 640px) {
       .nav-inner, .page-wrap, footer { padding-left: 20px; padding-right: 20px; }
       .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 32px; }
-      .series-modal { padding: 12px; }
+      .series-modal, .studio-modal { padding: 12px; }
       .series-modal-head, .series-modal-body { padding: 18px; }
     }
   </style>
@@ -349,10 +437,10 @@
     </div>
     <div class="grid-4" id="seriesEntryGrid"></div>
 
-    <!-- 工作照入口卡片：与油画系列排版一致，点击打开弹窗 -->
+    <!-- 工作照网格：主页只显示 1 张封面，点击进入左右自动滑动 -->
     <div class="sec-head" id="studio">
       <h2 id="studioHeading">工作照 · Studio</h2>
-      <span id="studioHint">点击卡片打开工作照弹窗</span>
+      <span id="studioHint">主页展示单张封面，点击打开左右自动滑动</span>
     </div>
     <div class="grid-4" id="studioGrid"></div>
 
@@ -361,97 +449,9 @@
       <h2 id="aboutHeading">关于艺术家 · About</h2>
       <span>tangyanning.com</span>
     </div>
-    <div id="aboutText" style="max-width: 78ch; font-size: 14px; color: #333333; white-space: pre-line;">个人简介
-张兰坡，祖籍湖南，生于兰州，广州美术学院硕士。现居广东肇庆。
-
-获奖
-2024年第十一届中国摄影年度排行榜
-2023金翅鸟最佳摄影作品大奖
-2020第四届中国摄影图书榜--年度摄影书
-2020年第七届中国摄影年度排行榜
-2020年第八届济南国际摄影双年展最佳摄影师奖
-2019年三影堂摄影奖媒体关注奖
-2019年金翅鸟最佳出版物大奖
-2019年TOP20.2019中国当代摄影新锐
-2015年第二届亚洲先锋摄影师提名奖
-2014年度中国十佳新锐摄影师奖
-
-个人作品出版
-2016《中国当代摄影图录系列--张兰坡卷》
-2019《原相纸印-张兰坡作品选》
-
-收藏
-作品被广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等公共机构收藏。
-
-个展
-2026《巨人传》（法国阿尔勒劳动宫）
-2025《浮于渊》（澳门婆仔屋文创空间）
-2023《许多迷在粘滞处，在空旷处》（厦门三影堂摄影艺术中心）
-2023《膛线》张兰坡个人作品展（大理国际影会）
-2022《显生宙》张兰坡个人作品展（上海米奥艺术中心）
-2019年“曙光---张兰坡作品展”（大理秘境艺术中心）
-
-部分群展
-2025第十五届古巴哈瓦那双年展（古巴图书馆）
-2025 “破窗:当代中国新摄影”（苏州宥爱美术馆）
-2025 西岸艺术与设计博览会 （上海西岸穹顶艺术中心）
-2025 【魔灯当代】艺术博览会（广州海珠国际会展中心）
-2025 隔空投放 第三届成都国际摄影周 （成都市美术馆）
-2025 第六届兰州国际影像双年展（张掖摄影艺术博物馆）
-2025 ART南京当代艺术博览会（南视觉国际艺术会展中心）
-2025 山海遗梦—东钱湖的灵光与幻象 （宁波无奇美术馆）
-2025 现代主义赋比兴：在古典和当代之间（江苏盐城市美术馆）
-2025 “再造东方”（成都A4美术馆）
-2025 闪耀百年 深圳湾1号&amp;百年百位大师摄影原作展（鹏瑞深圳湾1号艺术中心）
-2024 万象：国际高校摄影艺术邀请展（中国美术学院中国国际设计博物馆）
-2024重构：当代摄影与中国传统{长沙谢子龙影像艺术馆)
-2023新物种VII:思想的甲虫（成都时代美术馆）
-2023《影像的余数》上海青年艺博会
-2023《光影重构 —当代摄影与中国传统》（广州美术学院大学城美术馆）
-2023第五届兰州国际影像双年展（兰州雁儿湾美术馆）
-2023《半盐半咸》COSPACE画廊（上海M50艺术区）
-2023冉起当代新加坡艺博会（新加坡）
-2023集美阿尔勒发现奖提名展(厦门集美艺术馆）
-2022《来回 山居-之间》第三届影像西湖艺术现场（杭州公望美术馆）
-2022成都国际摄影周“高度-中国摄影名家名作展”（成都美术馆）
-2022年 “新物种VI：剩余与冗余”（成都时代美术馆）
-2022年中国摄影名家百人百幅全国巡展北京&amp;沈阳站（北京中华世纪坛，辽宁美术馆）
-2021年“FOTOFAIRS SHANGHAI”影像上海艺博会（上海展览中心）
-2021年“TOP20”十周年学术回顾展（浙江美术馆）
-2021年 “新物种V：演化与谱系”（成都时代美术馆）
-2021年 时空与场域：图像的绵延与重生。（江苏寒山美术馆）
-2021年 新潮动力--木星美术馆NFT艺术展 （深圳）
-2021年 济南国际摄影双年展：后像.当代影像试验场。（山东艺术学院美术馆）
-2021年“备忘录--来自中国的十二位艺术家”ACCA GALLERRY(洛杉矶比华利）
-2020年“分层与合成”（湖南谢子龙影像艺术馆）
-2020年“青年力量”邀请展（广东省美术馆）
-2020年“合成与退化”当代艺术邀请展（广州--观空间）
-2020年“BIAS”当代艺术双年展（意大利威尼斯--巴勒莫）
-2020年S.A.C中国当代摄影群展-“Apertruth”实相（泰国曼谷）
-2020年“山海新经—中华神话元典当代艺术展”（浙江美术馆）
-2020年“聚焦.时尚与当代”上海国际摄影节
-2020年“浪奔时代--馆藏影像研究展”（广东美术馆）
-2020年 “遭遇与相处”中韩当代摄影展（韩国）
-2020年中国摄影名家百人百幅收藏大展（大理、昆明、重庆、厦门 南宁、贵阳）
-2020年“新物种Ⅳ跨媒介当代艺术邀请展”（四川省音乐厅）
-2019:“PHOTO LA”洛杉矶摄影艺博会（美国洛杉矶）
-2019年“借山描景”当代摄影展（广州当代美术馆）
-2019年三影堂摄影奖作品展(北京、厦门、太原）
-2019年“顿”广东当代摄影展（广州当代美术馆）
-2019年“韶光”贵州都匀摄博会
-2019年“FOTOFAIRS SHANGHAI”（上海展览中心）
-2019年“新物种Ⅲ遗传与变异--跨媒介当代艺术邀请展”（四川省图书馆）
-2019年 浙江丽水摄影节
-2018 年天水摄影双年展邀请展
-2018“物摄影——摄影中的物派现象”展 （年代美术馆 浙江温州）
-2018 年“艺术北京”“艺术博览会”（北京农展馆）
-2017 年第三届“观看影像双年展--邀请展”（兰州）
-2016 宁波首届国际摄影节 摄影书展
-2016&lt;拒绝狂欢-当代摄影邀请展&gt;北京蝴蝶效应空间
-2015 年昆明 m50 美术馆亚洲先锋摄影师获奖作品展
-2015 年第十一届 2019 年第十五届连州国际摄影节
-2015 年第六届大理国际影会
-2014 年中国新锐摄影师群展（北京中华世纪坛）</div>
+    <p id="aboutText" style="max-width: 70ch; font-size: 14px; color: #333333;">
+      张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与装置现场。
+    </p>
   </main>
 
   <!-- 《拨清波》独立详情页 -->
@@ -480,7 +480,7 @@
     <div class="detail-stream" id="detailStream"></div>
   </section>
 
-  <!-- 四个系列与工作照共用弹窗容器 -->
+  <!-- 四个系列共用弹窗容器 -->
   <div class="series-modal" id="seriesModal" onclick="closeSeriesModal()">
     <div class="series-modal-box" onclick="event.stopPropagation()">
       <div class="series-modal-head">
@@ -493,6 +493,28 @@
       <div class="series-modal-body">
         <div class="modal-grid" id="modalGrid"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- 工作照左右自动滑动弹窗 -->
+  <div class="studio-modal" id="studioModal" onclick="closeStudioModal()">
+    <div class="studio-modal-box" onclick="event.stopPropagation()">
+      <div class="studio-modal-head">
+        <div>
+          <h3 class="series-modal-title" id="studioModalTitle">艺术家工作照 · Studio</h3>
+          <div class="series-modal-sub" id="studioCounter">1 / 10</div>
+        </div>
+        <div class="studio-controls">
+          <button class="ctrl-btn" type="button" id="prevSlideBtn" onclick="prevSlide()">← 上一张</button>
+          <button class="ctrl-btn" type="button" id="nextSlideBtn" onclick="nextSlide()">下一张 →</button>
+          <button class="ctrl-btn active" type="button" id="toggleAutoBtn" onclick="toggleAutoSlide()">自动滑动：开</button>
+          <button class="modal-close-btn" type="button" id="studioCloseBtn" onclick="closeStudioModal()">关闭 ×</button>
+        </div>
+      </div>
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack"></div>
+      </div>
+      <div class="slide-dots" id="slideDots"></div>
     </div>
   </div>
 
@@ -543,4 +565,431 @@ Black hair all white, although he can no longer rely on the black hair of youth 
 
 The Red fruit is so far away from the shore, the shadow of the sun cast under the body like a black snake constantly gushing out of the pants into the water, less inclined, the snakes are more and more young, more and more rare, and there is no trace of them. The crack of the whip was almost gone.
 
-The
+The far away Red fruit, white hair floating green water, red palms pushing clear waves.
+
+Where the waves rise to chest and can't tell if it's sinking or floating:
+
+Whipping his whip, he knew that he could not land from now on.
+How can he who has no whip expect the future to come like a Tathagata?`;
+
+    // 四个油画系列（统一指向 ./paintings 目录，按各自前缀与编号读取）
+    const OIL_SERIES = [
+      {
+        id: "painting",
+        dir: "./paintings",
+        prefix: "painting",
+        ext: ".jpg",
+        start: 1,
+        end: 13,
+        zhTitle: "油画系列 · Painting",
+        enTitle: "Oil Painting Series",
+        zhDesc: "油画系列作品（1–13），点击打开该系列弹窗浏览。",
+        enDesc: "Oil painting series (1–13), click to open series modal."
+      },
+      {
+        id: "midterm",
+        dir: "./paintings",
+        prefix: "midterm painting",
+        ext: ".jpg",
+        start: 31,
+        end: 60,
+        zhTitle: "中期油画 · Midterm Painting",
+        enTitle: "Midterm Painting",
+        zhDesc: "中期油画系列（31–60），点击打开该系列弹窗浏览。",
+        enDesc: "Midterm painting series (31–60), click to open series modal."
+      },
+      {
+        id: "figure",
+        dir: "./paintings",
+        prefix: "figure painting",
+        ext: ".jpg",
+        start: 1,
+        end: 11,
+        zhTitle: "人物油画 · Figure Painting",
+        enTitle: "Figure Painting",
+        zhDesc: "人物油画系列（1–11），点击打开该系列弹窗浏览。",
+        enDesc: "Figure painting series (1–11), click to open series modal."
+      },
+      {
+        id: "early",
+        dir: "./paintings",
+        prefix: "early painting",
+        ext: ".jpg",
+        start: 1,
+        end: 27,
+        zhTitle: "早期油画 · Early Painting",
+        enTitle: "Early Painting",
+        zhDesc: "早期油画系列（1–27），点击打开该系列弹窗浏览。",
+        enDesc: "Early painting series (1–27), click to open series modal."
+      }
+    ];
+
+    const STUDIO_CONFIG = {
+      dir: "./studio",
+      prefix: "studio",
+      ext: ".jpg",
+      count: 10,
+      intervalMs: 3200
+    };
+
+    let lang = "zh";
+    let currentModalSeriesId = null;
+    let currentSlideIndex = 0;
+    let autoSlideTimer = null;
+    let autoSlideEnabled = true;
+    let observer = null;
+
+    function buildEncodedSrc(dir, prefix, index, ext) {
+      const fileName = `${prefix} (${index})${ext}`;
+      return `${dir}/${encodeURIComponent(fileName)}`;
+    }
+
+    function renderFeatured() {
+      const grid = document.getElementById("featuredGrid");
+      const firstSeries = OIL_SERIES[0];
+      const coverPainting = buildEncodedSrc(firstSeries.dir, firstSeries.prefix, firstSeries.start, firstSeries.ext);
+      const coverStudio = buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 1, STUDIO_CONFIG.ext);
+
+      const cards = [
+        {
+          title: lang === "zh" ? "《拨清波》Pushing Clear Waves" : "Pushing Clear Waves",
+          meta: "2024 · 300×465cm",
+          excerpt: lang === "zh"
+            ? "点击查看完整双语说明、主作品及 51 张细节图。"
+            : "Click for bilingual statement, full work, and 51 details.",
+          link: lang === "zh" ? "进入作品" : "Enter Work",
+          img: "./boqingbo/boqingbo.jpg",
+          onClick: "showDetail()"
+        },
+        {
+          title: lang === "zh" ? "油画系列 · Painting" : "Oil Paintings",
+          meta: "4 Series · Modal Gallery",
+          excerpt: lang === "zh"
+            ? "包含油画系列、中期油画、人物油画与早期油画四个独立弹窗。"
+            : "Four independent modals for Painting, Midterm, Figure, and Early series.",
+          link: lang === "zh" ? "浏览系列" : "Explore Series",
+          img: coverPainting,
+          onClick: "location.href='#paintings'"
+        },
+        {
+          title: lang === "zh" ? "艺术家工作照 · Studio" : "Studio Photographs",
+          meta: "./studio · 10 Photos · Auto Slide",
+          excerpt: lang === "zh"
+            ? "主页单张封面，点击打开左右自动滑动画廊。"
+            : "Single cover on home, click to open auto-sliding gallery.",
+          link: lang === "zh" ? "打开滑动浏览" : "Open Slideshow",
+          img: coverStudio,
+          onClick: "openStudioModal()"
+        },
+        {
+          title: lang === "zh" ? "关于艺术家 · About" : "About the Artist",
+          meta: "Zhang Lanpo · tangyanning.com",
+          excerpt: lang === "zh" ? "张兰坡艺术档案与作品索引。" : "Archive and works index of Zhang Lanpo.",
+          link: lang === "zh" ? "查看简介" : "Read About",
+          img: buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 2, STUDIO_CONFIG.ext),
+          onClick: "location.href='#about'"
+        }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <article class="card" onclick="${c.onClick}">
+          <div class="card-img"><img src="${c.img}" alt="${c.title}" loading="lazy" /></div>
+          <h3 class="card-title">${c.title}</h3>
+          <div class="card-meta">${c.meta}</div>
+          <p class="card-excerpt">${c.excerpt}</p>
+          <span class="card-link">${c.link}</span>
+        </article>
+      `).join("");
+    }
+
+    function renderSeriesEntryCards() {
+      const grid = document.getElementById("seriesEntryGrid");
+      grid.innerHTML = OIL_SERIES.map(s => {
+        const title = lang === "zh" ? s.zhTitle : s.enTitle;
+        const desc = lang === "zh" ? s.zhDesc : s.enDesc;
+        const total = s.end - s.start + 1;
+        const cover = buildEncodedSrc(s.dir, s.prefix, s.start, s.ext);
+        const linkText = lang === "zh" ? `打开弹窗（${total} 张）` : `Open Modal (${total})`;
+        return `
+          <article class="card" onclick="openSeriesModal('${s.id}')">
+            <div class="card-img"><img src="${cover}" alt="${title}" loading="lazy" /></div>
+            <h3 class="card-title">${title}</h3>
+            <div class="card-meta">${s.dir} · ${total} works</div>
+            <p class="card-excerpt">${desc}</p>
+            <span class="card-link">${linkText}</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openSeriesModal(seriesId) {
+      const s = OIL_SERIES.find(item => item.id === seriesId);
+      if (!s) return;
+      currentModalSeriesId = seriesId;
+
+      const total = s.end - s.start + 1;
+      document.getElementById("modalTitle").textContent = lang === "zh" ? s.zhTitle : s.enTitle;
+      document.getElementById("modalSub").textContent = lang === "zh"
+        ? `目录 ${s.dir} · 共 ${total} 件作品（点击单张可放大）`
+        : `Directory ${s.dir} · ${total} works (click any work to zoom)`;
+
+      const items = [];
+      for (let i = s.start; i <= s.end; i++) {
+        const src = buildEncodedSrc(s.dir, s.prefix, i, s.ext);
+        const label = `${s.prefix} (${i})`;
+        items.push(`
+          <article class="card" onclick="openLightbox('${src}')">
+            <div class="card-img"><img src="${src}" alt="${label}" loading="lazy" /></div>
+            <h4 class="card-title">${label}</h4>
+            <div class="card-meta">${lang === "zh" ? "点击放大查看" : "Click to enlarge"}</div>
+          </article>
+        `);
+      }
+
+      document.getElementById("modalGrid").innerHTML = items.join("");
+      document.getElementById("seriesModal").classList.add("open");
+    }
+
+    function closeSeriesModal() {
+      currentModalSeriesId = null;
+      document.getElementById("seriesModal").classList.remove("open");
+    }
+
+    /* 主页只显示 1 张工作照封面 */
+    function renderStudio() {
+      const grid = document.getElementById("studioGrid");
+      const coverSrc = buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, 1, STUDIO_CONFIG.ext);
+      const title = lang === "zh" ? "艺术家工作照 · Studio" : "Studio Photographs";
+      const meta = lang === "zh" ? `共 ${STUDIO_CONFIG.count} 张 · 左右自动滑动` : `${STUDIO_CONFIG.count} Photos · Auto Slide`;
+      const excerpt = lang === "zh"
+        ? "主页精选展示 1 张封面，点击打开弹窗后可左右切换或自动滑动浏览全部工作照。"
+        : "Single cover on home; click to browse all studio photos with auto-slide.";
+      const linkText = lang === "zh" ? "点击滑动浏览" : "Browse Slideshow";
+
+      grid.innerHTML = `
+        <article class="card" onclick="openStudioModal()">
+          <div class="card-img"><img src="${coverSrc}" alt="${title}" loading="lazy" /></div>
+          <h3 class="card-title">${title}</h3>
+          <div class="card-meta">${meta}</div>
+          <p class="card-excerpt">${excerpt}</p>
+          <span class="card-link">${linkText}</span>
+        </article>
+      `;
+    }
+
+    function buildStudioSlides() {
+      const track = document.getElementById("sliderTrack");
+      const dots = document.getElementById("slideDots");
+      if (!track || !dots) return;
+
+      const slidesHtml = [];
+      const dotsHtml = [];
+
+      for (let i = 1; i <= STUDIO_CONFIG.count; i++) {
+        const idx = i - 1;
+        const src = buildEncodedSrc(STUDIO_CONFIG.dir, STUDIO_CONFIG.prefix, i, STUDIO_CONFIG.ext);
+        const cap = lang === "zh"
+          ? `${STUDIO_CONFIG.prefix} (${i}) · 第 ${i} / ${STUDIO_CONFIG.count} 张（点击图片可放大）`
+          : `${STUDIO_CONFIG.prefix} (${i}) · ${i} / ${STUDIO_CONFIG.count} (click image to zoom)`;
+
+        slidesHtml.push(`
+          <div class="slide-item">
+            <img src="${src}" alt="${cap}" loading="lazy" onclick="openLightbox('${src}')" />
+            <div class="slide-cap">${cap}</div>
+          </div>
+        `);
+        dotsHtml.push(`
+          <button type="button" class="slide-dot ${idx === currentSlideIndex ? "active" : ""}" aria-label="Slide ${i}" onclick="goToSlide(${idx})"></button>
+        `);
+      }
+
+      track.innerHTML = slidesHtml.join("");
+      dots.innerHTML = dotsHtml.join("");
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      const track = document.getElementById("sliderTrack");
+      if (!track) return;
+      track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+      document.getElementById("studioCounter").textContent = `${currentSlideIndex + 1} / ${STUDIO_CONFIG.count}`;
+
+      document.querySelectorAll(".slide-dot").forEach((d, idx) => {
+        d.classList.toggle("active", idx === currentSlideIndex);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = (index + STUDIO_CONFIG.count) % STUDIO_CONFIG.count;
+      updateSlidePosition();
+    }
+
+    function nextSlide() { goToSlide(currentSlideIndex + 1); }
+    function prevSlide() { goToSlide(currentSlideIndex - 1); }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      if (!autoSlideEnabled) return;
+      autoSlideTimer = setInterval(() => {
+        if (document.getElementById("studioModal").classList.contains("open") && !document.getElementById("lightbox").classList.contains("open")) {
+          nextSlide();
+        }
+      }, STUDIO_CONFIG.intervalMs);
+    }
+
+    function stopAutoSlide() {
+      if (autoSlideTimer) {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = null;
+      }
+    }
+
+    function toggleAutoSlide() {
+      autoSlideEnabled = !autoSlideEnabled;
+      updateAutoSlideButtonText();
+      if (autoSlideEnabled) startAutoSlide();
+      else stopAutoSlide();
+    }
+
+    function updateAutoSlideButtonText() {
+      const btn = document.getElementById("toggleAutoBtn");
+      if (!btn) return;
+      btn.textContent = lang === "zh"
+        ? (autoSlideEnabled ? "自动滑动：开" : "自动滑动：关")
+        : (autoSlideEnabled ? "Auto: On" : "Auto: Off");
+      btn.classList.toggle("active", autoSlideEnabled);
+    }
+
+    function openStudioModal() {
+      currentSlideIndex = 0;
+      buildStudioSlides();
+      updateAutoSlideButtonText();
+      document.getElementById("studioModal").classList.add("open");
+      startAutoSlide();
+    }
+
+    function closeStudioModal() {
+      stopAutoSlide();
+      document.getElementById("studioModal").classList.remove("open");
+    }
+
+    function buildDetailsStream() {
+      const stream = document.getElementById("detailStream");
+      let html = "";
+      for (let i = 1; i <= 51; i++) {
+        const src = buildEncodedSrc("./boqingbo/details", "boqingbo", i, ".jpg");
+        const label = `boqingbo (${i}) · ${i} / 51`;
+        html += `
+          <article class="detail-item" data-index="${i}">
+            <img src="${src}" alt="${label}" loading="lazy" onclick="openLightbox('${src}')" />
+            <div class="detail-item-cap">
+              <span>${label}</span>
+              <span>${lang === "zh" ? "点击放大" : "Zoom"}</span>
+            </div>
+          </article>
+        `;
+      }
+      stream.innerHTML = html;
+      setupReveal();
+    }
+
+    function setupReveal() {
+      if (observer) observer.disconnect();
+      const els = document.querySelectorAll(".detail-item");
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            const count = document.querySelectorAll(".detail-item.revealed").length;
+            document.getElementById("detailsProgress").textContent = lang === "zh"
+              ? `已展开 ${count} / 51`
+              : `Revealed ${count} / 51`;
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    function applyLang() {
+      const isZh = lang === "zh";
+      document.documentElement.lang = isZh ? "zh-CN" : "en";
+      document.getElementById("langBtn").textContent = isZh ? "EN" : "中";
+      document.getElementById("paintingsHeading").textContent = isZh ? "油画系列 · Oil Paintings" : "Oil Paintings · 油画系列";
+      document.getElementById("paintingsHint").textContent = isZh ? "点击卡片打开对应系列弹窗" : "Click a card to open its series modal";
+      document.getElementById("studioHeading").textContent = isZh ? "工作照 · Studio" : "Studio · 工作照";
+      document.getElementById("studioHint").textContent = isZh ? "主页展示单张封面，点击打开左右自动滑动" : "Single cover on home, click for auto-slide";
+      document.getElementById("aboutHeading").textContent = isZh ? "关于艺术家 · About" : "About · 关于艺术家";
+      document.getElementById("modalCloseBtn").textContent = isZh ? "关闭 ×" : "Close ×";
+      document.getElementById("studioCloseBtn").textContent = isZh ? "关闭 ×" : "Close ×";
+      document.getElementById("prevSlideBtn").textContent = isZh ? "← 上一张" : "← Prev";
+      document.getElementById("nextSlideBtn").textContent = isZh ? "下一张 →" : "Next →";
+      document.getElementById("studioModalTitle").textContent = isZh ? "艺术家工作照 · Studio" : "Studio Photographs";
+      document.getElementById("detailTitle").textContent = isZh ? "《拨清波》" : "Pushing Clear Waves";
+      document.getElementById("detailMeta").textContent = isZh
+        ? "张兰坡 · 摄影 · 300×465cm · 2024年"
+        : "Zhang Lanpo · Photography · 300×465cm · 2024";
+      document.getElementById("detailStatement").textContent = isZh ? BOQINGBO_ZH : BOQINGBO_EN;
+      document.getElementById("backBtn").textContent = isZh ? "← 返回主页" : "← Back";
+      document.getElementById("detailsHeading").textContent = isZh ? "细节图（51 张 · 下滑展开）" : "Details (51 Views)";
+
+      updateAutoSlideButtonText();
+      renderFeatured();
+      renderSeriesEntryCards();
+      renderStudio();
+      buildDetailsStream();
+      if (currentModalSeriesId) {
+        openSeriesModal(currentModalSeriesId);
+      }
+      if (document.getElementById("studioModal").classList.contains("open")) {
+        buildStudioSlides();
+      }
+    }
+
+    function showDetail() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("detailView").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(setupReveal, 120);
+    }
+
+    function showHome(e) {
+      if (e) e.preventDefault();
+      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("homeView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (document.getElementById("lightbox").classList.contains("open")) {
+          closeLightbox();
+        } else if (document.getElementById("studioModal").classList.contains("open")) {
+          closeStudioModal();
+        } else if (document.getElementById("seriesModal").classList.contains("open")) {
+          closeSeriesModal();
+        }
+      } else if (document.getElementById("studioModal").classList.contains("open") && !document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applyLang();
+  </script>
+</body>
+</html>
