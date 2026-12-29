@@ -77,6 +77,7 @@
     .card { cursor: pointer; }
     .card-img {
       width: 100%;
+      min-height: 120px;
       background: var(--soft);
       margin-bottom: 14px;
       overflow: hidden;
@@ -126,23 +127,22 @@
     .sec-head h2 { font-size: 18px; font-weight: 500; }
     .sec-head span { font-size: 12px; color: var(--muted); }
 
-    /* 个人详细简介档案区 */
+    /* 个人简介档案 */
     .cv-container {
       max-width: 980px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 28px;
     }
     .cv-lead {
       font-size: 15px;
       color: #222222;
-      line-height: 1.8;
     }
     .cv-block {
       display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 12px 32px;
-      padding-top: 20px;
+      grid-template-columns: 150px 1fr;
+      gap: 10px 28px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
       align-items: start;
     }
@@ -158,7 +158,6 @@
       gap: 6px;
       font-size: 14px;
       color: #333333;
-      line-height: 1.65;
     }
 
     /* 《拨清波》详情页 */
@@ -247,7 +246,7 @@
       justify-content: space-between;
     }
 
-    /* 油画系列与工作照共用弹窗框架 */
+    /* 系列与工作照共用弹窗 */
     .series-modal {
       position: fixed;
       inset: 0;
@@ -276,7 +275,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      flex-wrap: wrap;
       background: var(--bg);
     }
     .series-modal-title {
@@ -286,4 +284,284 @@
     }
     .series-modal-sub {
       font-size: 12px;
-      color: var(--
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .modal-close-btn {
+      font-size: 13px;
+      border: 1px solid #dddddd;
+      padding: 6px 14px;
+      color: var(--ink);
+    }
+    .modal-close-btn:hover {
+      border-color: var(--ink);
+    }
+    .series-modal-body {
+      padding: 28px;
+      overflow-y: auto;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+      align-items: start;
+    }
+
+    /* 单张大图灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 12, 12, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; object-fit: contain; display: block; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 40px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .modal-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .page-wrap, footer { padding-left: 20px; padding-right: 20px; }
+      .grid-4, .modal-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cv-block { grid-template-columns: 1fr; }
+      .series-modal { padding: 12px; }
+      .series-modal-head, .series-modal-body { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand" onclick="showHome(event)">Zhang Lanpo · 张兰坡</a>
+      <nav class="nav-links">
+        <a href="#projects" onclick="showHome()">作品 Projects</a>
+        <a href="#paintings" onclick="showHome()">油画系列 Paintings</a>
+        <a href="#studio" onclick="showHome()">工作照 Studio</a>
+        <a href="#about" onclick="showHome()">关于 About</a>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="homeView">
+    <!-- 顶部重点作品网格 -->
+    <section id="projects">
+      <div class="grid-4" id="featuredGrid"></div>
+    </section>
+
+    <!-- 四个油画系列入口卡片：点开各自对应弹窗 -->
+    <div class="sec-head" id="paintings">
+      <h2 id="paintingsHeading">油画系列 · Oil Paintings</h2>
+      <span id="paintingsHint">点击卡片打开对应系列弹窗</span>
+    </div>
+    <div class="grid-4" id="seriesEntryGrid"></div>
+
+    <!-- 工作照入口卡片：与油画系列一致的排版，点击打开弹窗 -->
+    <div class="sec-head" id="studio">
+      <h2 id="studioHeading">工作照 · Studio</h2>
+      <span id="studioHint">点击卡片打开工作照弹窗</span>
+    </div>
+    <div class="grid-4" id="studioGrid"></div>
+
+    <!-- 艺术家个人简介 -->
+    <div class="sec-head" id="about">
+      <h2 id="aboutHeading">个人简介 · About</h2>
+      <span>tangyanning.com</span>
+    </div>
+    <div class="cv-container" id="aboutText">
+      <p class="cv-lead">张兰坡，祖籍湖南，生于兰州，广州美术学院硕士。现居广东肇庆。</p>
+
+      <div class="cv-block">
+        <div class="cv-label">获奖</div>
+        <ul class="cv-list">
+          <li>2024年第十一届中国摄影年度排行榜</li>
+          <li>2023金翅鸟最佳摄影作品大奖</li>
+          <li>2020第四届中国摄影图书榜--年度摄影书</li>
+          <li>2020年第七届中国摄影年度排行榜</li>
+          <li>2020年第八届济南国际摄影双年展最佳摄影师奖</li>
+          <li>2019年三影堂摄影奖媒体关注奖</li>
+          <li>2019年金翅鸟最佳出版物大奖</li>
+          <li>2019年TOP20.2019中国当代摄影新锐</li>
+          <li>2015年第二届亚洲先锋摄影师提名奖</li>
+          <li>2014年度中国十佳新锐摄影师奖</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <div class="cv-label">个人作品出版</div>
+        <ul class="cv-list">
+          <li>2016《中国当代摄影图录系列--张兰坡卷》</li>
+          <li>2019《原相纸印-张兰坡作品选》</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <div class="cv-label">收藏</div>
+        <ul class="cv-list">
+          <li>作品被广东美术馆、浙江美术馆、丽水摄影博物馆、广州美术学院美术馆等公共机构收藏。</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <div class="cv-label">个展</div>
+        <ul class="cv-list">
+          <li>2026《巨人传》（法国阿尔勒劳动宫）</li>
+          <li>2025《浮于渊》（澳门婆仔屋文创空间）</li>
+          <li>2023《许多迷在粘滞处，在空旷处》（厦门三影堂摄影艺术中心）</li>
+          <li>2023《膛线》张兰坡个人作品展（大理国际影会）</li>
+          <li>2022《显生宙》张兰坡个人作品展（上海米奥艺术中心）</li>
+          <li>2019年“曙光---张兰坡作品展”（大理秘境艺术中心）</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <div class="cv-label">部分群展</div>
+        <ul class="cv-list">
+          <li>2025第十五届古巴哈瓦那双年展（古巴图书馆）</li>
+          <li>2025 “破窗:当代中国新摄影”（苏州宥爱美术馆）</li>
+          <li>2025 西岸艺术与设计博览会 （上海西岸穹顶艺术中心）</li>
+          <li>2025 【魔灯当代】艺术博览会（广州海珠国际会展中心）</li>
+          <li>2025 隔空投放 第三届成都国际摄影周 （成都市美术馆）</li>
+          <li>2025 第六届兰州国际影像双年展（张掖摄影艺术博物馆）</li>
+          <li>2025 ART南京当代艺术博览会（南视觉国际艺术会展中心）</li>
+          <li>2025 山海遗梦—东钱湖的灵光与幻象 （宁波无奇美术馆）</li>
+          <li>2025 现代主义赋比兴：在古典和当代之间（江苏盐城市美术馆）</li>
+          <li>2025 “再造东方”（成都A4美术馆）</li>
+          <li>2025 闪耀百年 深圳湾1号&amp;百年百位大师摄影原作展（鹏瑞深圳湾1号艺术中心）</li>
+          <li>2024 万象：国际高校摄影艺术邀请展（中国美术学院中国国际设计博物馆）</li>
+          <li>2024重构：当代摄影与中国传统{长沙谢子龙影像艺术馆)</li>
+          <li>2023新物种VII:思想的甲虫（成都时代美术馆）</li>
+          <li>2023《影像的余数》上海青年艺博会</li>
+          <li>2023《光影重构 —当代摄影与中国传统》（广州美术学院大学城美术馆）</li>
+          <li>2023第五届兰州国际影像双年展（兰州雁儿湾美术馆）</li>
+          <li>2023《半盐半咸》COSPACE画廊（上海M50艺术区）</li>
+          <li>2023冉起当代新加坡艺博会（新加坡）</li>
+          <li>2023集美阿尔勒发现奖提名展(厦门集美艺术馆）</li>
+          <li>2022《来回 山居-之间》第三届影像西湖艺术现场（杭州公望美术馆）</li>
+          <li>2022成都国际摄影周“高度-中国摄影名家名作展”（成都美术馆）</li>
+          <li>2022年 “新物种VI：剩余与冗余”（成都时代美术馆）</li>
+          <li>2022年中国摄影名家百人百幅全国巡展北京&amp;沈阳站（北京中华世纪坛，辽宁美术馆）</li>
+          <li>2021年“FOTOFAIRS SHANGHAI”影像上海艺博会（上海展览中心）</li>
+          <li>2021年“TOP20”十周年学术回顾展（浙江美术馆）</li>
+          <li>2021年 “新物种V：演化与谱系”（成都时代美术馆）</li>
+          <li>2021年 时空与场域：图像的绵延与重生。（江苏寒山美术馆）</li>
+          <li>2021年 新潮动力--木星美术馆NFT艺术展 （深圳）</li>
+          <li>2021年 济南国际摄影双年展：后像.当代影像试验场。（山东艺术学院美术馆）</li>
+          <li>2021年“备忘录--来自中国的十二位艺术家”ACCA GALLERRY(洛杉矶比华利）</li>
+          <li>2020年“分层与合成”（湖南谢子龙影像艺术馆）</li>
+          <li>2020年“青年力量”邀请展（广东省美术馆）</li>
+          <li>2020年“合成与退化”当代艺术邀请展（广州--观空间）</li>
+          <li>2020年“BIAS”当代艺术双年展（意大利威尼斯--巴勒莫）</li>
+          <li>2020年S.A.C中国当代摄影群展-“Apertruth”实相（泰国曼谷）</li>
+          <li>2020年“山海新经—中华神话元典当代艺术展”（浙江美术馆）</li>
+          <li>2020年“聚焦.时尚与当代”上海国际摄影节</li>
+          <li>2020年“浪奔时代--馆藏影像研究展”（广东美术馆）</li>
+          <li>2020年 “遭遇与相处”中韩当代摄影展（韩国）</li>
+          <li>2020年中国摄影名家百人百幅收藏大展（大理、昆明、重庆、厦门 南宁、贵阳）</li>
+          <li>2020年“新物种Ⅳ跨媒介当代艺术邀请展”（四川省音乐厅）</li>
+          <li>2019:“PHOTO LA”洛杉矶摄影艺博会（美国洛杉矶）</li>
+          <li>2019年“借山描景”当代摄影展（广州当代美术馆）</li>
+          <li>2019年三影堂摄影奖作品展(北京、厦门、太原）</li>
+          <li>2019年“顿”广东当代摄影展（广州当代美术馆）</li>
+          <li>2019年“韶光”贵州都匀摄博会</li>
+          <li>2019年“FOTOFAIRS SHANGHAI”（上海展览中心）</li>
+          <li>2019年“新物种Ⅲ遗传与变异--跨媒介当代艺术邀请展”（四川省图书馆）</li>
+          <li>2019年 浙江丽水摄影节</li>
+          <li>2018 年天水摄影双年展邀请展</li>
+          <li>2018“物摄影——摄影中的物派现象”展 （年代美术馆 浙江温州）</li>
+          <li>2018 年“艺术北京”“艺术博览会”（北京农展馆）</li>
+          <li>2017 年第三届“观看影像双年展--邀请展”（兰州）</li>
+          <li>2016 宁波首届国际摄影节 摄影书展</li>
+          <li>2016&lt;拒绝狂欢-当代摄影邀请展&gt;北京蝴蝶效应空间</li>
+          <li>2015 年昆明 m50 美术馆亚洲先锋摄影师获奖作品展</li>
+          <li>2015 年第十一届 2019 年第十五届连州国际摄影节</li>
+          <li>2015 年第六届大理国际影会</li>
+          <li>2014 年中国新锐摄影师群展（北京中华世纪坛）</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- 《拨清波》独立详情页 -->
+  <section class="detail-view" id="detailView">
+    <div class="detail-topbar">
+      <button class="back-btn" id="backBtn" type="button" onclick="showHome()">← 返回主页</button>
+      <a class="doc-link" id="docLink" href="./boqingbo/boqingbo.doc" target="_blank" rel="noopener">boqingbo.doc</a>
+    </div>
+
+    <h1 class="work-h1" id="detailTitle">《拨清波》</h1>
+    <div class="work-meta" id="detailMeta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+    <div class="statement-text" id="detailStatement"></div>
+
+    <figure class="main-work-figure">
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" onerror="this.style.opacity='0.2'" />
+      <figcaption class="figure-cap">
+        <span id="mainCap">《拨清波》完整作品 · 300×465cm · 2024年</span>
+        <span id="zoomHint">点击放大</span>
+      </figcaption>
+    </figure>
+
+    <div class="sec-head" style="margin-top: 0;">
+      <h2 id="detailsHeading">细节图（51 张 · 下滑展开）</h2>
+      <span id="detailsProgress">已展开 0 / 51</span>
+    </div>
+    <div class="detail-stream" id="detailStream"></div>
+  </section>
+
+  <!-- 四个系列与工作照共用弹窗容器 -->
+  <div class="series-modal" id="seriesModal" onclick="closeSeriesModal()">
+    <div class="series-modal-box" onclick="event.stopPropagation()">
+      <div class="series-modal-head">
+        <div>
+          <h3 class="series-modal-title" id="modalTitle"></h3>
+          <div class="series-modal-sub" id="modalSub"></div>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" onclick="closeSeriesModal()">关闭 ×</button>
+      </div>
+      <div class="series-modal-body">
+        <div class="modal-grid" id="modalGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏大图灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+  <footer>
+    <span>© <span id="year"></span> Zhang Lanpo · tangyanning.com</span>
+    <span>All Rights Reserved</span>
+  </footer>
+
+  <script>
+    const BOQINGBO_ZH = `此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼
