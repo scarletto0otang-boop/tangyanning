@@ -3,123 +3,384 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《拨清波》— 张兰坡 Zhang Lanpo</title>
+  <title>张兰坡 Zhang Lanpo — tangyanning.com</title>
   <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #555555;
+      --line: #eaeaea;
+      --accent: #b85d3b;
+      --soft: #fafafa;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: #ffffff;
-      color: #141414;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      line-height: 1.8;
-      padding: 28px 20px 80px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1000px;
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    /* 顶部极简导航（参考蔡国强官网） */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1440px;
       margin: 0 auto;
-    }
-    .top-bar {
+      padding: 18px 40px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #e5e5e5;
-      padding-bottom: 14px;
-      margin-bottom: 28px;
-      font-size: 14px;
-    }
-    .btn {
-      border: 1px solid #141414;
-      background: #fff;
-      color: #141414;
-      padding: 6px 14px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .hero-box {
-      border: 1px solid #e5e5e5;
-      margin-bottom: 36px;
-      background: #fafafa;
-    }
-    .hero-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .hero-caption {
-      padding: 16px 20px;
-      background: #fff;
-      border-top: 1px solid #e5e5e5;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      gap: 24px;
       flex-wrap: wrap;
     }
-    .detail-panel {
-      display: none;
-      border-top: 1px solid #e5e5e5;
-      padding-top: 32px;
+    .brand {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
-    .detail-panel.show {
-      display: block;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: var(--ink);
+      flex-wrap: wrap;
     }
-    h1 { font-size: 28px; font-weight: 500; margin-bottom: 6px; }
-    .meta { color: #666; font-size: 14px; margin-bottom: 24px; }
-    .statement {
-      white-space: pre-line;
-      font-size: 15px;
-      margin-bottom: 40px;
+    .nav-links a:hover, .nav-links button:hover { color: var(--muted); }
+    .lang-btn {
+      font-size: 12px;
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      color: var(--muted);
     }
-    .work-block {
-      margin-bottom: 48px;
-      border: 1px solid #e5e5e5;
-      background: #fafafa;
+
+    /* 主容器 */
+    .page-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 56px 40px 96px;
     }
-    .work-block img {
+
+    /* 四列画廊网格流（参考蔡国强官网排版） */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px 34px;
+      align-items: start;
+    }
+    .card {
+      cursor: pointer;
+    }
+    .card-img {
+      width: 100%;
+      background: var(--soft);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .card-img img {
       width: 100%;
       height: auto;
       display: block;
+      transition: opacity 0.3s ease;
     }
-    .work-cap {
-      padding: 10px 16px;
-      font-size: 13px;
-      color: #666;
-      background: #fff;
-      border-top: 1px solid #e5e5e5;
+    .card:hover .card-img img {
+      opacity: 0.88;
     }
-    .details-title {
-      font-size: 20px;
+    .card-title {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-style: italic;
+      font-size: 17px;
       font-weight: 500;
-      margin: 40px 0 24px;
-      padding-top: 24px;
-      border-top: 1px solid #e5e5e5;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .card-date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .card-excerpt {
+      font-size: 13px;
+      color: #333;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .card-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      display: inline-block;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* 分区标题 */
+    .section-divider {
+      margin: 72px 0 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-divider h2 {
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .section-divider span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 独立详情视图（点击《拨清波》进入） */
+    .detail-view {
+      display: none;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 28px 100px;
+    }
+    .detail-view.active {
+      display: block;
+    }
+    .detail-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 22px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .back-btn {
+      font-size: 13px;
+      border: 1px solid var(--ink);
+      padding: 6px 16px;
+    }
+    .back-btn:hover { background: var(--ink); color: #fff; }
+    .doc-link {
+      font-size: 13px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--muted);
+    }
+
+    .statement-block { margin-bottom: 48px; }
+    .work-h1 {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .work-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .statement-text {
+      font-size: 15px;
+      color: #222;
+      white-space: pre-line;
+      max-width: 76ch;
+    }
+
+    .main-work-figure {
+      margin-bottom: 64px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+    .main-work-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .figure-cap {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 12px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .details-head {
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .details-head h2 { font-size: 20px; font-weight: 500; }
+    .details-head span { font-size: 13px; color: var(--muted); }
+
+    .detail-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .detail-item {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .detail-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .detail-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .detail-item-cap {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 大图灯箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 12, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; object-fit: contain; display: block; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 38px;
+      height: 38px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 40px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-inner, .page-wrap, footer { padding-left: 20px; padding-right: 20px; }
+      .grid-4 { grid-template-columns: 1fr; gap: 36px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <div><strong>张兰坡 · ZHANG LANPO</strong> — tangyanning.com</div>
-      <div>
-        <button class="btn" id="homeBtn" type="button">首图</button>
-        <button class="btn" id="openBtn" type="button">说明与51张细节</button>
-      </div>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand" onclick="showHome(event)">Zhang Lanpo · 张兰坡</a>
+      <nav class="nav-links">
+        <a href="#projects" onclick="showHome()">作品 Projects</a>
+        <a href="#about" onclick="showHome()">关于艺术家 About</a>
+        <a href="#archive" onclick="showHome()">档案 Archive</a>
+        <a href="#contact" onclick="showHome()">联系 Contact</a>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 首页：蔡国强风格四列导览网格 -->
+  <main class="page-wrap" id="homeView">
+    <section id="projects">
+      <div class="grid-4" id="featuredGrid"></div>
+    </section>
+
+    <div class="section-divider" id="about">
+      <h2 id="aboutHeading">关于艺术家 · About the Artist</h2>
+      <span>tangyanning.com</span>
+    </div>
+    <p id="aboutText" style="max-width: 72ch; font-size: 14px; color: #333;">
+      张兰坡（Zhang Lanpo），当代艺术家，创作涵盖摄影、油画与空间现场。本站系统整理并呈现代理档案、重点作品与细节文献。
+    </p>
+
+    <div class="section-divider" id="archive">
+      <h2 id="archiveHeading">更多档案 · Archive</h2>
+      <span id="archiveSub">摄影系列 · 油画系列 · 展览现场</span>
+    </div>
+    <div class="grid-4" id="archiveGrid"></div>
+  </main>
+
+  <!-- 《拨清波》独立详情页 -->
+  <section class="detail-view" id="detailView">
+    <div class="detail-topbar">
+      <button class="back-btn" id="backBtn" type="button" onclick="showHome()">← 返回作品导览</button>
+      <a class="doc-link" id="docLink" href="./boqingbo/boqingbo.docx" target="_blank" rel="noopener">boqingbo.docx</a>
     </div>
 
-    <div class="hero-box" id="heroSection">
-      <img src="./boqingbo/boqingbo.jpg" alt="拨清波" />
-      <div class="hero-caption">
-        <div>
-          <strong>《拨清波》</strong> · 摄影 · 300×465cm · 2024年
-        </div>
-        <button class="btn" id="enterDetailBtn" type="button">点击查看说明与细节 →</button>
-      </div>
+    <div class="statement-block">
+      <h1 class="work-h1" id="detailTitle">《拨清波》</h1>
+      <div class="work-meta" id="detailMeta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+      <div class="statement-text" id="detailStatement"></div>
     </div>
 
-    <div class="detail-panel" id="detailPanel">
-      <h1>《拨清波》</h1>
-      <div class="meta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+    <figure class="main-work-figure">
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" onclick="openLightbox(this.src)" />
+      <figcaption class="figure-cap">
+        <span id="mainCap">《拨清波》完整作品 · 摄影 · 300×465cm · 2024年</span>
+        <span id="zoomHint">点击可放大查看</span>
+      </figcaption>
+    </figure>
 
-      <div class="statement">此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼。终于有一天一个名叫红果的小童决心要为大家去寻找一种不会催泪的香。
+    <div class="details-head">
+      <h2 id="detailsHeading">细节图（共 51 张 · 下滑依次展开）</h2>
+      <span id="detailsProgress">已展开 0 / 51</span>
+    </div>
+    <div class="detail-stream" id="detailStream"></div>
+  </section>
+
+  <footer id="contact">
+    <span>© <span id="year"></span> Zhang Lanpo · tangyanning.com</span>
+    <span>All Rights Reserved</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    const BOQINGBO_ZH = `此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼。终于有一天一个名叫红果的小童决心要为大家去寻找一种不会催泪的香。
 
 红果一头浓发，两只红掌。夜里头皮痒，日里头发长。头发长三拃，红掌大一分。一直长到散发足以隐身，束发即可挥鞭的年龄。于是红果出发了。白天以红掌执发鞭，劈路而行，夜里，就在鞭锋所及的地方隐身而息。
 
@@ -139,46 +400,225 @@
 挥鞭的他，岂知此去无岸。
 无鞭的人，怎料未来如来。
 
-张兰坡</div>
+张兰坡`;
 
-      <div class="work-block">
-        <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" />
-        <div class="work-cap">《拨清波》完整作品 · 摄影 · 300×465cm · 2024年</div>
-      </div>
+    const BOQINGBO_EN = `There used to be a big tree on the top of the hill, which had been eaten up by insects and ants, leaving a big pit. The descendants of the mountain people built a small temple in the pit. The incense in the temple is flourishing. Because the temple was built in a pit, the smell of smoke could not be dispersed, and each pillar of incense would make people cry and hurt their eyes. Finally one day a child named Red fruit is determined to find a kind of incense that will not make people cry.
 
-      <h2 class="details-title">细节图（51 张）</h2>
-      <div id="detailsContainer"></div>
-    </div>
-  </div>
+Hongguo has a thick hair and two red palms. The scalp itches at night and the hair grows in the day. Every time your hair grows four inches, your anthurium grows one. Until the hair grows enough to hide the body, and it can be waved as a whip. So Red fruit set out. During the day with red hair whip, open the way forward, at night, in the whip within reach of the place hidden rest.
 
-  <script>
-    const container = document.getElementById("detailsContainer");
-    const panel = document.getElementById("detailPanel");
-    const hero = document.getElementById("heroSection");
+In this way, the red fruit hides when sleeping, and waves the whip when waking up, searching for the aroma by the road. Hair whips drive away the salty earth. Anthurium slashes the dense air that rises to your fingertips.
+Along the way, the red fruit saw the temple with strong incense, this incense, it is not fragrant if it is not burned, and the tears of the believers always come out in the light smoke. He had to go again and again.
 
-    for (let i = 1; i <= 51; i++) {
-      const fileName = encodeURIComponent("boqingbo (" + i + ").jpg");
-      const block = document.createElement("div");
-      block.className = "work-block";
-      block.innerHTML =
-        '<img src="./boqingbo/details/' + fileName + '" alt="boqingbo (' + i + ')" loading="lazy" />' +
-        '<div class="work-cap">boqingbo (' + i + ') · 第 ' + i + ' / 51 张细节</div>';
-      container.appendChild(block);
+Naturally, on the way, the red fruit is old.
+
+Black hair all white, although he can no longer rely on the black hair of youth in the dark stealth, aging white hair can let him into the white light, so the red fruit continues to brandish the whip in the white light enough to blind, the air is crisp bursts of whiplash, the future will rise a blood trace. Red fruit so swing, line to the river. The river was desolate and the water at the bottom was turbulent. He hesitated for a long time, and finally, like his ancestors, split the water with a whip and walked in separate waves. A palm bouldering into the bosom, crossing the river forward.
+
+The Red fruit is so far away from the shore, the shadow of the sun cast under the body like a black snake constantly gushing out of the pants into the water, less inclined, the snakes are more and more young, more and more rare, and there is no trace of them. The crack of the whip was almost gone.
+
+The far away Red fruit, white hair floating green water, red palms pushing clear waves.
+
+Where the waves rise to chest and can't tell if it's sinking or floating:
+
+Whipping his whip, he knew that he could not land from now on.
+How can he who has no whip expect the future to come like a Tathagata?`;
+
+    // 首页第一排：四列重点作品（包含你根目录已有的图片）
+    const FEATURED_WORKS = [
+      {
+        id: "boqingbo",
+        img: "./boqingbo/boqingbo.jpg",
+        zhTitle: "《拨清波》Pushing Clear Waves",
+        enTitle: "Pushing Clear Waves",
+        date: "2024 · Photography · 300×465cm",
+        zhExcerpt: "此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑……点击进入阅读完整双语说明，并下滑依次展开 51 张细节图。",
+        enExcerpt: "There used to be a big tree on the top of the hill... Click to read the full bilingual statement and explore 51 detail views.",
+        zhLink: "进入作品与 51 张细节",
+        enLink: "View Work & 51 Details",
+        action: "boqingbo"
+      },
+      {
+        id: "chibi",
+        img: "./chibi.jpg",
+        zhTitle: "《赤壁》Chibi",
+        enTitle: "Chibi",
+        date: "Archive Work",
+        zhExcerpt: "张兰坡代表作品档案（可在此补充创作年份、尺寸与简短介绍）。",
+        enExcerpt: "Selected archive work by Zhang Lanpo (replace with year, size, and description).",
+        zhLink: "查看原图",
+        enLink: "View Image",
+        action: "lightbox"
+      },
+      {
+        id: "dingfengbo",
+        img: "./dingfengbo.jpg",
+        zhTitle: "《定风波》Dingfengbo",
+        enTitle: "Dingfengbo",
+        date: "Archive Work",
+        zhExcerpt: "张兰坡代表作品档案（可在此补充创作年份、尺寸与简短介绍）。",
+        enExcerpt: "Selected archive work by Zhang Lanpo (replace with year, size, and description).",
+        zhLink: "查看原图",
+        enLink: "View Image",
+        action: "lightbox"
+      },
+      {
+        id: "shuguang",
+        img: "./shuguang.jpg",
+        zhTitle: "《曙光》Shuguang",
+        enTitle: "Shuguang",
+        date: "Archive Work",
+        zhExcerpt: "张兰坡代表作品档案（可在此补充创作年份、尺寸与简短介绍）。",
+        enExcerpt: "Selected archive work by Zhang Lanpo (replace with year, size, and description).",
+        zhLink: "查看原图",
+        enLink: "View Image",
+        action: "lightbox"
+      }
+    ];
+
+    // 首页下方档案区：其他已有作品
+    const ARCHIVE_WORKS = [
+      {
+        id: "juren5",
+        img: "./juren5.jpg",
+        zhTitle: "《巨人 5》",
+        enTitle: "Giant 5",
+        date: "Archive",
+        zhExcerpt: "档案作品记录（点击放大查看原图）。",
+        enExcerpt: "Archive documentation (click to enlarge).",
+        zhLink: "查看原图",
+        enLink: "View Image",
+        action: "lightbox"
+      },
+      {
+        id: "painting01",
+        img: "./painting01.jpg",
+        zhTitle: "油画系列 01",
+        enTitle: "Oil Painting 01",
+        date: "Oil Painting Archive",
+        zhExcerpt: "油画系列代表作记录（点击放大查看原图）。",
+        enExcerpt: "Selected oil painting work (click to enlarge).",
+        zhLink: "查看原图",
+        enLink: "View Image",
+        action: "lightbox"
+      }
+    ];
+
+    let lang = "zh";
+    let observer = null;
+
+    function renderGrid(elId, list) {
+      const container = document.getElementById(elId);
+      container.innerHTML = list.map(item => {
+        const title = lang === "zh" ? item.zhTitle : item.enTitle;
+        const excerpt = lang === "zh" ? item.zhExcerpt : item.enExcerpt;
+        const linkText = lang === "zh" ? item.zhLink : item.enLink;
+        const clickHandler = item.action === "boqingbo"
+          ? "showDetail()"
+          : `openLightbox('${item.img}')`;
+        return `
+          <article class="card" onclick="${clickHandler}">
+            <div class="card-img">
+              <img src="${item.img}" alt="${title}" loading="lazy" />
+            </div>
+            <h3 class="card-title">${title}</h3>
+            <div class="card-date">${item.date}</div>
+            <p class="card-excerpt">${excerpt}</p>
+            <span class="card-link">${linkText}</span>
+          </article>
+        `;
+      }).join("");
     }
 
-    function openDetail() {
-      panel.classList.add("show");
-      window.scrollTo({ top: panel.offsetTop - 20, behavior: "smooth" });
+    function buildDetailsStream() {
+      const stream = document.getElementById("detailStream");
+      let html = "";
+      for (let i = 1; i <= 51; i++) {
+        const raw = "boqingbo (" + i + ").jpg";
+        const src = "./boqingbo/details/" + encodeURIComponent(raw);
+        const label = lang === "zh"
+          ? "boqingbo (" + i + ") · 第 " + i + " / 51 张细节"
+          : "boqingbo (" + i + ") · Detail " + i + " / 51";
+        html += `
+          <article class="detail-item" data-index="${i}">
+            <img src="${src}" alt="${label}" loading="lazy" onclick="openLightbox('${src}')" />
+            <div class="detail-item-cap">
+              <span>${label}</span>
+              <span>${lang === "zh" ? "点击可放大" : "Click to zoom"}</span>
+            </div>
+          </article>
+        `;
+      }
+      stream.innerHTML = html;
+      setupReveal();
     }
 
-    function showHome() {
-      panel.classList.remove("show");
+    function setupReveal() {
+      if (observer) observer.disconnect();
+      const els = document.querySelectorAll(".detail-item");
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            const count = document.querySelectorAll(".detail-item.revealed").length;
+            document.getElementById("detailsProgress").textContent = lang === "zh"
+              ? "已展开 " + count + " / 51"
+              : "Revealed " + count + " / 51";
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中";
+      document.getElementById("detailTitle").textContent = lang === "zh" ? "《拨清波》" : "Pushing Clear Waves";
+      document.getElementById("detailMeta").textContent = lang === "zh"
+        ? "张兰坡 · 摄影 · 300×465cm · 2024年"
+        : "Zhang Lanpo · Photography · 300×465cm · 2024";
+      document.getElementById("detailStatement").textContent = lang === "zh" ? BOQINGBO_ZH : BOQINGBO_EN;
+      document.getElementById("backBtn").textContent = lang === "zh" ? "← 返回作品导览" : "← Back to Projects";
+      document.getElementById("detailsHeading").textContent = lang === "zh"
+        ? "细节图（共 51 张 · 下滑依次展开）"
+        : "Details (51 Views · Scroll to Reveal)";
+      renderGrid("featuredGrid", FEATURED_WORKS);
+      renderGrid("archiveGrid", ARCHIVE_WORKS);
+      buildDetailsStream();
+    }
+
+    function showDetail() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("detailView").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(setupReveal, 120);
+    }
+
+    function showHome(e) {
+      if (e) e.preventDefault();
+      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("homeView").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("openBtn").addEventListener("click", openDetail);
-    document.getElementById("enterDetailBtn").addEventListener("click", openDetail);
-    document.getElementById("homeBtn").addEventListener("click", showHome);
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applyLang();
   </script>
 </body>
 </html>
