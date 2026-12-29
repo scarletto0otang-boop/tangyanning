@@ -3,124 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《拨清波》Pushing Clear Waves — 张兰坡 Zhang Lanpo | tangyanning.com</title>
+  <title>《拨清波》— 张兰坡 Zhang Lanpo</title>
   <style>
-    :root {
-      --bg: #ffffff;
-      --ink: #141414;
-      --muted: #666666;
-      --line: #e5e5e5;
-      --soft: #f7f7f7;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+      background: #ffffff;
+      color: #141414;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       line-height: 1.8;
-      -webkit-font-smoothing: antialiased;
+      padding: 28px 20px 80px;
     }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-
-    /* 顶栏 */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-wrap {
-      max-width: 1280px;
+    .container {
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 16px 28px;
+    }
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      font-weight: 600;
-    }
-    .nav-actions {
-      display: flex;
       align-items: center;
-      gap: 20px;
+      border-bottom: 1px solid #e5e5e5;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
       font-size: 14px;
-      color: var(--muted);
     }
-    .nav-actions button:hover, .nav-actions a:hover { color: var(--ink); }
-    .lang-btn {
-      border: 1px solid var(--line);
-      padding: 4px 10px;
-      font-size: 12px;
-    }
-
-    /* 首图：《拨清波》——完整比例显示，不裁切 */
-    .hero-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 36px 28px 64px;
-    }
-    .hero-card {
-      border: 1px solid var(--line);
-      background: var(--soft);
+    .btn {
+      border: 1px solid #141414;
+      background: #fff;
+      color: #141414;
+      padding: 6px 14px;
       cursor: pointer;
+      font-size: 13px;
     }
-    .hero-img-box {
-      background: var(--soft);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+    .hero-box {
+      border: 1px solid #e5e5e5;
+      margin-bottom: 36px;
+      background: #fafafa;
     }
-    .hero-img-box img {
+    .hero-box img {
       width: 100%;
       height: auto;
-      max-height: 85vh;
-      object-fit: contain;
       display: block;
     }
-    .hero-footer {
+    .hero-caption {
+      padding: 16px 20px;
       background: #fff;
-      border-top: 1px solid var(--line);
-      padding: 24px 28px;
+      border-top: 1px solid #e5e5e5;
       display: flex;
-      align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .hero-title { font-size: 28px; font-weight: 500; letter-spacing: 0.04em; }
-    .hero-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
-    .enter-btn {
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 20px;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-    }
-    .enter-btn:hover { opacity: 0.88; }
-
-    /* 详情页视图：文字说明 + 完整作品 + 下滑51张细节图依次展开 */
-    .detail-view {
+    .detail-panel {
       display: none;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 36px 28px 96px;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 32px;
     }
-    .detail-view.active { display: block; }
+    .detail-panel.show {
+      display: block;
+    }
+    h1 { font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+    .meta { color: #666; font-size: 14px; margin-bottom: 24px; }
+    .statement {
+      white-space: pre-line;
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+    .work-block {
+      margin-bottom: 48px;
+      border: 1px solid #e5e5e5;
+      background: #fafafa;
+    }
+    .work-block img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .work-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #666;
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+    }
+    .details-title {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 40px 0 24px;
+      padding-top: 24px;
+      border-top: 1px solid #e5e5e5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div><strong>张兰坡 · ZHANG LANPO</strong> — tangyanning.com</div>
+      <div>
+        <button class="btn" id="homeBtn" type="button">首图</button>
+        <button class="btn" id="openBtn" type="button">说明与51张细节</button>
+      </div>
+    </div>
 
-    .detail-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
-      border
+    <div class="hero-box" id="heroSection">
+      <img src="./boqingbo/boqingbo.jpg" alt="拨清波" />
+      <div class="hero-caption">
+        <div>
+          <strong>《拨清波》</strong> · 摄影 · 300×465cm · 2024年
+        </div>
+        <button class="btn" id="enterDetailBtn" type="button">点击查看说明与细节 →</button>
+      </div>
+    </div>
+
+    <div class="detail-panel" id="detailPanel">
+      <h1>《拨清波》</h1>
+      <div class="meta">张兰坡 · 摄影 · 300×465cm · 2024年</div>
+
+      <div class="statement">此地的山顶原有株大树，被虫蚁蛀朽吃净，落下一个大坑。山下的后人就在坑中建了个大殿，在殿中焚香。因这殿建在坑里，烟大不散，每柱香都会催人泪下，伤眼。终于有一天一个名叫红果的小童决心要为大家去寻找一种不会催泪的香。
+
+红果一头浓发，两只红掌。夜里头皮痒，日里头发长。头发长三拃，红掌大一分。一直长到散发足以隐身，束发即可挥鞭的年龄。于是红果出发了。白天以红掌执发鞭，劈路而行，夜里，就在鞭锋所及的地方隐身而息。
+
+红果就这么卧时隐，醒时挥，依路搜索着香气。发鞭驱赶开四方的咸腥泥土。红掌劈砍着不断涌到指尖的绵密空气。
+一路行来，红果所见的殿堂，这香，不焚就不香，众人的泪水总在轻烟中夺眶而出。他只能一再上路。
+
+自然，就在途中，红果老了。
+
+黑发全白了，虽然他再也无法依靠青春的黑发在黑暗中隐身，衰老的白发却能让他融入万丈白光中，于是，红果的红掌继续在足以至盲的白光中挥舞发鞭，空中是脆亮的阵阵鞭声，前途便隆起了道道血痕。红果就这么挥着抡着，行到了大江边。江面渺渺寂寂，江底水湍流急。他踌躇良久，最终像祖先一样，一掌执鞭劈水，分波而行。一掌抱石入怀，坦然渡江。
+
+红果就这样离岸渐远，烈日在身下投出的影子像黑蛇般不断涌出裤管窜入水中，少倾，群蛇越来越幼小，越来越稀少，眼看着就全无了踪影。刷刷啪啪的鞭响也快要听不见了。
+
+只见远去的红果，白毛浮着绿水，红掌拨着清波。
+
+在浪涌齐胸，沉浮莫辨的水天之际：
+
+挥鞭的他，岂知此去无岸。
+无鞭的人，怎料未来如来。
+
+张兰坡</div>
+
+      <div class="work-block">
+        <img src="./boqingbo/boqingbo.jpg" alt="拨清波完整作品" />
+        <div class="work-cap">《拨清波》完整作品 · 摄影 · 300×465cm · 2024年</div>
+      </div>
+
+      <h2 class="details-title">细节图（51 张）</h2>
+      <div id="detailsContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById("detailsContainer");
+    const panel = document.getElementById("detailPanel");
+    const hero = document.getElementById("heroSection");
+
+    for (let i = 1; i <= 51; i++) {
+      const fileName = encodeURIComponent("boqingbo (" + i + ").jpg");
+      const block = document.createElement("div");
+      block.className = "work-block";
+      block.innerHTML =
+        '<img src="./boqingbo/details/' + fileName + '" alt="boqingbo (' + i + ')" loading="lazy" />' +
+        '<div class="work-cap">boqingbo (' + i + ') · 第 ' + i + ' / 51 张细节</div>';
+      container.appendChild(block);
+    }
+
+    function openDetail() {
+      panel.classList.add("show");
+      window.scrollTo({ top: panel.offsetTop - 20, behavior: "smooth" });
+    }
+
+    function showHome() {
+      panel.classList.remove("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("openBtn").addEventListener("click", openDetail);
+    document.getElementById("enterDetailBtn").addEventListener("click", openDetail);
+    document.getElementById("homeBtn").addEventListener("click", showHome);
+  </script>
+</body>
+</html>
